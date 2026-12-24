@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Experience Leonida</title>
+<meta name="description" content="An unofficial GTA 6 travel site. Plan a day in Leonida, take a guided tour, or explore a map of over 5,400 places.">
+<meta property="og:title" content="Experience Leonida">
+<meta property="og:description" content="An unofficial GTA 6 travel site. Plan a day in Leonida, take a guided tour, or explore a map of over 5,400 places.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cf1d68'/%3E%3Ccircle cx='16' cy='15' r='8' fill='%23ffc53d'/%3E%3Cpath d='M4 20h24v3H4zM8 25h16v2H8z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700;800&family=Yellowtail&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1029);--ink:light-dark(#2a1238,#fbeeff);--soft:light-dark(#66506f,#c9b3d6);--line:light-dark(#dccbe2,#4c3763);--pink:light-dark(#cf1d68,#ff6ea6);--onpink:light-dark(#fff,#2a1238);--teal:light-dark(#0b6f78,#5fd4d6);--sand:light-dark(#fff0c9,#2b1b3c);--aqua:light-dark(#d9f4f2,#123742);--blush:light-dark(#ffe3ea,#43203d);--card:light-dark(#fff,#271738);--sun:#ffc53d;--plum:#2a1238;--nav:56px}
+[data-theme=light]{color-scheme:light}[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--teal);font-weight:600}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}[tabindex="-1"]:focus{outline:0}[hidden]{display:none!important}
+h1,h2,h3,h4,p,dl,dd{margin:0}h2{font:400 clamp(26px,4.6vw,38px)/1.15 "Bowlby One",Figtree,sans-serif;text-wrap:balance}h3{font-size:20px;line-height:1.25;font-weight:800}
+.w{max-width:1160px;margin:auto;padding-inline:20px}.lede{color:var(--soft);max-width:58ch;margin-top:6px}.small{font-size:15px;color:var(--soft)}
+
+#bar{position:sticky;top:0;z-index:30;background:var(--plum);color:#fff}#bar .w{display:flex;align-items:stretch;height:var(--nav);gap:24px}
+#bar b{font:400 19px/1 "Bowlby One",Figtree,sans-serif;align-self:center;color:var(--sun);display:none}
+#tabs{display:flex;flex:1}#tabs button{flex:1;border:0;background:none;color:#e9d9f1;font-weight:700;font-size:clamp(15px,4.2vw,16px);white-space:nowrap;border-bottom:4px solid transparent;border-top:4px solid transparent;padding:0 6px}#tabs button:hover{color:#fff}#tabs [aria-current]{color:#fff;border-bottom-color:var(--sun)}
+#bar :focus-visible{outline-color:var(--sun);outline-offset:-4px}
+@media(min-width:760px){#bar b{display:block}#tabs{justify-content:flex-end}#tabs button{flex:none;padding:0 18px}}
+
+#hero{background:linear-gradient(#ff5d8f,#ff8f6b 45%,#ffc46b 78%);overflow:hidden}#hero h1{max-width:860px;margin:auto}#hero svg{display:block;width:100%;height:auto;overflow:visible}
+#intro{background:#0b6f78;color:#fff;padding:16px 20px 24px;position:relative;z-index:1;text-align:center;font-size:18px}#intro p{margin:0 0 14px;font-weight:700}
+.three{display:grid;gap:12px;max-width:1120px;margin:auto}@media(min-width:800px){.three{grid-template-columns:repeat(3,1fr)}}#intro #hm{margin:16px 0 0;font-weight:400}#hm .lnk{color:#ffc53d}
+.pick{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;text-align:left;border:0;border-radius:10px;background:#fff0c9;color:#2a1238;padding:14px 18px;text-decoration:none;font-weight:400;font-size:16px;line-height:1.35}.pick svg{width:64px;height:64px}.pick b{display:block;font:400 22px/1.2 "Bowlby One",Figtree,sans-serif;color:#b01457;margin-bottom:4px}.pick:hover{background:#ffc53d}.pick:focus-visible{outline-color:#fff}
+.band{padding-block:44px 48px}.band .btn{margin-top:20px}
+#pc{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+#pc button{display:grid;width:100%;height:100%;align-content:start;text-align:left;border:0;background:#fffaf0;color:#2a1238;padding:10px 10px 14px;border-radius:4px;box-shadow:0 2px 10px #2a123833;position:relative;transition:transform .15s}#pc li:nth-child(odd) button{transform:rotate(-1deg)}#pc li:nth-child(even) button{transform:rotate(.8deg)}#pc button:hover,#pc button:focus-visible{transform:rotate(0) translateY(-4px)}
+@media(max-width:699px){#pc{grid-auto-flow:column;grid-auto-columns:min(82%,320px);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:-20px;padding:10px 20px 16px;scroll-padding:20px}#pc li{scroll-snap-align:start}}
+#pc svg{width:100%;aspect-ratio:16/10;display:block}#pc .hi{position:absolute;left:22px;top:18px;font:400 clamp(23px,2.300vw,28px)/1.05 "Bowlby One",Figtree,sans-serif;color:#fff;text-shadow:0 2px 0 #2a1238,0 0 8px #2a1238aa;max-width:84%}#pc .hi i{display:block;font:400 22px/1 Yellowtail,cursive}
+#pc .bl{padding:12px 6px 4px;font-size:17px;line-height:1.4}#pc small{padding:0 6px;font-size:15px;font-weight:700;color:#0b6f78}
+.duo{display:grid;gap:28px 64px;align-items:center;padding-block:48px}@media(min-width:900px){.duo{grid-template-columns:1fr 1fr}}.duo .lede{margin-top:12px;color:inherit}.duo .btn{margin-top:20px}
+#hd{background:#ffc53d;color:#2a1238}#hd .btn{background:#b01457;border-color:#b01457;color:#fff}#tk{background:#fffaf0;border-radius:6px;padding:20px 22px;box-shadow:0 4px 18px #7a1f5c44}#tk h3{font:400 28px/1.1 Yellowtail,cursive;color:#b01457}#tk ol{list-style:none;margin:12px 0 0;padding:0}#tk li{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:9px 0;border-top:2px dotted #dcbf8a;line-height:1.35}#tk b{font-weight:800}#tk span{display:block;font-size:15px;color:#5b4466}
+#hl{background:#4a2a86;color:#fff;padding-block:48px}#hl .lede{color:#e6daf6}.lives{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.lives button{min-height:48px;padding:4px 18px;border:2px solid #ff8fb1;border-radius:8px;background:none;color:#fff;font-weight:700;font-size:17px}.lives button:hover{background:#ff8fb1;color:#2a1238}.lives button:focus-visible{outline-color:#ffc53d}
+#hi2{background:var(--aqua)}.keys{display:grid;gap:12px}.keys div{background:var(--card);border-radius:8px;padding:14px 18px;border-left:10px solid #ffc53d}.keys dt{font-weight:800;font-size:18px}
+#planner>.w:first-child{padding-top:26px}#go .btn:not(.p){min-width:0;flex:none}
+
+#ex{position:relative;height:calc(100vh - var(--nav));height:calc(100dvh - var(--nav));min-height:440px;overflow:hidden}#xdock{position:absolute;inset:0}#xdock #mapbox{height:100%!important;max-height:none;border-radius:0}#xdock #zf{display:none}body.onmap footer{display:none}body.onmap #toast{bottom:120px}
+#xt{display:flex;gap:8px}#xt input{flex:1;min-width:0;height:48px;border-radius:8px;border:2px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}#xt .btn,#xt .btn:hover{color:var(--ink);background:var(--card);border-color:var(--line);min-height:48px}
+#xg,#xk{display:flex;gap:8px}#xg button,#xk button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--card);padding:0 12px 0 6px;font-weight:600;font-size:15px}#xk button{padding:0 12px;gap:6px}#xg small,#xk small{color:var(--soft);font-size:14px;font-weight:400}#xg i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}#xg svg{width:17px;height:17px}
+#xg [aria-pressed=true],#xk [aria-pressed=true]{background:light-dark(var(--plum),var(--sun));border-color:light-dark(var(--plum),var(--sun));color:light-dark(#fff,var(--plum))}#xg [aria-pressed=true] small,#xk [aria-pressed=true] small{color:inherit}
+.xhd{position:relative;min-height:36px}.xhd h3{padding-top:4px}#xf .row{margin-top:10px}#xf .find{margin-top:14px}#xc{margin:18px 0 0}#xl .lnk{padding:0 4px}
+#pop .det{max-height:34vh;overflow:auto}
+@media(max-width:939px){#xpan,#xlf{display:contents}#xh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#xt{position:absolute;z-index:4;left:10px;right:10px;top:10px}#xt input,#xt .btn{border-color:transparent;box-shadow:0 1px 5px #0005}#xgw{position:absolute;z-index:3;left:0;right:0;top:66px}#xg,#xk{overflow-x:auto;padding:0 10px 8px;scrollbar-width:none}#xg::-webkit-scrollbar,#xk::-webkit-scrollbar{display:none}#xg button,#xk button{border-color:transparent;box-shadow:0 1px 4px #0004}#xg small{display:none}
+#xf,#xl{position:absolute;z-index:6;left:0;right:0;bottom:0;background:var(--bg);display:none;overflow:auto;border-radius:14px 14px 0 0;box-shadow:0 -4px 20px #0006;padding:14px 16px 20px}#ex.of #xf{display:block;max-height:88%}#ex.ol #xl{display:block;height:66%;padding-bottom:84px}#xo{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:14px;box-shadow:0 2px 8px #0006;white-space:nowrap}#ex.of #xo{display:none}
+#xdock .mz{top:180px}#xdock #pop{bottom:72px;max-width:none}#xdock #pop .det{max-height:38vh}}
+@media(min-width:940px){#ex{display:grid;grid-template-columns:400px 1fr}#xpan{overflow:auto;padding:20px 20px 28px;border-right:1px solid var(--line)}#xdock{position:relative;inset:auto}#xo,#xb,.xhd,#xd{display:none!important}#xt{margin-top:12px}#xg{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}#xk{flex-wrap:wrap;margin-top:10px}#xg button{padding:4px 8px 4px 5px;text-align:left;line-height:1.15}#xg small{display:none}#xk button{min-height:38px}#xf{border-block:1px solid var(--line);margin-top:14px;padding:14px 0}#xl{margin-top:14px}#xdock #pop{max-width:420px;left:18px;bottom:18px}}
+#pop .btn{padding:4px 12px}
+@media(min-width:1240px){#ex{grid-template-columns:372px 1fr 356px}#xpan{display:contents}#xlf,#xl{overflow:auto;padding:20px 18px 28px;margin:0}#xl{order:3;border-left:1px solid var(--line)}#xf{border-bottom:0}}
+#ex #res{grid-template-columns:1fr}
+
+#f{scroll-margin-top:var(--nav)}
+
+.btn{min-height:46px;padding:4px 18px;border-radius:8px;border:2px solid var(--ink);background:none;color:var(--ink);font-weight:700;font-size:16px;display:inline-grid;place-items:center;text-decoration:none;text-align:center}.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.p{background:var(--pink);border-color:var(--pink);color:var(--onpink)}.btn.p:hover{filter:brightness(.92)}.btn:disabled{opacity:.4;pointer-events:none}
+.lnk{min-height:44px;border:0;background:none;color:var(--teal);font-weight:700;font-size:16px;padding:0 8px}.lnk:hover{text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+#f{display:grid;gap:36px 56px;padding-block:32px 40px}@media(min-width:900px){#f{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:800;font-size:20px;padding:0;margin-bottom:10px;line-height:1.25}legend+.small{margin:-6px 0 10px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}.opt label{position:relative;display:block}.opt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:grid;align-content:center;min-height:46px;padding:6px 14px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:16px;line-height:1.25}
+.opt small{font-size:14px;font-weight:400;color:var(--soft)}.opt label:hover span{border-color:var(--ink)}
+.opt input:checked+span{background:light-dark(var(--plum),var(--sun));border-color:light-dark(var(--plum),var(--sun));color:light-dark(#fff,var(--plum))}.opt input:checked+span small{color:light-dark(#e8d6f0,#4a2a5c)}.opt input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cards span{height:100%}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;border:2px solid var(--ink);border-radius:8px;overflow:hidden}.seg span{border:0;border-radius:0;text-align:center;justify-content:center;height:100%;padding:6px 8px}.seg label+label{border-left:2px solid var(--ink)}.seg input:focus-visible+span{outline-offset:-4px;outline-color:var(--sun)}
+.grp{font-size:15px;font-weight:700;margin:14px 0 6px;color:var(--soft)}
+.chk{display:flex;align-items:center;gap:12px;min-height:46px;font-weight:600;cursor:pointer}.chk input{width:22px;height:22px;accent-color:#cf1d68;margin:0;flex:none}
+input[type=range]{width:100%;height:44px;accent-color:#cf1d68;margin:0}
+summary{cursor:pointer;font-weight:700;min-height:46px;display:flex;align-items:center;color:var(--teal)}#more>div{display:grid;gap:28px 56px;padding-top:12px}@media(min-width:900px){#more>div{grid-template-columns:1fr 1fr}}
+#go{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;z-index:5}#go .w{display:flex;align-items:center;gap:20px}#go .btn{flex:1;min-height:52px;font-size:18px}#go p{display:none}@media(min-width:760px){#go .btn{flex:none;min-width:240px}#go p{display:block}}
+
+#day>.w{padding-block:26px 48px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 24px;margin:18px 0}.facts dt{font-size:15px;color:var(--soft)}.facts dd{font-weight:800;font-size:19px;line-height:1.3}@media(min-width:700px){.facts{display:flex;gap:44px}}
+#split{scroll-margin-top:var(--nav);display:grid;grid-template-columns:minmax(0,1fr);gap:18px 36px;margin-top:20px}
+#mapbox{position:relative;height:min(52vh,460px);border-radius:10px;overflow:hidden;background:#4fb6c6}#mapbox canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#mapbox canvas:active{cursor:grabbing}#mapbox canvas:focus-visible{outline-offset:-3px}
+#mapbox.full{position:fixed;inset:0;height:auto!important;z-index:50;border-radius:0}
+.mz{position:absolute;right:10px;top:10px;display:grid;gap:6px}.mz button{width:44px;height:44px;border:0;border-radius:8px;background:var(--card);box-shadow:0 1px 4px #0005;padding:0;display:grid;place-items:center}.mz svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4}
+#pop{position:absolute;left:10px;right:10px;bottom:10px;max-width:380px;background:var(--card);border-radius:10px;padding:12px 14px;box-shadow:0 2px 12px #0006}#pop h4{font-size:18px;line-height:1.25;padding-right:40px}#pop .row{margin-top:10px}
+.x{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;font-size:24px}
+#layers{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}#layers button{flex:none;min-height:44px;border-radius:8px;border:2px solid var(--line);background:none;padding:0 12px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}#layers i{width:12px;height:12px;border-radius:50%}#layers [aria-pressed=true]{border-color:var(--ink);background:var(--aqua)}
+#mode{margin-bottom:14px}
+@media(max-width:939px){.dir #mapcol{position:sticky;top:var(--nav);z-index:10;background:var(--bg);margin-inline:-20px;padding:0}.dir #mapbox{height:36vh;border-radius:0}.dir #layers,.dir .lh{display:none}}
+@media(min-width:940px){#split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#mapcol{position:sticky;top:calc(var(--nav) + 14px);align-self:start}#mapbox{height:calc(100vh - 190px);max-height:760px}}
+
+.leg{display:flex;align-items:center;gap:10px;min-height:52px;padding-left:16px;margin-left:21px;border-left:3px solid var(--line);font-size:16px}.leg svg{flex:none;width:24px;height:24px}.leg p{color:var(--soft)}.leg select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 6px;font-size:15px;font-weight:600;max-width:120px}
+.stop{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px;position:relative;scroll-margin-top:calc(var(--nav) + 10px)}
+.hd{display:grid;grid-template-columns:44px 1fr;gap:12px}.num{width:44px;height:44px;border-radius:50%;border:0;background:var(--pink);color:var(--onpink);font-weight:800;font-size:19px;padding:0;display:grid;place-items:center}
+.when{font-weight:700;font-size:16px;margin-top:2px}.when span{font-weight:400;color:var(--soft)}
+.scene{margin:12px 0}
+.quick{display:grid;grid-template-columns:repeat(4,auto);gap:6px}.quick .btn{padding:4px 6px;font-size:15px;border-width:1.5px;min-height:44px}
+.det{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.det h4,.also h3{font-size:16px;font-weight:800;margin:16px 0 4px}.det h4:first-child{margin-top:0}.det ol,.det ul{margin:0;padding-left:20px}.det li{margin-bottom:4px}
+ul.nr{list-style:none;padding:0;margin:0}.nr li{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);min-height:54px;line-height:1.3;margin:0;padding:4px 0}.nr small{color:var(--soft);font-size:14px;display:block}
+.edit{display:flex;flex-wrap:wrap;margin:12px 0 -6px -8px}
+.stamp{position:absolute;right:8px;top:8px;width:84px;height:84px;transform:rotate(-13deg);color:var(--pink);pointer-events:none}.done .hd{padding-right:82px}
+.also{margin-top:28px}
+.opt input:disabled{cursor:not-allowed}.opt input:disabled+span{opacity:.45;border-style:dashed}.opt label:hover input:disabled+span{border-color:var(--line)}
+.note{background:var(--sand);border-left:5px solid var(--sun);padding:10px 14px;margin-top:12px;font-size:16px}
+.goal{margin:10px 0 0}.tag{display:inline-block;background:var(--sand);font-size:14px;font-weight:700;padding:2px 8px;border-radius:4px}
+.rooms{margin:6px 0 0}.rooms dt{font-weight:700;font-size:16px}.rooms dd{margin:0 0 8px;font-size:16px;color:var(--soft);line-height:1.4}#res .rooms dt,#res .rooms dd{font-size:15px}#res li h4~h4{font-size:16px;margin-top:12px}#res ul{margin:4px 0;padding-left:20px;font-size:15px}#res ul li{display:list-item;border:0;padding:0;background:none;border-radius:0}
+.arc{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-weight:700;counter-reset:n}.arc span::before{counter-increment:n;content:counter(n);color:var(--pink);margin-right:6px}
+.guide{margin:12px 0 0;font-size:17px}.look{margin:8px 0 0;padding-left:12px;border-left:3px solid var(--sun)}
+.near{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.near h4{font-size:16px;font-weight:800}.near p{font-size:15px;color:var(--soft);margin-top:2px}
+.tbar{display:grid;gap:8px 28px;margin:18px 0 14px;align-items:center;background:var(--aqua);border-radius:10px;padding:14px 16px}.tbar label{font-weight:700;font-size:15px}.tbar select{display:block;width:100%;min-height:48px;margin-top:4px;border:2px solid var(--line);border-radius:8px;background:var(--card);padding:0 10px;font-size:16px}@media(min-width:760px){.tbar{grid-template-columns:320px 1fr}}
+#tf{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}#tf label{flex:none}@media(min-width:760px){#tf{flex-wrap:wrap}}
+.tcards{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.tcards li{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;position:relative}.tcards canvas{display:block;width:100%;height:150px}
+.tcards .in{padding:12px 16px 16px;display:flex;flex-direction:column;flex:1;gap:6px}.tcards h3{font:400 21px/1.2 "Bowlby One",Figtree,sans-serif}.tcards .in .btn{margin-top:auto}.tcards .in>p:last-of-type{margin-bottom:8px}
+#tg .no canvas{filter:grayscale(1);opacity:.55}#tg .no h3,#tg .no .b{color:var(--soft)}#tg .own{position:absolute;left:0;top:14px;background:var(--sun);color:#2a1238;font-weight:800;font-size:14px;padding:4px 12px 4px 10px;border-radius:0 6px 6px 0}
+#tone{padding-block:14px 48px}#tl0{padding-block:26px 56px}
+
+#dirs{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+#now{background:var(--plum);color:#fff;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center}#now svg{width:56px;height:56px;color:var(--sun)}#now p{font-size:20px;font-weight:700;line-height:1.3}#now small{font-size:15px;color:#e8d6f0;font-weight:400;display:block;margin-top:2px}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px}
+#legsel{display:block;width:100%;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;padding:0 10px;margin-bottom:10px;font-size:16px}
+#steps{list-style:none;margin:0;padding:0}#steps button{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;width:100%;min-height:52px;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:8px 14px;line-height:1.3;font-size:16px}#steps button:hover{background:var(--aqua)}#steps svg{width:26px;height:26px}#steps span:last-child{color:var(--soft);font-size:15px;white-space:nowrap}#steps [aria-current]{background:var(--aqua);font-weight:700}
+
+#tips>.w{padding-block:26px 56px}
+.find{display:grid;gap:12px;margin-top:18px;grid-template-columns:1fr 1fr}.find label{min-width:0}.find label:first-child{grid-column:1/-1}@media(min-width:720px){.find label:first-child{grid-column:auto}.find{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}.find label{font-weight:700;font-size:15px}.find input,.find select{display:block;width:100%;height:48px;border-radius:8px;border:2px solid var(--line);background:var(--card);padding:0 12px;margin-top:4px;font-size:16px;font-weight:400}
+#res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;list-style:none;padding:0;margin:12px 0 0}#res li{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px 14px 6px;display:flex;flex-direction:column}#res h4{font-size:18px;line-height:1.25}#res p{font-size:15px}#res .edit{margin-top:auto;padding-top:4px}
+.tips{display:grid;gap:26px 44px;margin-top:22px}@media(min-width:760px){.tips{grid-template-columns:repeat(3,1fr)}}.tips h3{margin-bottom:4px}
+#sl{list-style:none;padding:0;margin:8px 0 0}#sl li{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:52px}
+footer{background:var(--plum);color:#f3e3fa;padding:26px 0 34px;font-size:15px}footer a{color:var(--sun)}footer p+p{margin-top:8px}footer p{max-width:80ch}
+#toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,12px);background:var(--plum);color:#fff;border:2px solid var(--sun);border-radius:8px;padding:10px 18px;font-weight:700;z-index:60;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s;width:max-content;max-width:calc(100vw - 40px)}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+</style></head><body>
+<div id="bar"><div class="w"><b>Experience Leonida</b><nav id="tabs" aria-label="Main"><button data-v="home">Home</button><button data-v="day">My day</button><button data-v="tours">Tours</button><button data-v="explore">Explore</button><button data-v="tips">Tips</button></nav></div></div>
+
+<main id="home" tabindex="-1"><div id="hero"><h1 aria-label="Experience Leonida"><svg viewBox="0 0 1000 470" aria-hidden="true"><defs>
+<clipPath id="wd"><path clip-rule="evenodd" d="M34 172H92V360H146V418H34zM162 172H274V226H218V268H264V320H218V364H274V418H162zM357 168C404 168 428 232 428 295S404 422 357 422S286 358 286 295S310 168 357 168zM357 236C346 236 342 262 342 295S346 354 357 354S372 328 372 295S368 236 357 236zM440 172H492L528 278V172H574V418H524L486 306V418H440zM590 172H648V418H590zM664 172H716C774 172 800 220 800 295S774 418 716 418H664zM718 230V360C736 358 743 336 743 295S736 232 718 230zM864 172H926L982 418H922L914 372H874L866 418H808zM884 322H906L895 248z"/></clipPath></defs>
+<g fill="#ffd98a"><circle cx="500" cy="395" r="250"/></g><g fill="#ff8f6b"><path d="M250 330h500v9H250zM252 362h496v13H252zM258 398h484v18H258z"/></g>
+<g id="palm" fill="none" stroke="#7a1f5c" stroke-linecap="round"><path d="M62 470C74 390 66 300 86 218" stroke-width="13"/><path d="M86 220C60 180 24 184 4 212M86 220C72 170 40 150 10 158M86 220C90 170 118 146 152 152M86 220C116 188 152 196 168 226M86 220C62 218 40 238 34 268M86 220c26 4 42 26 44 52" stroke-width="12"/></g>
+<use href="#palm" transform="matrix(-1 0 0 1 1000 0)"/>
+<path d="M-1500 446q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0q25-14 50 0t50 0V480H-1500z" fill="#0b6f78"/>
+<path transform="translate(9 12)" d="M34 172H92V360H146V418H34zM162 172H274V226H218V268H264V320H218V364H274V418H162zM357 168C404 168 428 232 428 295S404 422 357 422S286 358 286 295S310 168 357 168zM357 236C346 236 342 262 342 295S346 354 357 354S372 328 372 295S368 236 357 236zM440 172H492L528 278V172H574V418H524L486 306V418H440zM590 172H648V418H590zM664 172H716C774 172 800 220 800 295S774 418 716 418H664zM718 230V360C736 358 743 336 743 295S736 232 718 230zM864 172H926L982 418H922L914 372H874L866 418H808zM884 322H906L895 248z" fill="#2a1238" stroke="#2a1238" stroke-width="13" stroke-linejoin="round"/><path d="M34 172H92V360H146V418H34zM162 172H274V226H218V268H264V320H218V364H274V418H162zM357 168C404 168 428 232 428 295S404 422 357 422S286 358 286 295S310 168 357 168zM357 236C346 236 342 262 342 295S346 354 357 354S372 328 372 295S368 236 357 236zM440 172H492L528 278V172H574V418H524L486 306V418H440zM590 172H648V418H590zM664 172H716C774 172 800 220 800 295S774 418 716 418H664zM718 230V360C736 358 743 336 743 295S736 232 718 230zM864 172H926L982 418H922L914 372H874L866 418H808zM884 322H906L895 248z" fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"/><g clip-path="url(#wd)">
+<!-- L skyline at dusk -->
+<path fill="#4a2a86" d="M0 150h150v270H0z"/><circle cx="60" cy="215" r="20" fill="#ffd98a"/><path fill="#ff6ea6" d="M30 420V262h22V236h20v184z"/><path fill="#ffc53d" d="M76 420v-90h26v90z"/><path fill="#5fd4d6" d="M106 420v-62h40v62z"/><path fill="#2a1238" d="M38 276h6v9h-6zm12 0h6v9h-6zm-12 22h6v9h-6zm24 0h6v9h-6zm-12 22h6v9h-6zm-12 24h6v9h-6zm24 0h6v9h-6zm20-2h5v8h-5zm11 0h5v8h-5zm-11 24h5v8h-5zm34 8h7v9h-7zm14 0h7v9h-7z"/>
+<!-- E beach -->
+<path fill="#5fd4d6" d="M150 150h132v270H150z"/><path fill="#0b8c96" d="M150 262h132v158H150z"/><path fill="#fff" d="M150 326q22-12 44 0t44 0 44 0v14H150z"/><path fill="#ffdb7d" d="M150 336q22-10 44 0t44 0 44 0v90H150z"/><path fill="#cf1d68" d="M170 366a36 30 0 0 1 72 0z"/><path fill="#fff" d="M194 366a12 30 0 0 1 24 0z"/><path stroke="#7a1f5c" stroke-width="4" d="M206 340v62"/><path d="M172 208q12-12 20 0 8-12 20 0" stroke="#fff" stroke-width="5" fill="none"/>
+<!-- O sun over water -->
+<path fill="#cf1d68" d="M282 150h150v270H282z"/><circle cx="357" cy="290" r="72" fill="#ffc53d"/><path fill="#cf1d68" d="M282 296h150v7H282zM282 316h150v11H282z"/><path fill="#7a1f5c" d="M282 338h150v90H282z"/><path fill="#ffc53d" d="M322 350h70v6h-70zM334 368h46v6h-46zM344 386h26v6h-26z"/>
+<!-- N palms -->
+<path fill="#ffc53d" d="M430 150h152v270H430z"/><path fill="#ff8f6b" d="M430 330h152v90H430z"/><g fill="none" stroke="#0b6f78" stroke-width="9" stroke-linecap="round"><path d="M470 420q8-90 0-170M548 420q-8-60 2-110"/><path d="M470 250q-18-26-38-10M470 250q-6-34-34-36M470 250q18-26 38-10M470 250q6-34 34-36M550 310q-18-24-36-8M550 310q-4-30-28-32M550 310q18-24 36-8M550 310q4-30 28-32"/></g>
+<!-- I lighthouse -->
+<path fill="#5fd4d6" d="M582 150h76v270h-76z"/><path fill="#fff" d="m604 400 8-160h18l8 160z"/><path fill="#cf1d68" d="m610 276 1-20h20l1 20zM607 326l1-24h26l1 24zM604 378l2-26h30l2 26z"/><path fill="#ffc53d" d="M611 216h20v24h-20z"/><path fill="#2a1238" d="m607 216 14-14 14 14z"/><path fill="#0b6f78" d="M582 396h76v30h-76z"/>
+<!-- D swamp -->
+<path fill="#7cc36a" d="M656 150h152v270H656z"/><circle cx="762" cy="226" r="22" fill="#ffdb7d"/><path fill="#2f8f5b" d="M656 268q26-34 52-8 24-36 50-4 26-26 50 4v60H656z"/><path fill="#0f5a50" d="M656 316h152v110H656z"/><path fill="#c9e86b" d="M668 352q22-20 44-6l54 2q14 2 24 12-34 8-68 8-34 0-54-16z"/><circle cx="700" cy="346" r="6" fill="#2a1238"/><path stroke="#7cc36a" stroke-width="4" d="M676 392h50M740 384h54M700 406h70"/>
+<!-- A keys road -->
+<path fill="#ff8fb1" d="M806 150h194v270H806z"/><path fill="#fff" d="M830 216q10-20 30-10 14-16 28 4 18 0 16 14h-72z"/><path fill="#0b8c96" d="M806 300h194v130H806z"/><path fill="#2a1238" d="m868 300-30 120h118l-52-120z"/><path stroke="#ffc53d" stroke-width="6" stroke-dasharray="16 11" d="m886 304 8 116"/><path fill="#7cc36a" d="M806 304q20-22 44 0zM920 304q26-26 60 0z"/>
+</g>
+<text x="500" y="112" text-anchor="middle" font-family="Yellowtail,cursive" font-size="118" textLength="500" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#7a1f5c" stroke-width="11" paint-order="stroke" stroke-linejoin="round" transform="rotate(-4 500 90)">Experience</text></svg>
+</h1></div>
+<div id="intro"><p>Three ways to see the Goodtime State</p><div class="three">
+<button class="pick" type="button" data-do="plan"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ff8f6b" d="M6 10h52v46H6z"/><path fill="#cf1d68" d="M6 10h52v12H6z"/><path fill="#fff" d="M14 28h36v5H14zM14 38h28v5H14zM14 48h32v4H14z"/><circle cx="50" cy="46" r="12" fill="#ffc53d"/><path stroke="#2a1238" stroke-width="3.500" fill="none" stroke-linecap="round" d="M50 39v7l5 3"/></svg><span><b>Plan a day</b>Tell us where you're staying. We'll fill the day with food, directions and things to do.</span></button>
+<button class="pick" type="button" data-v="tours"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#7a1f5c" d="M29 6h6v54h-6z"/><path fill="#0b8c96" d="M10 12h40l9 8-9 8H10z"/><path fill="#cf1d68" d="M54 32H18l-9 7 9 7h36z"/><path stroke="#fff" stroke-width="3" d="M17 20h28M24 39h24"/></svg><span><b>Take a tour</b><span id="tcount">Guided routes with a theme, a story at every stop and extras nearby.</span></span></button>
+<button class="pick" type="button" data-v="explore"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#5fd4d6" d="m4 14 18-6v44L4 58z"/><path fill="#ffdb7d" d="m22 8 20 6v44l-20-6z"/><path fill="#7cc36a" d="m42 14 18-6v44l-18 6z"/><path stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="5 4" d="M12 44q10-14 20-8t16-10"/><path fill="#cf1d68" d="M48 34c-7-8-9-11-9-15a9 9 0 0 1 18 0c0 4-2 7-9 15z"/><circle cx="48" cy="19" r="3.500" fill="#fff"/></svg><span><b>Explore the map</b>Over 5,400 places across the whole state. Filter it down to what you like.</span></button></div>
+<p id="hm" hidden><span></span> <button type="button" class="lnk" data-do="back">Go to my day</button></p></div>
+<section class="w band"><h2>Pick a postcard</h2><p class="lede">Six very different vacations, all on one tank of gas. Tap one to see what's there.</p><ul id="pc"><li><button data-do="area" data-i="dt"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ff8f6b" d="M0 0h320v200H0z"/><circle cx="232" cy="92" r="46" fill="#ffd98a"/><path fill="#b8438a" d="M0 96h34V70h30v36h26V58h34v60h30V82h28v34h40V74h32v40h34V88h32v112H0z"/><path fill="#5a1f6e" d="M18 200V84h38v116zM70 200V44l22-14v170zM104 200V104h40v96zM158 200V66h34v134zM206 200V112h44v88zM262 200V78h36v122z"/><path stroke="#ffc53d" stroke-width="4" stroke-dasharray="5 9" d="M28 96v92M44 96v92M81 52v136M118 114v74M132 114v74M170 76v112M182 76v112M222 122v66M238 122v66M274 88v100M288 88v100"/><path fill="#0b6f78" d="M0 170h320v30H0z"/><path stroke="#5fd4d6" stroke-width="3" d="M20 182h50M110 190h70M220 180h64"/></svg><span class="hi"><i>Greetings from</i>Vice City</span><span class="bl">Glass towers, good coffee and a monorail that goes in a circle.</span><small data-count="dt">See it on the map</small></button></li><li><button data-do="area" data-i="ob"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#5fd4d6" d="M0 0h320v200H0z"/><circle cx="70" cy="112" r="22" fill="#fff0c9"/><path fill="#ff8fb1" d="M142 128V52h28V36h22v16h28v76z"/><path fill="#fff" d="M150 64h62v6h-62zM150 84h62v6h-62zM150 104h62v6h-62z"/><path fill="#cf1d68" d="M177 26h8v96h-8z"/><path fill="#ffc53d" d="M226 128V70h52v58z"/><path fill="#fff" d="M234 80h36v8h-36zM234 98h36v8h-36z"/><path fill="#7a1f5c" d="M284 128V58h36v70z"/><path fill="#ffdb7d" d="M0 126h320v74H0z"/><path fill="#0b8c96" d="M0 126h110q-18 14-30 32t-50 42H0z"/><path fill="#fff" d="M110 126q-18 14-30 32t-50 42h12q32-22 46-42t34-32z"/><path fill="#cf1d68" d="M168 166a34 28 0 0 1 68 0z"/><path fill="#fff" d="M190 166a12 28 0 0 1 24 0z"/><path stroke="#7a1f5c" stroke-width="4" d="M202 140v50"/><path fill="#5fd4d6" d="m240 188 40-12 6 8-40 12z"/></svg><span class="hi"><i>Greetings from</i>Vice Beach</span><span class="bl">Pastel hotels, warm water and somebody else's birthday on every rooftop.</span><small data-count="ob">See it on the map</small></button></li><li><button data-do="area" data-i="kl"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ffd98a" d="M0 0h320v110H0z"/><circle cx="160" cy="96" r="42" fill="#ff8f6b"/><path fill="#0b8c96" d="M0 96h320v104H0z"/><path fill="#ffc53d" d="M130 104h60v4h-60zM138 114h44v4h-44zM146 124h28v4h-28z"/><path fill="#2f8f5b" d="M212 96q20-22 44 0zM262 96q26-18 58 0z"/><path fill="#fff" d="M0 146 230 98h10L0 162z"/><path fill="#2a1238" d="M20 156v26h7v-28zM66 146v22h6v-24zM106 138v18h5v-20zM142 130v14h4v-16zM174 124v11h4v-13z"/><path fill="#7a1f5c" d="M226 168h64l-10 18h-44z"/><path fill="#fff" d="M256 164v-46l26 46zM252 164v-36l-18 36z"/><path stroke="#5fd4d6" stroke-width="3" d="M120 176h60M150 190h50"/></svg><span class="hi"><i>Greetings from</i>The Leonida Keys</span><span class="bl">One road, forty bridges and no reason to hurry.</span><small data-count="kl">See it on the map</small></button></li><li><button data-do="area" data-i="gr"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#c9e86b" d="M0 0h320v200H0z"/><circle cx="206" cy="66" r="24" fill="#fff0c9"/><path fill="#7cc36a" d="M0 92q30-34 62-8 26-40 60-6 34-30 62 2 30-34 66-4 34-26 70 10v60H0z"/><path fill="#2f8f5b" d="M250 120q-6-50 2-84M252 40q-24-12-38 6 22 2 36 0-22 6-24 24 18-6 28-20 2 20 16 24 2-18-10-28 24 2 38 8-10-20-42-16z"/><path stroke="#2f8f5b" stroke-width="8" d="M251 118V44"/><path fill="#0f5a50" d="M0 112h320v88H0z"/><path fill="#7cc36a" d="M70 160q24-22 50-8l66 2q18 2 34 14-44 12-90 10-40 0-60-18z"/><circle cx="112" cy="149" r="8" fill="#c9e86b"/><circle cx="112" cy="149" r="3.500" fill="#2a1238"/><path fill="#fff" d="m176 166 5 7 5-7 5 7 5-7 5 7 5-7z"/><path stroke="#c9e86b" stroke-width="4" d="M22 176V126M32 178v-60M42 176v-44M282 184v-60M294 184v-44M272 184v-36M10 190h60M190 192h70"/></svg><span class="hi"><i>Greetings from</i>The Grassrivers</span><span class="bl">Slow water, tall grass and a great many teeth.</span><small data-count="gr">See it on the map</small></button></li><li><button data-do="area" data-i="pg"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#4a2a86" d="M0 0h320v200H0z"/><path fill="#fff" d="M30 30h3v3h-3zM80 18h3v3h-3zM140 38h3v3h-3zM280 24h3v3h-3zM112 64h3v3h-3zM300 70h3v3h-3z"/><path fill="#2a1238" d="M0 150h320v50H0z"/><path stroke="#ffc53d" stroke-width="5" stroke-dasharray="24 16" d="M0 178h320"/><path fill="#ff8f6b" d="M20 96h176v54H20z"/><path fill="#cf1d68" d="M12 86h192v14H12z"/><path fill="#ffc53d" d="M34 108h18v20H34zM78 108h18v20H78zM122 108h18v20h-18zM166 108h18v20h-18z"/><path fill="#7a1f5c" d="M56 108h14v42H56zM100 108h14v42h-14zM144 108h14v42h-14z"/><path fill="#fff0c9" d="M238 60h8v90h-8z"/><path fill="#cf1d68" stroke="#ffc53d" stroke-width="5" d="M212 26h78v40h-78z"/><text x="251" y="53" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="21" textLength="62" lengthAdjust="spacingAndGlyphs" fill="#fff">MOTEL</text><path fill="#5fd4d6" d="M216 76h66l14 12-14 12h-66z"/></svg><span class="hi"><i>Greetings from</i>Port Gellhorn</span><span class="bl">Cheap rooms, loud engines and a motel sign that still half works.</span><small data-count="pg">See it on the map</small></button></li><li><button data-do="area" data-i="kg"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#8fd8e6" d="M0 0h320v200H0z"/><path fill="#7d6bb8" d="m0 130 70-76 50 50 60-86 74 88 66-50v144H0z"/><path fill="#fff" d="m180 18-22 32 14-4 10 10 10-10 18 8zM70 54 54 72l12-2 8 8 8-10z"/><path fill="#0b6f78" d="M0 150q80-34 160-10t160-8v68H0z"/><path fill="#0f5a50" d="m30 176 18-40 18 40zm6-22 12-30 12 30zM86 186l20-44 20 44zm7-24 13-32 13 32zM236 180l20-46 20 46zm7-26 13-32 13 32zM280 192l16-38 16 38zm5-20 11-28 11 28z"/><path fill="#5fd4d6" d="M150 142q30 14 4 28t20 30h26q-40-14-14-30t-18-28z"/></svg><span class="hi"><i>Greetings from</i>Mount Kalaga</span><span class="bl">Pine woods, cold rivers and stories about what lives up there.</span><small data-count="kg">See it on the map</small></button></li></ul></section>
+<section id="hd"><div class="w duo"><div><h2>Wake up, go out, get home</h2><p class="lede">Give us your safehouse and an evening on the couch. You get a whole day in Leonida: breakfast somewhere good, a reason to be at every stop, the street directions in between and a way back to bed.</p><p class="lede">It knows how far you are in the story, so it won't send you anywhere you can't go yet. Drive it, or take the bus and look out of the window.</p><button class="btn p" type="button" data-do="plan">Plan my day</button></div>
+<div id="tk"><h3>A day from Room 701</h3><ol><li>07:20<div><b>Torreri Bread</b><span>Eavesdrop on the next table for a minute.</span></div></li><li>10:10<div><b>Y Hotel Fitness Club</b><span>Leave the phone in the locker. Finish the whole set.</span></div></li><li>13:40<div><b>Waves</b><span>Set a budget. Ignore it.</span></div></li><li>16:25<div><b>Cafe Orquídea</b><span>Order a cafecito and watch the street.</span></div></li><li>19:10<div><b>Doigt d'Or</b><span>Champagne in the lobby, coat still on, as if a car is coming.</span></div></li><li>23:50<div><b>The Calique rooftop pool</b><span>Act like you knew about the dress code.</span></div></li></ol>
+</div></div></section>
+<section class="w band"><h2>Follow a guide</h2><p class="lede">Shipwrecks, ghost stories, street art, stolen gold. Every tour has a guide with a lot to say about it.</p><ul id="ht" class="tcards"></ul><button class="btn" type="button" data-v="tours">See every tour</button></section>
+<section id="hl"><div class="w"><h2>Come as somebody else</h2><p class="lede">You're on vacation. Nobody has to know what you do for a living. Pick a life and the whole day follows it.</p><div class="lives"><button type="button" data-do="life" data-i="fixer">Corporate fixer</button><button type="button" data-do="life" data-i="scout">Talent scout</button><button type="button" data-do="life" data-i="money">Old money</button><button type="button" data-do="life" data-i="pi">Private investigator</button><button type="button" data-do="life" data-i="critic">Food critic</button><button type="button" data-do="life" data-i="smug">Smuggler</button><button type="button" data-do="life" data-i="truth">Conspiracy hunter</button><button type="button" data-do="life" data-i="retire">Snowbird retiree</button><button type="button" data-do="life" data-i="art">Art dealer</button><button type="button" data-do="life" data-i="urbex">Urban explorer</button><button type="button" data-do="life" data-i="promo">Nightlife promoter</button><button type="button" data-do="life" data-i="wild">Naturalist</button></div></div></section>
+<section id="hi2"><div class="w duo"><div><h2>Some doors are open</h2><p class="lede">Hotel lobbies, hospital wards, a label office above a nightclub, a bunker with a phone that rings. Our interiors guide goes room by room, with the way in and something to do once you're there.</p><button class="btn p" type="button" data-do="guide">Look inside</button></div>
+<dl class="keys"><div><dt>Haymarket Building</dt><dd>One elevator is out of order. The other works. Ride it late at night.</dd></div><div><dt>Pout Magazine</dt><dd>Lobby, penthouse, balcony lounge. Act like you have a meeting.</dd></div><div><dt>Marbelle Hotel</dt><dd>Boarded up at the front. Bring a flashlight and try the alley.</dd></div></dl></div></section></main>
+
+
+<main id="tours" tabindex="-1" hidden><div class="w" id="tl0"><h2>Tour Packages</h2><p class="lede">Pick a theme and go. Your guide has something to say at every stop.</p>
+<div class="tbar"><label for="th">Staying at<select id="th"></select></label><div><p id="tn"></p><label class="chk" id="troam"><input type="checkbox" id="tr">Include tours that need a long drive</label></div></div>
+<div id="tf" class="opt" role="group" aria-label="Theme"></div>
+<ul id="tg" class="tcards"></ul></div>
+<div class="w" id="tone" hidden><button class="lnk" data-do="tback" style="padding-left:0">All tours</button><h2 id="tt1"></h2><p class="lede" id="tb1"></p><p id="tw1" class="note" hidden></p><dl class="facts" id="tfacts"></dl><p class="row"><a class="btn" id="tgmap" target="_blank" rel="noopener">See it on the in-game map</a></p><div id="tdock"></div></div></main>
+
+<main id="day" tabindex="-1" hidden><div id="planner"><div class="w"><h2>Plan a day</h2><p class="lede">Answer what matters to you and skip the rest.</p></div><form><div class="w" id="f">
+<fieldset class="wide"><legend>Where are you staying?</legend><p class="small">Your safehouse tells us how far you are in the story.</p><div class="opt cards" id="o-home"></div><p id="chn" class="note"></p></fieldset>
+<fieldset><legend>Who's going out?</legend><div class="opt seg" id="o-who"></div><p class="small" id="whon" style="margin-top:8px" hidden></p></fieldset>
+<fieldset><legend id="tl">How long do you have?</legend><p id="tv"></p><input type="range" id="mins" min="30" max="180" step="15" aria-labelledby="tl"></fieldset>
+<fieldset><legend>How are you getting around?</legend><div class="opt seg" id="o-how"></div><label class="chk" id="skipl" style="margin-top:8px"><input type="checkbox" name="skip" value="1">Skip the ride once I've boarded</label></fieldset>
+<fieldset><legend>What should be in the day?</legend><label class="chk"><input type="checkbox" name="meals" value="1">Places to eat</label><label class="chk"><input type="checkbox" name="gym" value="1">A gym</label><label class="chk"><input type="checkbox" name="back" value="1">The trip home</label></fieldset>
+<fieldset class="wide"><legend>What are you in the mood for?</legend><p class="small">Leave blank for a bit of everything.</p><div class="opt" id="o-like"></div></fieldset>
+<fieldset class="wide"><legend>Where to?</legend><p class="small">Leave blank to stay near home.</p><label class="chk" id="roaml"><input type="checkbox" name="roam" value="1">Let me go anywhere, even if it's a long drive</label><div id="o-areas"></div></fieldset>
+<details id="more" class="wide"><summary id="mores">More options</summary><div>
+<fieldset class="wide"><legend>Who are you today?</legend><p class="small">Optional. A career or lifestyle gives the whole day a story.</p><div id="o-life"></div><p id="lifen" class="note" hidden></p></fieldset>
+<fieldset><legend>What kind of stops?</legend><div class="opt" id="o-mix"></div></fieldset>
+<fieldset><legend>How long at each stop?</legend><div class="opt" id="o-pace"></div></fieldset>
+<fieldset><legend>When do you wake up?</legend><div class="opt" id="o-start"></div></fieldset></div></details>
+</div><div id="go"><div class="w"><button class="btn p">Plan my day</button><button type="button" class="btn" id="bk" data-do="back" hidden>Keep my current day</button><p class="small" id="gs"></p></div></div></form></div>
+<div class="w" id="dayv" hidden><h2 id="dt">Loading the map</h2><p class="lede" id="ds">This takes a few seconds the first time.</p>
+<dl id="facts" class="facts" hidden></dl>
+<div class="row" id="db" hidden><button class="btn p" id="shuf">Try another day</button><button class="btn" data-do="plan">Change plan</button><button class="btn" id="save">Save</button><button class="btn" id="copy">Copy</button><a class="btn" id="gmap" target="_blank" rel="noopener" hidden>See it on the in-game map</a></div>
+<div id="ddock"><div id="split"><div id="mapcol"><div id="mapbox"><canvas id="cv" tabindex="0" role="img" aria-label="Map of Leonida with your stops. The same stops are listed on this page."></canvas>
+<div class="mz"><button id="zi" aria-label="Zoom in"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></button><button id="zo" aria-label="Zoom out"><svg viewBox="0 0 20 20"><path d="M3 10h14"/></svg></button><button id="zd" aria-label="Show the whole day"><svg viewBox="0 0 20 20"><circle cx="4" cy="15" r="2.4"/><circle cx="16" cy="5" r="2.4"/><path d="M6 14c5-1 3-7 8-8"/></svg></button><button id="zf" aria-label="Full screen map" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div><div id="pop" hidden></div></div>
+<p class="small lh" style="margin-top:10px">Show on the map</p><div id="layers" role="group" aria-label="Show on the map"></div></div>
+<div><div class="opt seg" id="mode" hidden><label><input type="radio" name="mode" value="stops" checked><span>Stops</span></label><label><input type="radio" name="mode" value="dir"><span>Street directions</span></label></div>
+<div id="list"></div><div id="dpane" hidden></div></div></div></div>
+</div><div class="w"><section id="saved" class="also" hidden><h3>Saved days</h3><ul id="sl"></ul></section></div></main>
+
+<main id="explore" tabindex="-1" hidden><form id="fx"><div id="ex"><div id="xpan"><div id="xlf">
+<h2 id="xh">Explore the map</h2>
+<div id="xt"><input id="q" type="search" aria-label="Search the map" placeholder="Search places, streets, rooms" autocomplete="off"><button class="btn" type="button" id="xb" data-do="filters" aria-expanded="false" aria-controls="xf">Filters</button></div>
+<div id="xgw" role="group" aria-label="Kinds of places"><div id="xg"></div><div id="xk" hidden></div></div>
+<div id="xf"><div class="xhd"><h3>Filters</h3><button class="x" type="button" data-do="filters" aria-label="Close filters">&times;</button></div>
+<div class="opt seg" id="em"><label><input type="radio" name="em" value="all" checked><span>All places</span></label><label><input type="radio" name="em" value="guide"><span>Interiors guide</span></label></div>
+<div class="find"><label>Area<select id="qa"></select></label><label data-only="guide" hidden>Kind<select id="gt"></select></label><label data-only="guide" hidden>Way in<select id="gw"></select></label><label data-only="guide" hidden>Good for<select id="gl"></select></label></div>
+<label class="chk"><input type="checkbox" id="qo"><span id="qol"></span></label><label class="chk" data-only="all"><input type="checkbox" id="qe">Only interiors open in free roam</label><label class="chk"><input type="checkbox" id="qv">Hide places I've stamped</label>
+<div class="row"><button class="btn p" type="button" data-do="filters" id="xd">Show the map</button><button class="btn" type="button" data-do="fresh">Clear filters</button></div></div>
+</div>
+<div id="xl"><p id="rc" class="small" role="status">Loading the map</p><ul id="res"></ul><button class="btn" type="button" id="mr">Show more</button><p class="small" id="xc">Place data: <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with changes. Unofficial fan project.</p></div></div>
+<div id="xdock"></div><button class="btn p" type="button" id="xo" data-do="list" aria-expanded="false" aria-controls="xl">List</button></div></form></main>
+
+<main id="tips" tabindex="-1" hidden><div class="w"><h2>Tips for visitors</h2><div class="tips">
+<div><h3>Your chapter</h3><p>You get one safehouse per chapter, so picking yours sets what's on offer. Lucia can roam from Chapter 2. Pawn shops open in Chapter 2, jewelry stores and small banks in Chapter 3, and large vaults near the end of Chapter 4.</p></div>
+<div><h3>Long drives</h3><p>The roads are open from early in Chapter 1, though most of the map is dark until you've been there. Plans keep you near home unless you tick "Let me go anywhere".</p></div>
+<div><h3>Encounters</h3><p>Strangers and events come and go. If nothing happens at a pin, wait a few minutes or come back at another hour.</p></div>
+<div><h3>Time</h3><p>One hour in Leonida is 6 minutes for you. A full day and night takes 2 hours 24 minutes. Shops never close.</p></div>
+<div><h3>Locked doors</h3><p>Break Open is loud. A Snap Gun is quiet, and you get one through Yasmani's jewelry jobs in Chapter 3. Look with Focus first, because a red door has an alarm. Quieter lifestyles keep you out of locked buildings altogether.</p><p><button class="lnk" data-do="guide" style="padding-left:0">Open the interiors guide</button></p></div>
+<div><h3>Setting the clock</h3><p>Sleep in a safehouse bed to wake at 07:00, 12:30, 18:00 or 00:01. Match it to the wake-up time in your plan.</p></div>
+<div><h3>Finding the door</h3><p>Dark blue on the pause map means a building has an interior, but some only open during a mission. We say "Walk in" or "Open interior" when players describe going in outside the story, and "Locked door", "Keypad" or "Guarded" when it takes more than that. Places with no known way in are marked "Outside only". Click both sticks to make working doors shine.</p></div>
+<div><h3>The law firm</h3><p>Lucretia Law Group is where the finale starts. If you walk up and the game asks, choose Postpone to keep playing. It is never part of a plan or a tour.</p></div>
+<div><h3>Buses</h3><p>Wait at a stop, board and sit down. The fare is about $3. You can stay on for the view, or choose Skip Journey and pick any stop you've already found. Skips have been reported at $3 to $15.</p></div>
+<div><h3>Metro and trains</h3><p>The Central, Mule City and Mule Airport lines cover the city. The Amloco Railway goes out to the other counties. You can only get off at stations on your line. If home is far from a stop, your plan starts with a short drive to one.</p></div>
+<div><h3>Ferry</h3><p>The ferry links Waxman Island and Dalton Island. A crossing costs $50.</p></div>
+<div><h3>Taxis</h3><p>Call Paradise Taxi or RydeMe from your phone. Skipping the ride adds about $100 to the fare.</p></div>
+<div><h3>Going out together</h3><p>Your partner can join you from Chapter 2. Meals, workouts, games and dancing count as time together.</p></div>
+<div><h3>The in-game map</h3><p>Our map is drawn to match the game. To check a spot against the real thing, use "See it on the in-game map" on a day or tour. It opens your stops in order on Open GTA 6 Map.</p></div>
+<div><h3>Changing a plan</h3><p>Open Details on a stop and choose Keep, then try another day. Kept stops stay and the rest changes.</p></div>
+</div></div></main>
+<footer><div class="w"><p>Experience Leonida is an unofficial fan project. It isn't connected to Rockstar Games or Take-Two Interactive.</p>
+<p>Place data comes from <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map (fbritoferreira)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with changes and additions. The map was traced and redrawn for this site. "See it on the in-game map" opens your stops on their live map. Photos stay on the sites they link to.</p>
+<p>Places are reported by players, so some pins, doors and chapter unlocks may be wrong. Travel times are estimates. Real-world notes on tours describe the places Leonida is modeled on.</p></div></footer>
+<div id="toast" role="status"></div>
+<script>// Careers and lifestyles. beats: [title, what fits (kinds, or #tags on interiors), lines]
+// risk 0 stays out of locked buildings, 1 will try a door, 2 goes looking for trouble
+const LIFE={
+fixer:{t:"Corporate fixer",g:1,ch:3,as:"fixer",risk:1,s:"Meetings, favors and quiet exits.",fav:{inside:2,hidden:2.2,bar:1.3,golf:1.5,marina:1.3},tags:{meet:2.2,desk:2,hide:1.1,lux:1.3},
+b:["A deal has gone wrong and your name came up. Put it right before the evening news.","A client needs something to never have happened. You have one day."],
+beats:[["The briefing",["cafe","eat"],["Read the messages you've been ignoring. Only one of them matters.","Your handler talks for four minutes. Remember all of it, write down nothing."]],
+["The sit-down",["#meet","golf"],["Let them talk first. Agree to nothing out loud.","Two chairs, no names. Ask what they want, then ask what they need."]],
+["The paperwork",["#desk","hotel"],["Find the file, or find the person who files things.","You need one signature and you don't care whose."]],
+["The clean-up",["salon","shop","gym","spa"],["Change something about how you look. It has been a long day already.","New shirt. The old one was at the meeting."]],
+["The handoff",["marina","sight","art","nature","#hide","beach"],["Arrive early and pick the spot. Leave second.","Nobody runs. Nobody looks at the bag."]],
+["The nightcap",["bar","club"],["It's done. Have one drink alone before you tell anyone.","The client sends a bottle. You send it back."]]]},
+exec:{t:"Executive",g:1,ch:3,as:"exec",risk:0,s:"Boardrooms, long lunches, golf.",fav:{inside:1.9,golf:2.2,car:1.6,art:1.2,spa:1.3},tags:{desk:2,lux:1.8,meet:1.7},
+b:["The merger closes tonight, provided nobody asks the obvious question.","Your board thinks you're in back-to-back meetings. Technically, you are."],
+beats:[["The early call",["cafe","gym"],["Clear the inbox before the city notices you're up.","Forty minutes to yourself. Spend it well."]],
+["The walkthrough",["#desk","#lux","hotel"],["Walk the floor before you take a single call.","Say good morning to everyone and remember two names."]],
+["The working lunch",["eat"],["Let the other side bring up money first.","Order quickly. It makes people nervous."]],
+["The back nine",["golf","sport","spa","marina"],["Close it here, where nobody can take notes.","An hour off the calendar. It's marked as strategy."]],
+["The reward",["car","shop","art"],["You promised yourself something if this went through.","Buy it, then ask what it does."]],
+["The toast",["bar","club","eat"],["Say thank you to the team. Leave before the speeches.","One glass. You're flying in the morning."]]]},
+scout:{t:"Talent scout",g:1,ch:3,as:"exec",risk:1,s:"Find the act before anyone else does.",fav:{club:2,bar:1.8,show:2,art:1.3,inside:1.5,street:1.3,arena:1.2},tags:{show:2.8,meet:1.4,lux:1.1},
+b:["The label wants one name by midnight. You have a tip, a tank of gas and good ears.","Three acts, one contract. See all of them before you call the office."],
+beats:[["The tip",["cafe","street"],["Someone mentioned a voice. Get the name before they finish their coffee.","Scroll, skip, skip, stop. Play that one again."]],
+["The room",["#show","show","arena"],["Stand in the middle and clap once. Would it sound good full?","Walk it like the show is tonight."]],
+["The street",["art","beach","sight","shop"],["Listen for whoever has a crowd and no microphone.","See what people are wearing before it has a name."]],
+["The courtship",["eat","#meet","#lux"],["Talk about anything except the contract until dessert.","Ask what they'd do with a bigger room."]],
+["The showcase",["bar","club"],["Stand at the back. Watch the crowd, not the stage.","If the bartender stops to listen, sign them."]],
+["The offer",["bar","club","marina","beach"],["Make the call from outside. Keep it to one sentence.","Pen, napkin, handshake. The lawyers can do the rest."]]]},
+promo:{t:"Nightlife promoter",g:1,ch:3,as:"fixer",risk:1,s:"Lists, doors and rooms to fill.",start:18,fav:{club:2.6,bar:2.2,shop:1.3,salon:1.4},tags:{show:2.4,lux:1.4,meet:1.3},
+b:["You have a headliner and no venue. Doors are at eleven.","Four hundred names on the list and room for two hundred."],
+beats:[["The recovery",["cafe","eat","spa"],["Sunglasses on. Speak to nobody for ten minutes.","Breakfast, whatever the clock says."]],
+["The venue",["#show","#lux","inside"],["Count the exits, then the bar stations, then the money.","Imagine it dark, loud and full."]],
+["The look",["salon","shop","tattoo"],["You're the advert. Dress like it.","Fresh cut before the first photo."]],
+["The warm-up",["bar"],["Hand out ten wristbands to the right ten people.","Buy the bartender a drink. They decide where people go next."]],
+["The competition",["club"],["See who's in their booth. Learn why.","Stand by the door and count."]],
+["The after",["fast","street","beach"],["Everyone ends up here. Find out what they thought.","Sunrise and something fried."]]]},
+pi:{t:"Private investigator",g:1,ch:2,as:"fixer",risk:1,s:"Tail, watch, ask, repeat.",fav:{inside:1.7,hidden:2,meet:1.8,odd:1.4,bar:1.4},tags:{home:1.8,pub:1.7,hide:1.5,store:1.6,desk:1.3},
+b:["A client, a photograph and a name that isn't real. Work it out by tonight.","Someone has been missing for nine days. Someone else has been spending their money."],
+beats:[["The client",["cafe","eat"],["They're lying about one thing. Let them.","Get the photograph and the retainer, in that order."]],
+["The last known address",["#home","hotel"],["Look at what's missing, not at what's there.","Knock on the neighbor's door first."]],
+["The records",["#pub","#store","#desk"],["Ask the dull question. It gets the useful answer.","Find the date that doesn't match."]],
+["The stakeout",["fast","marina","sight","art","beach"],["Bad food, good view. Don't move for ten minutes.","Park facing out. Write down every plate."]],
+["The informant",["bar","meet","club","pool"],["Put the photo on the bar and say nothing.","They'll want money. Offer a drink."]],
+["The answer",["#hide","odd","puzzle","nature"],["It was never about the money. Look around.","You could walk away now. You won't."]]]},
+press:{t:"Reporter",g:1,ch:2,as:"any",risk:1,s:"Sources, records, deadlines.",fav:{inside:1.8,cafe:1.4,sight:1.3,meet:1.8,odd:1.3},tags:{pub:2.6,desk:1.7,meet:1.3,med:1.6},
+b:["Your editor wants eight hundred words by midnight and won't say who's calling the lawyers.","The story is true. Now find two people who'll say so."],
+beats:[["The pitch",["cafe"],["You have a hunch and a pastry. Sell both.","Read the other papers. Be annoyed."]],
+["The records",["#pub"],["Ask for the file by number, as if you already know what's in it.","Sit, wait, listen. Someone always talks in a waiting room."]],
+["The source",["#meet","marina","art","nature"],["They picked the place. Let them pick the pace.","Nothing on the record until you've both ordered."]],
+["The color",["sight","street","beach","eat"],["Three details nobody else will notice. Write them down.","Talk to whoever works here, not whoever owns it."]],
+["The door that opened",["#desk","#hide","#store"],["Ten minutes. Photograph everything, read it later.","You were never here."]],
+["The deadline",["bar","fast"],["File it, then order.","Last call for quotes."]]]},
+estate:{t:"Real estate agent",g:1,ch:3,as:"exec",risk:1,s:"Viewings, views and vague promises.",fav:{inside:1.8,home:1.5,golf:1.2,marina:1.3,car:1.2},tags:{home:2.8,lux:1.9},
+b:["Three viewings and one buyer with more money than taste.","The commission on one of these will cover the car. Pick the right one."],
+beats:[["The coffee run",["cafe"],["Rehearse the word 'potential' until it sounds natural.","Buy four. Clients remember coffee."]],
+["The first viewing",["#home","#lux"],["Open every door except the bad one.","Start with the view. Always start with the view."]],
+["The neighborhood",["shop","mall","art","sight"],["Find three things to call 'on your doorstep'.","Walk it once so you can say you know it."]],
+["The client lunch",["eat"],["Say the price once, quietly, then eat.","Ask what they hated about the last place."]],
+["The second viewing",["#home","marina","#lux"],["This one's better. Don't tell them until they see it.","Let them stand in it alone for a minute."]],
+["The signing",["bar","golf"],["They signed. Look mildly pleased.","They didn't sign. There's always tomorrow's listing."]]]},
+art:{t:"Art dealer",g:1,ch:3,as:"exec",risk:1,s:"Murals, studios and careful prices.",fav:{art:2.8,sight:1.2,cafe:1.3,shop:1.2,marina:1.1},tags:{art:4,lux:1.5,show:1.2,store:1.2},
+b:["A collector wants something nobody has seen. You have until dinner to find it.","The fair opens tomorrow and your best wall is empty."],
+beats:[["The first look",["cafe"],["Flip through the catalog and circle nothing.","One espresso. Speak in short sentences."]],
+["The street",["art"],["Work out who painted it and whether they have a manager.","Stand far away, then very close."]],
+["The studio",["#art","#show","#store"],["Don't react to the good one.","Ask how long it took. Halve it."]],
+["The second wall",["art","sight"],["Better than the first. Annoyingly.","Photograph it straight on, for the file."]],
+["The collector",["eat","#lux","#meet"],["They want to know what to feel. Tell them.","Name a number and look out of the window."]],
+["The opening",["bar","club"],["Everyone's here for the wine. So are you.","Sell it before the ice melts."]]]},
+coach:{t:"Fitness coach",g:1,ch:1,as:"any",risk:0,s:"Early starts, courts and clean plates.",fav:{gym:2,hoop:2.4,sport:2,beach:1.6,nature:1.5,spa:1.4,meditate:1.6},tags:{fit:3},
+b:["Three clients, one of whom will cancel. Train anyway.","Competition season. No excuses until Sunday."],
+beats:[["The warm-up",["beach","nature","meditate"],["Easy pace. If you can't talk, slow down.","Run it, don't race it."]],
+["The session",["gym","#fit"],["Four sets. The last one is the one that counts.","Demonstrate once, then make them do it."]],
+["The fuel",["cafe","eat"],["Protein first. Argue with the menu.","Order for the body you're training."]],
+["The skills",["hoop","sport","golf"],["Ten in a row or start again.","Find someone to play. Be kind about it."]],
+["The cool-down",["spa","beach","meditate","marina"],["Stretch until it's boring.","Cold water, warm sun, no phone."]]]},
+critic:{t:"Food critic",g:1,ch:1,as:"any",risk:0,s:"Eat everything, praise little.",food:1,fav:{eat:4,cafe:3.4,street:3.4,fast:1.6,bar:1.8,mall:1.2},tags:{lux:1.2},
+b:["One day, five plates and a column due. Nobody can know it's you.","The guide hands out one star this year. Decide who gets it."],
+beats:[["The first bite",["cafe"],["Order the plainest thing. Plain is hard.","Judge the coffee before it cools."]],
+["The street plate",["street","fast"],["Eat it standing up, the way it was meant to be.","Ask what sells out first and have that."]],
+["The walk",["sight","art","beach","shop"],["Clear the palate. Make notes while you still remember.","Twenty minutes on foot. You've earned the next one."]],
+["The main event",["eat"],["Sit under a false name. Send nothing back.","Order what the next table is having."]],
+["The bar test",["bar"],["Ask for something off the menu and watch the face.","Bar snacks tell you everything about a kitchen."]],
+["The last word",["cafe","eat","fast"],["Dessert, then the verdict.","Write the first line before you leave."]]]},
+smug:{t:"Smuggler",g:1,ch:1,as:"fixer",risk:2,s:"Boats, tides and no questions.",fav:{marina:2.6,fish:1.7,dive:1.7,bar:1.4,hidden:1.7,beach:1.2,treasure:1.6},tags:{sea:3,store:2.2,hide:1.6},grp:{hunt:.4},
+b:["Something is coming in on the evening tide and you're the only one who knows what.","Two crates, one boat and a coastguard with a new schedule."],
+beats:[["The forecast",["cafe","fast","eat"],["Check the wind, the tide and who's sitting behind you.","Eat now. You won't get the chance later."]],
+["The boat",["marina","#sea"],["Quick, quiet and forgettable. Find one like that.","Walk the dock and see who looks up."]],
+["The cover story",["fish","beach","shop"],["You're here for the fishing. Do some fishing.","Buy a hat. People trust a hat."]],
+["The warehouse",["#store","#hide"],["Count the crates, then count them again.","See who has the key and what they drink."]],
+["The drop",["dive","treasure","nature","marina"],["Lights off for the last stretch.","If it's there, take it. If it isn't, keep driving."]],
+["The payout",["bar"],["Cash in an envelope, envelope in a menu.","Someone at the bar knows your boat. Buy them a drink."]]]},
+crook:{t:"Career criminal",g:1,ch:2,as:"fixer",risk:2,s:"Case it, crack it, spend it.",fav:{safe:4,smash:2.4,bank:2,gang:1.6,fence:2,hidden:2,guns:2},tags:{hide:1.8,store:1.7,desk:1.6,lux:1.2},grp:{crime:.75},
+b:["One last job, again.","You owe somebody by midnight. Two safes should cover it."],
+beats:[["The plan",["cafe","eat","fast"],["Draw it on a napkin. Eat the napkin.","Agree who talks. It isn't you."]],
+["The casing",["#pub","#lux","inside","sight","shop"],["Two entrances, one guard, three cameras. Look bored.","Walk in as a customer. Walk out with a floor plan."]],
+["The practice run",["safe","#desk","#store","#hide"],["Something small first. Quiet hands.","In, out, no souvenirs."]],
+["The job",["smash","bank","gang","safe"],["Pick the way out before you pick the case.","Stick to the plan until it stops working."]],
+["The fence",["fence","shop","car"],["They'll offer half. Take a bit more than half.","Turn it into money before anyone turns on the news."]],
+["The alibi",["bar","club","beach"],["Be loud. Be remembered. Be here.","Order the good one. You can afford it for a day."]]]},
+cars:{t:"Car broker",g:1,ch:2,as:"any",risk:1,s:"Rare metal and fast sales.",fav:{ridefind:14,car:3,race:2.2,garage:.8,stunt:1.4,shop:1},tags:{store:1.4},grp:{hunt:.8},
+b:["A buyer wants something with a story. Find it, drive it, don't scratch it.","Three cars on the list. Two of them don't know they're for sale."],
+beats:[["The list",["cafe","fast"],["Read the order twice. They want the color exact.","Coffee on the roof. Yours, not the client's."]],
+["The showroom",["car"],["Learn what they're asking, so you know what to undercut.","Sit in it. Adjust nothing."]],
+["The sighting",["ridefind"],["If it's here, circle once and act uninterested.","Check the wheels before you check the paint."]],
+["The test drive",["race","stunt","sight"],["Find out what's wrong with it before the buyer does.","Windows down. Listen to the engine, not the radio."]],
+["The handover",["marina","eat","bar"],["Keys on the table, hand on the keys.","Count it in the car. Not this car."]]]},
+local:{t:"A local",g:2,ch:1,as:"local",risk:0,s:"An ordinary day done well.",fav:{errand:3,cafe:1.3,eat:1.2,beach:1.2,bar:1.1},tags:{pub:1.5,home:1.3},
+b:["Day off. No plans before coffee and none that matter after.","Errands, lunch, a swim. Nobody is chasing you."],
+beats:[["The usual",["cafe","eat"],["Same order as always. They start making it when you walk in.","Sit outside and nod at people."]],
+["The errands",["errand","shop","salon","#pub"],["Three things on the list. Come home with five.","The line is long. You have nowhere to be."]],
+["The afternoon off",["beach","nature","hoop","fish","marina","pool","minigolf"],["Stay until you lose track of the time.","Leave the phone in the car."]],
+["The neighborhood",["bar","art","sight","#home"],["Take the long way.","Somebody you know will be here. Somebody always is."]]]},
+tourist:{t:"On vacation",g:2,ch:1,as:"tourist",risk:0,s:"Landmarks, beaches and bad souvenirs.",fav:{sight:1.7,zoo:1.9,beach:1.7,ride:1.7,art:1.3,minigolf:1.5,shop:1.2},tags:{lux:1.3,sea:1.3,pub:1.1},
+b:["You have one day here and a list your cousin wrote.","Sunscreen on, map open, expectations unreasonable."],
+beats:[["The big breakfast",["cafe","eat"],["Vacation rules. Order two.","Ask what's local, then have that."]],
+["The must-see",["sight","ride","zoo"],["Read every sign out loud.","Get the photo everyone gets. It's popular for a reason."]],
+["The sand",["beach","marina"],["Claim a spot. Defend it.","In the water before you've put anything down."]],
+["The detour",["shop","art","minigolf","mall","#odd"],["You're lost. It's going well.","Find the worst souvenir in the building."]],
+["The sunset",["bar","sight","eat"],["Phones up, everybody.","Decide you're moving here."]]]},
+creator:{t:"Influencer",g:2,ch:2,as:"creator",risk:1,s:"Everything is content.",fav:{art:1.9,cafe:1.7,beach:1.5,odd:1.4,sight:1.4,shop:1.3,salon:1.5},tags:{lux:1.7,show:1.8},
+b:["The brand wants five posts by tonight. They won't say which brand.","You said you'd do a day in the life. Now you need a life."],
+beats:[["The morning routine",["cafe","gym","meditate"],["Wake up twice. Film the second one.","Get the overhead shot before you touch the food."]],
+["The backdrop",["art","sight"],["Walk past it four times until it looks natural.","Find the angle nobody else has."]],
+["The look",["salon","shop"],["Three outfits, one mirror.","Ask for something the comments will argue about."]],
+["The exclusive",["#lux","#show","odd","#odd"],["Say 'so I probably shouldn't show you this'.","Film the way in. Then put it away and look."]],
+["The golden hour",["beach","bar","marina"],["You have eleven minutes of this light.","One for the feed. One for you."]]]},
+money:{t:"Old money",g:2,ch:3,as:"exec",risk:0,s:"Clubs, boats and nothing to prove.",fav:{golf:2.4,marina:2.2,spa:1.8,art:1.3,car:1.4,eat:1.2,inside:1.4},tags:{lux:3,sea:1.3},
+b:["The family lawyer has asked you to be seen today, and to be seen behaving.","Your grandfather's portrait is being moved. You're avoiding the whole subject."],
+beats:[["The late breakfast",["cafe","eat"],["They know your order. They knew your father's.","The paper, folded, unread."]],
+["The club",["golf","#lux","sport"],["Greet everyone. Remember no one.","Play slowly. That's what it's for."]],
+["The water",["marina","beach"],["Pick out the boat you'd buy, then remember you own one.","It needs a new name. Something Latin."]],
+["The errand",["shop","car","art","salon"],["Buy it. Have it sent.","Say 'charming' and keep walking."]],
+["The dinner",["eat","bar"],["Sit where people can see you leave.","One drink, then home. Scandal is for cousins."]]]},
+retire:{t:"Snowbird retiree",g:2,ch:1,as:"tourist",risk:0,s:"Early dinner, nine holes, strong opinions.",fav:{golf:2,fish:2.3,beach:1.6,minigolf:1.7,zoo:1.6,cafe:1.4,nature:1.4,mall:1.4},tags:{pub:1.9,sea:1.3},
+b:["It's snowing back home. Mention that to everyone you meet.","Up at five, dinner at four, in bed by nine."],
+beats:[["The early start",["cafe","nature","meditate"],["First one there. Complain about the line.","Tell the server about your knee."]],
+["The round",["golf","minigolf","fish","sport"],["You had a system once. It still works a bit.","Keep the score. Keep it creatively."]],
+["The outing",["zoo","mall","sight","#pub"],["Sit on every bench.","Compare it with how it was."]],
+["The early dinner",["eat"],["Ask about the special, then have the usual.","Coupon first, then hello."]],
+["The evening air",["beach","marina","bar"],["Shoes off, socks on.","Decide this is the last winter. It never is."]]]},
+fresh:{t:"Starting over",g:2,ch:1,as:"local",risk:1,s:"One bag, no plan, cheap rooms.",fav:{fast:1.8,errand:2.2,street:1.5,bar:1.4,fish:1.3,meet:2,shop:.6},tags:{fresh:4,home:1.6,pub:1.2},grp:{shop:.7},
+b:["You got off a bus this morning with one bag and a phone number that doesn't work.","New name, new county, forty dollars."],
+beats:[["The first meal",["fast","cafe","street"],["Cheapest thing on the board. Make it last.","Ask if they're hiring."]],
+["The errand",["errand","salon","shop"],["Toothbrush, socks, a map.","A haircut makes it official."]],
+["The room",["#fresh"],["Paid weekly, cash, no questions.","Check the lock. Check it again."]],
+["The odd job",["fish","meet","marina","#store","nature"],["Say yes and work out how later.","Nobody asks where you came from if you carry the heavy end."]],
+["The first friend",["bar","pool","beach"],["Somebody has to go first. Say hello.","Lose a game of pool to the right person."]]]},
+urbex:{t:"Urban explorer",g:2,ch:1,as:"creator",risk:1,s:"Rooftops, ruins and doors left open.",fav:{hidden:3,odd:2,puzzle:1.5,sight:1.1,jump:1.6,dive:1.3},tags:{hide:2.4,odd:2.6,store:1.5},grp:{odd:.9},
+b:["You keep a map of places that aren't on maps. Today it gets longer.","Flashlight, gloves, charged phone. Take photographs, leave footprints."],
+beats:[["The prep",["cafe","fast","errand"],["Batteries, water, something sweet.","Look at the satellite view one more time."]],
+["The way in",["#hide","#odd","#store"],["Go around the back. It's always around the back.","Stop inside the door and let your eyes adjust."]],
+["The strange part",["odd","puzzle","#odd"],["Work out what this place was before you decide what it is.","Photograph it before you touch it."]],
+["The high point",["sight","jump","nature","inside"],["Up. Whatever is up.","Eat lunch where nobody has eaten lunch."]],
+["The way out",["bar","street","eat"],["Dust off. Tell one person and swear them to secrecy.","Same time next week."]]]},
+truth:{t:"Conspiracy hunter",g:2,ch:1,as:"any",risk:1,s:"It's all connected. Bring string.",start:18,fav:{odd:3,puzzle:3,hidden:1.8,meet:1.4,wild:.8},tags:{odd:3,hide:2.6},grp:{odd:1.6},
+b:["Three sightings, one pattern and a van that has been outside since Tuesday.","They took the page down. You had already printed it."],
+beats:[["The meeting point",["cafe","bar","fast"],["Sit with your back to the wall. Mention the weather.","Check under the table."]],
+["The evidence",["odd","puzzle"],["Photograph it from four sides.","Compare it with the last one. Of course it matches."]],
+["The facility",["#hide","#odd","#pub"],["Look for what the sign doesn't say.","Count the doors, then count them from inside."]],
+["The witness",["meet","bar","marina"],["Don't lead them. Just hum the tone.","They go quiet at the right moment. Write that down."]],
+["The sky",["nature","beach","sight","wild"],["Lie down and look up for five minutes.","If it moves in a straight line, it's nothing. Wait for the other kind."]]]},
+wild:{t:"Naturalist",g:2,ch:1,as:"any",risk:0,s:"Boots, binoculars, patience.",start:7,fav:{nature:2.6,wild:7,zoo:2,fish:1.6,beach:1.2,marina:1.2,dive:1.3},tags:{sea:1.4},grp:{out:1},
+b:["The count is due and the pelicans aren't cooperating.","A bird has been reported that shouldn't be here. Go and be sure."],
+beats:[["The dawn walk",["nature","beach"],["Stand still until the place forgets you.","Listen first. Name things second."]],
+["The field notes",["wild","zoo","#sea"],["Where it was, what it did, how close it let you get.","Draw it badly. It still counts."]],
+["The field lunch",["cafe","eat","street"],["Boots off outside.","Go through the photographs and delete the blurry ones."]],
+["The water",["fish","marina","dive"],["Everything here depends on the water.","Watch the surface. Something will break it."]],
+["The last light",["nature","beach","sight"],["They all come out when you're about to leave. Wait.","One more species. Then home."]]]}
+};
+LIFE[""]={t:"No theme",g:0,ch:1,as:"any",risk:0,s:"",b:[""],beats:[]};
+const NOUN={"":"A",fixer:"A fixer's",exec:"An executive's",scout:"A talent scout's",promo:"A promoter's",pi:"A detective's",press:"A reporter's",estate:"A realtor's",art:"An art dealer's",coach:"A coach's",critic:"A critic's",smug:"A smuggler's",crook:"A thief's",cars:"A car broker's",local:"A local's",tourist:"A visitor's",creator:"An influencer's",money:"An heir's",retire:"A snowbird's",fresh:"A newcomer's",urbex:"An explorer's",truth:"A believer's",wild:"A naturalist's"};
+if(typeof module!="undefined")module.exports={LIFE,NOUN};
+</script><script>// k: [label, group, minutes, best hours, roleplay 0-1, needs a door, plural]
+const CATS={
+eat:["Restaurant","food",16,[11,22],.5,1],cafe:["Cafe","food",10,[6,16],.5,1],fast:["Fast food","food",8,[10,27],.2,1],street:["Street food","food",6,[10,24],.3,0],
+bar:["Bar","night",15,[16,28],.6,0],club:["Club","night",22,[21,29],.5,1],
+gym:["Gym","fit",14,[6,21],.1,1],salon:["Salon","fit",10,[9,20],.4,1],spa:["Spa","fit",12,[9,19],1,1],meditate:["Meditation","fit",10,[5,20],0,0],tattoo:["Tattoo parlor","shop",9,[11,23],.4,1],
+inside:["Interior","work",18,[8,24],1,1],hidden:["Hidden interior","work",15,[0,24],.9,1],
+office:["Office","work",22,[8,18],1,1],hotel:["Hotel","work",16,[8,24],.9,1],home:["Residence","work",12,[8,22],1,1],civic:["Public building","work",10,[8,18],.9,1],
+shop:["Shop","shop",10,[10,21],.3,1],mall:["Mall or market","shop",14,[10,21],.5,1],car:["Cars","shop",10,[9,20],.5,1],errand:["Errand","shop",6,[7,24],.4,1],
+golf:["Golf","play",38,[7,17],.2,0],minigolf:["Mini golf","play",22,[9,21],.1,0],pool:["Pool table","play",14,[14,28],.2,1],arcade:["Arcade","play",9,[10,27],.1,1],hoop:["Basketball","play",11,[8,21],.1,0],sport:["Sports court","play",10,[8,19],.7,0],
+race:["Race","thrill",15,[9,26],0,0],drone:["Drone course","thrill",10,[8,19],0,0],thrill:["Shooting range","thrill",12,[9,19],0,0],jump:["Parachute jump","thrill",9,[8,19],0,0],
+beach:["Beach","out",18,[8,19],.6,0],nature:["Nature","out",15,[6,20],.5,0],fish:["Fishing","out",20,[5,20],.1,0],marina:["Marina","out",15,[7,20],.6,0],zoo:["Animals","out",28,[9,18],.4,0],
+sight:["Landmark","sight",12,[8,21],.6,0],art:["Art","sight",9,[9,20],.7,0],arena:["Stadium","sight",15,[9,22],.8,1],show:["Venue","sight",13,[13,24],.9,1],ride:["Travel","sight",13,[7,22],.8,0],
+odd:["Odd find","odd",11,[8,27],.4,0],puzzle:["Puzzle","odd",12,[0,24],0,0],quest:["Side mission","odd",20,[0,24],.2,0],
+meet:["Encounter","meet",9,[0,24],.5,0],wild:["Wildlife","out",14,[5,20],0,0],stunt:["Stunt","thrill",6,[7,20],0,0],guns:["Gun shop","shop",8,[8,22],.1,1],garage:["Garage","shop",5,[0,24],.1,0],
+bank:["Bank job","crime",14,[9,19],0,1],smash:["Smash and grab","crime",10,[10,22],0,1],gang:["Gang operation","crime",16,[0,24],0,0],safe:["Safe","crime",7,[0,24],0,1],fence:["Fence","crime",5,[0,24],.1,0],
+treasure:["Hidden stash","hunt",8,[0,24],0,0],dive:["Dive site","hunt",15,[7,19],0,0],collect:["Collectible","hunt",6,[0,24],0,0],ridefind:["Rare vehicle","hunt",8,[0,24],0,0]};
+const GROUPS={food:"Food and drink",fit:"Gyms and self-care",work:"Interiors to explore",night:"Nightlife",shop:"Shopping",play:"Games and sport",out:"Outdoors and water",sight:"Sights and art",odd:"Secrets and puzzles",meet:"Strange encounters",hunt:"Treasure and collecting",thrill:"Races, stunts and thrills",crime:"Robberies and crime"};
+// ch: story chapter, areas: home turf (empty is everywhere), fav: what suits this part of the story
+const CITY=["ob","wb","dt","tq","by","ct","sy","lc","sl","ss","is"];
+const HOMES={
+jason:["Jason's house","Key Lento",438.4,684.9,{ch:1,areas:["kl","gr","hm","wt"],role:"local",fav:{fish:2,marina:1.7,dive:1.7,beach:1.4,bar:1.5,treasure:1.3,inside:.6,odd:1.3},t:"You're Jason, just getting started in the Keys. Lucia isn't free to roam yet, so days stay around the Keys, the Grassrivers and Hamlet."}],
+star:["Starlet Motel","Near Port Gellhorn",344.7,403.8,{ch:2,areas:["pg","kg","am","ws","cp","gr","hm","wt","kl"],role:"local",fav:{race:1.6,thrill:1.6,odd:1.5,meet:1.4,nature:1.5,wild:1.3,meditate:1.3,quest:1.6,inside:.6},t:"Lying low up north. You start the chapter as Lucia, and Jason joins later on. Vice City can wait until Chapter 3."}],
+bay:["Bayside Apartments 201","Bayside",497.2,473.9,{ch:3,areas:[],role:"creator",fav:{art:1.6,cafe:1.3,street:1.3,smash:1.5,bank:1.3,ridefind:1.3,club:1.3},t:"New in Vice City. The whole state is yours now, along with street races, jewelry stores and small banks."}],
+y:["Y Hotel, Room 701","Washington Beach",574.5,462.5,{ch:4,areas:[],role:"tourist",fav:{beach:1.8,club:1.6,inside:1.4,shop:1.3,salon:1.3,bar:1.3},t:"A suite by the ocean. Beach days, late nights, and bank vaults by the end of the chapter."}],
+peg:["Pegassi Residences penthouse","Tequesta Retreat",511.4,541.1,{ch:5,areas:[],role:"fixer",fav:{inside:1.5,golf:1.6,marina:1.4,car:1.5,club:1.2},t:"Top of the building, end of the story. Everything is open."}]};
+const M=32;
+function Engine(db,nav){
+const P=db.p,byId=new Map(P.map(p=>[p.i,p]));
+const turf=op=>op.roam||!(op.turf&&op.turf.length)?null:op.turf;
+// can this player do this stop at this point in the story?
+const open=(o,op)=>!(o.z==2||o.own||(o.l||1)>(op.ch||5)||o.lx&&o.lx<(op.ch||5)||o.j&&op.who=="lucia"||turf(op)&&!op.turf.includes(o.a));
+const straight=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+let slow=1;
+const est=(a,b)=>{const m=straight(a,b)*M;return m<230?m*1.2/156:m*1.4/13/60*(slow>1?.8:1)+(slow>1?2.6:.7)};
+const far=o=>o.wa||nav.sn(o).d>9,water=o=>!!o.wa;
+const LING={linger:1.45,steady:1.1,quick:.75};
+const stay=(o,op)=>Math.max(4,Math.round(CATS[o.k][2]*LING[op.pace]));
+const inH=(h,[a,b])=>{h=((h%24)+24)%24;return(h>=a&&h<=b)||(h+24>=a&&h+24<=b)};
+const fitH=(h,w)=>inH(h,w)?1:(inH(h-1.5,w)||inH(h+1.5,w))?.45:.12;
+const DUO={gym:1.2,pool:1.4,minigolf:1.7,golf:1.3,club:1.5,bar:1.2,eat:1.3,salon:1.3,shop:1.2,beach:1.6,nature:1.4,zoo:1.6,marina:1.2,hoop:1.2,show:1.3,ride:1.3};
+// how willing this character is to go through a locked door
+const RISK=[.01,.5,1.3];
+const fits=(o,b)=>b[1].some(k=>k[0]=="#"?(o.tg||"").split(" ").includes(k.slice(1)):k==o.k);
+const part=(o,L,last)=>L.beats?L.beats.findIndex((b,i)=>i>last&&i<last+3&&fits(o,b)):-1;
+// line up the stops with the story beats, in order
+function beats(list,L){let last=-1;return list.map(o=>{const j=part(o,L||{},last);if(j<0)return null;last=j;return L.beats[j]})}
+function weight(o,op){const L=op.life||{},c=CATS[o.k],g=c[1];let w=op.like.length?(op.like.includes(g)||o.e&&op.like.includes("work")?1:.05):(L.grp&&L.grp[g]||(QUIET[g]??.6));w*=((op.fav&&op.fav[o.k])||1)*((L.fav||0)[o.k]||1);if(o.tg&&L.tags)w*=1.5*Math.max(...o.tg.split(" ").map(t=>L.tags[t]||1));if(o.ac&&"bcg".includes(o.ac)&&o.k!="gang")w*=Math.max(RISK[L.risk||0],op.like.some(x=>["work","odd","crime"].includes(x))?.5:0)*(o.ac=="g"?.4:1);w*=[0,.3,.75,1.15,1.6,2.3][o.q];
+const r=c[4];w*=op.mix=="role"?.25+1.3*r:op.mix=="play"?1.4-1.15*r:1;if(o.e)w*=op.mix=="play"?1.1:1.8;
+if(op.who=="both")w*=DUO[o.k]||.9;if(op.who=="jason"&&o.k=="salon"&&/barber|cutz|fade/i.test(o.n))w*=1.7;if(op.who=="lucia"&&o.k=="salon"&&/beauty|wexler|onyx|belle|clair/i.test(o.n))w*=1.7;
+if(["errand","civic"].includes(o.k))w*=.18;if(o.k=="ridefind"&&!(L.fav||0).ridefind)w*=.6;if(/^LPL|^Reactor/.test(o.n))w*=.01;if(op.seen&&op.seen.includes(o.i))w*=.35;return w}
+const QUIET={crime:.012,hunt:.12,meet:.3};
+const isFood=o=>CATS[o.k][1]=="food";
+const mealFit=(o,h)=>{h%=24;const b=h>=5&&h<11,l=h>=11&&h<17,d=h>=17&&h<23,k=o.k;return(b?{cafe:3,fast:.6,street:.5,eat:/waffle|diner|pantry/i.test(o.n)?3:.7}:l?{eat:2.2,cafe:1.6,fast:1,street:1.1}:d?{eat:3.2,fast:.6,street:.5,cafe:.3}:{fast:2,street:1.6,eat:1,cafe:.3})[k]*[0,.4,.8,1.2,1.5,2][o.q]};
+function pick(list,rnd){let t=0;list.sort((a,b)=>b[0]-a[0]);const L=list.slice(0,9);for(const l of L)t+=l[0];let r=rnd()*t;for(const l of L)if((r-=l[0])<=0)return l[1];return L[0]&&L[0][1]}
+function once(op,rnd,keep){const home=op.home,budget=op.mins,lock=keep.filter(Boolean);
+const inA=o=>!op.areas.length||op.areas.includes(o.a),Q=P.filter(o=>open(o,op));
+let C;if(lock.length){C={x:0,y:0};lock.forEach(o=>{C.x+=o.x/lock.length;C.y+=o.y/lock.length})}else{
+ const c=Q.filter(o=>inA(o)&&(o.q>2||CATS[o.k][1]=="crime"&&op.like.includes("crime"))&&!far(o)).map(o=>[weight(o,op)*(op.areas.length?1:Math.exp(-straight(o,home)/45))*(.3+rnd()),o]);C=pick(c,rnd)}
+if(!C)return null;
+const dense=Q.reduce((s,o)=>s+(straight(o,C)<30&&o.q>1),0),R=(dense>45?30:dense>18?55:110)*(op.how=="transit"?1.6:1);
+const pool=Q.filter(o=>straight(o,C)<R&&(inA(o)||isFood(o)||o.k=="gym"));
+const wide=Q.filter(o=>straight(o,C)<R*2.2);
+let cur=home,t=0,out=[],used=new Set(lock.map(o=>o.i)),cats={},grp={},gymD=lock.some(o=>o.k=="gym"),lastMeal=op.start%24<9?op.start-4.2:op.start-2.4,score=0,beat=-1;const LF=op.life||{};
+for(let step=0;step<14;step++){let o=keep[step];const left=budget-t;
+ if(!o){if(lock.some((l,i)=>keep.indexOf(l)>step)&&left<18)o=null;
+ const h=op.start+(t+4)/6,H=h%24;let need=null;
+ if(op.meals&&h-lastMeal>4.6&&(H<22.5&&H>6))need="meal";else if(op.gym&&!gymD&&H>6&&H<21&&(step>=1||budget<60||rnd()<.35))need="gym";
+ const src=need?wide:pool;let L=[];
+ for(const p of src){if(used.has(p.i))continue;const c=CATS[p.k],tr=est(cur,p),st=stay(p,op);if(t+tr+st+(op.back?est(p,home)*.9:0)>budget+4)continue;
+  const at=op.start+(t+tr)/6;let w;
+  if(need=="meal"){if(!isFood(p))continue;w=mealFit(p,at)}
+  else if(need=="gym"){if(p.k!="gym")continue;w=[0,.1,.35,1,1.5,2][p.q]}
+  else{if(p.k=="gym"&&gymD||isFood(p)&&(LF.food?h-lastMeal<.6:h-lastMeal<3||op.meals))continue;w=weight(p,op)*fitH(at,c[3])*Math.pow(.32,cats[p.k]||0)*Math.pow(.62,grp[c[1]]||0);if(far(p))w*=(op.like.includes("out")||op.like.includes("hunt"))&&op.like.length<4?.4:op.ch==1&&!op.like.length?.12:p.wa?.003:.04}
+  const j=part(p,LF,beat);if(LF.beats)w*=j<0?(CATS[p.k][1]=="thrill"&&!op.like.length?.12:.4):3.6/(1+.7*(j-beat-1));
+  w*=Math.exp(-tr/((need?3.2:2.6)*(slow>1?1.7:1)));if(slow>1&&straight(cur,p)*M<400)w*=.45;L.push([w,p])}
+ if(!L.length){if(need=="meal"){lastMeal=h;continue}if(need=="gym"){gymD=1;continue}if(keep.slice(step+1).some(Boolean)){continue}break}
+ o=pick(L,rnd);const w=L.find(l=>l[1]==o)[0];score+=Math.log(1+w*4)}
+ const bj=part(o,LF,beat);if(bj>=0){beat=bj;score+=.45}
+ const tr=est(cur,o);t+=tr+stay(o,op);out.push(o);used.add(o.i);cats[o.k]=(cats[o.k]||0)+1;const g=CATS[o.k][1];grp[g]=(grp[g]||0)+1;if(isFood(o))lastMeal=op.start+t/6;if(o.k=="gym")gymD=1;score-=tr*.09;cur=o}
+if(!out.length)return null;score/=Math.pow(out.length,.35);score+=Object.keys(grp).length*.28;if(op.gym&&!out.some(o=>o.k=="gym"))score-=1.2;if(op.meals&&budget>45&&!out.some(isFood))score-=1.5;return{score,out}}
+function schedule(op,out){let t=0,cur=op.home,travel=0,m=0;const o={skip:op.skip},go=(a,b,n)=>{const L=nav.options(a,b,o),k=(op.modes||{})[a.i+">"+b.i],mode=L.includes(k)?k:nav.choose(a,b,op.how,o,n);return{...nav.leg(a,b,mode,o),mode,opts:L,a,b}};
+const stops=out.map((p,i)=>{const r=go(cur,p,i);t+=r.min;travel+=r.min;m+=r.m;const at=t,s=stay(p,op);t+=s;cur=p;return{o:p,r,at,s,clock:op.start+at/6}});
+let back=null;if(out.length&&op.back){back=go(cur,op.home,out.length);travel+=back.min;m+=back.m;t+=back.min}return{stops,back,total:t,travel,m,end:op.start+t/6}}
+function plan(op,keep=[],rnd=Math.random){slow=op.how=="transit"?2:1;let best=null;for(let i=0;i<36;i++){const r=once(op,rnd,keep);if(r&&(!best||r.score>best.score))best=r}if(!best)return[];
+let out=best.out;const K=new Set(keep.filter(Boolean).map(o=>o.i));for(let g=0;g<5&&out.length>1&&schedule(op,out).total>op.mins*1.05+4;g++){let j=-1;for(let i=out.length-1;i>=0;i--)if(!K.has(out[i].i)&&!(isFood(out[i])&&out.filter(isFood).length<2)&&out[i].k!="gym"){j=i;break}if(j<0)break;out=out.filter((_,i)=>i!=j)}
+return out.map(o=>o.i)}
+function swap(op,ids,i,rnd=Math.random){const o=byId.get(ids[i]),bt=beats(ids.map(x=>byId.get(x)),op.life)[i],a=i?byId.get(ids[i-1]):op.home,b=byId.get(ids[i+1])||a,s=schedule(op,ids.map(x=>byId.get(x))).stops[i],food=isFood(o);let L=[];
+for(const p of P){if(!open(p,op)||ids.includes(p.i)||(op.no||[]).includes(p.i))continue;const d=straight(p,a)+straight(p,b);if(d>130||far(p))continue;let w;if(food){if(!isFood(p))continue;w=mealFit(p,s.clock)}else if(o.k=="gym"){if(p.k!="gym")continue;w=p.q}else{if(isFood(p)||p.k=="gym")continue;w=weight(p,op)*fitH(s.clock,CATS[p.k][3]);if(ids.some(x=>byId.get(x).k==p.k))w*=.4;if(op.areas.length&&!op.areas.includes(p.a))w*=.2;if(bt&&fits(p,bt))w*=4}
+L.push([w*Math.exp(-d/26),p])}const r=pick(L,rnd);return r?r.i:null}
+const near=(o,f,k,r=60)=>P.filter(p=>p!=o&&f(p)&&straight(p,o)<r).map(p=>[straight(p,o)*M,p]).sort((a,b)=>a[0]-b[0]).slice(0,k);
+const DIR=["east","southeast","south","southwest","west","northwest","north","northeast"];
+const bearing=(a,b)=>DIR[(Math.round(Math.atan2(b.y-a.y,b.x-a.x)/(Math.PI/4))+8)%8];
+const mark=o=>near(o,p=>p.n!=o.n&&p.q>2&&!/^(Slinger|Mid|Nola|Fishing|Pool|Arcade|Book|Drone|Zenith)|bar$/i.test(p.n)&&["sight","inside","hidden","show","club","mall","gym","eat","marina","shop","zoo","home"].includes(p.k),1,22)[0];
+// worth a detour: different kinds of things, closest and best first
+function around(o,op,skip,n=3){const L=P.filter(p=>!skip.has(p.i)&&p.n!=o.n&&(p.d||p.r||p.q>3)&&p.q>1&&open(p,op)&&water(p)==water(o)&&!["errand","garage","civic","hoop"].includes(p.k)&&straight(p,o)<45).map(p=>[(p.q+(p.h?1:0)+(p.d&&p.d.length>50?.7:0)+({odd:1,puzzle:1,quest:1.2,meet:.6,art:.5,eat:.6,dive:1}[p.k]||0))*Math.exp(-straight(p,o)/14),p]).sort((a,b)=>b[0]-a[0]),g={},r=[];
+for(const[,p]of L){const k=CATS[p.k][1];if(g[k]||r.some(x=>straight(x[1],p)<.6))continue;g[k]=1;r.push([straight(p,o)*M,p]);if(r.length==n)break}return r}
+return{P,byId,open,beats,around,far,plan,swap,schedule,stay,near,mark,bearing,water,isFood,straight,weight}}
+if(typeof module!="undefined")module.exports={Engine,CATS,GROUPS,HOMES,M};
+</script><script>const LINES={
+mule:["Mule City Line","Metromover",[["Crosstown",491.8,480.7],["Vice City Arts Center",494.5,488.1],["Courthouse",492.4,500.5],["Vice Civic Center",486.1,509.1],["Downtown",495.7,511.9],["Catalan Blvd",499.4,519.4],["Downtown South",485.3,524.4],["Tequesta North",486.3,537.3],["Tequesta",483.7,550.2],["Peacock Bay",472.4,558.7]]],
+central:["Central Line","Metro",[["Fleeca Field",464.2,474.9],["Vice City Central",464.2,519.5],["Vice Civic Center",486.1,509.1]]],
+airport:["Mule Airport Line","Metromover",[["Vice City Central",463.4,521.1],["Airport Village",443,507.3],["Airport Terminal",445.1,536.2]]],
+amloco:["Amloco Railway","Train",[["Vice City Central",464.9,519],["Port Gellhorn",305.9,399.5],["Ambrosia",440.6,395.9],["Draper Island",283.7,360],["Waning Sands",511.2,389.4],["Millport",488.7,318.1],["Grayson",340.5,300.3],["Capri",308.1,496.1],["Mariana County",375.4,571.1]]]};
+const FERRY=[["Waxman Island",532.9,511.6],["Dalton Island",569.1,540.8]];
+function Nav(net,stops,marks){
+const q=net.q,U=32,E=net.edges,NN=net.nodes,nE=E.length,V=[7,12,15,27,5],inc=Array.from({length:NN.length/2},()=>[]),pts=[],len=[],brg=[];
+const ang=(p,r)=>{let a=r?p[p.length-1]:p[0],i=1,b;do{b=r?p[p.length-1-i]:p[i];i++}while(i<p.length&&Math.hypot(b[0]-a[0],b[1]-a[1])<.7);return Math.atan2(b[1]-a[1],b[0]-a[0])};
+E.forEach((e,i)=>{const g=e[4],p=[];let x=0,y=0,l=0;for(let j=0;j<g.length;j+=2){x+=g[j];y+=g[j+1];p.push([x/q,y/q]);if(j)l+=Math.hypot(g[j],g[j+1])}pts.push(p);len.push(l/q*U);brg.push([ang(p,0),ang(p,1)]);inc[e[0]].push(2*i);inc[e[1]].push(2*i+1)});
+const comp=new Int32Array(inc.length).fill(-1);let main=0;{let best=0,c=0;for(let s=0;s<inc.length;s++){if(comp[s]>=0)continue;const st=[s];comp[s]=c;let n=0;while(st.length){const u=st.pop();n++;for(const h of inc[u]){const e=E[h>>1],v=h&1?e[0]:e[1];if(comp[v]<0)comp[v]=c,st.push(v)}}if(n>best)best=n,main=c;c++}}
+const C=4,grid=new Map();pts.forEach((p,i)=>{if(comp[E[i][0]]!=main)return;for(let j=1;j<p.length;j++){const a=p[j-1],b=p[j];for(let x=Math.floor(Math.min(a[0],b[0])/C);x<=Math.floor(Math.max(a[0],b[0])/C);x++)for(let y=Math.floor(Math.min(a[1],b[1])/C);y<=Math.floor(Math.max(a[1],b[1])/C);y++){const k=x*1000+y;grid.has(k)||grid.set(k,[]);grid.get(k).push([i,j])}}});
+function snap(x,y){const gx=Math.floor(x/C),gy=Math.floor(y/C),L=new Map();let w0=1e9;for(let r=0;r<14&&(r-1)*C<=w0+1.5;r++)for(let a=gx-r;a<=gx+r;a++)for(let c=gy-r;c<=gy+r;c++){if(Math.max(Math.abs(a-gx),Math.abs(c-gy))!=r)continue;for(const[i,j]of grid.get(a*1000+c)||[]){if(E[i][2]==3)continue;const p=pts[i][j-1],s=pts[i][j],dx=s[0]-p[0],dy=s[1]-p[1],l=dx*dx+dy*dy||1e-9,u=Math.max(0,Math.min(1,((x-p[0])*dx+(y-p[1])*dy)/l)),X=p[0]+u*dx,Y=p[1]+u*dy,d=Math.hypot(x-X,y-Y),w=d+(E[i][2]==4?7:E[i][2]?0:1.1);if(!L.has(i)||w<L.get(i).w)L.set(i,{w,d,i,j,p:[X,Y]});if(w<w0)w0=w}}
+return[...L.values()].sort((a,b)=>a.w-b.w).filter(b=>b.w<w0+3).slice(0,5).map(b=>{let s=0;const p=pts[b.i];for(let j=1;j<b.j;j++)s+=Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]);b.s=(s+Math.hypot(b.p[0]-p[b.j-1][0],b.p[1]-p[b.j-1][1]))*U;return b})}
+const sns=o=>o._n||(o._n=snap(o.x,o.y)),sn=o=>sns(o)[0]||{d:99};
+const wrap=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<=-Math.PI)a+=2*Math.PI;return a};
+const defl=(h,g)=>wrap(brg[g>>1][g&1]-(brg[h>>1][h&1?0:1]+Math.PI));
+const endOf=h=>h&1?E[h>>1][0]:E[h>>1][1];
+function search(A,B,walk){const D=new Float64Array(2*nE).fill(1e18),pr=new Int32Array(2*nE).fill(-1),v=i=>walk?(E[i][2]==3?.4:2.7):V[E[i][2]],h=[];
+const push=x=>{h.push(x);let i=h.length-1;while(i){const p=i-1>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}},pop=()=>{const t=h[0],l=h.pop();if(h.length){h[0]=l;for(let i=0;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&h[c+1][0]<h[c][0])c++;if(h[i][0]<=h[c][0])break;[h[c],h[i]]=[h[i],h[c]];i=c}}return t};
+if(A.i==B.i)return{hs:[A.s<=B.s?2*A.i:2*A.i+1],m:Math.abs(A.s-B.s),s:Math.abs(A.s-B.s)/v(A.i)};
+D[2*A.i]=(len[A.i]-A.s)/v(A.i);D[2*A.i+1]=A.s/v(A.i);push([D[2*A.i],2*A.i]);push([D[2*A.i+1],2*A.i+1]);let best=1e18,bh=-1;
+while(h.length){const[d,u]=pop();if(d>=best)break;if(d>D[u])continue;const n=endOf(u),L=inc[n],ku=E[u>>1][2]==3;let hw=0;for(const g of L)hw+=E[g>>1][2]==3;
+for(const g of L){if(g>>1==u>>1)continue;const i=g>>1,a=Math.abs(defl(u,g));if(!walk&&a>2.75)continue;if(!walk&&(E[i][2]==3)!=ku&&hw>1&&a>.9)continue;const c=d+(walk?0:a>1.8?7:a>.7?3.5:0);
+if(i==B.i){const t=c+(g&1?len[i]-B.s:B.s)/v(i);if(t<best){best=t;bh=g;pr[g]=u}continue}const t=c+len[i]/v(i);if(t<D[g]){D[g]=t;pr[g]=u;push([t,g])}}}
+if(bh<0)return null;const hs=[bh];let g=pr[bh];while(g>=0){hs.push(g);g=pr[g]}hs.reverse();let m=0;hs.forEach((g,k)=>{const i=g>>1;m+=k==0?(g&1?A.s:len[i]-A.s):k==hs.length-1?(g&1?len[i]-B.s:B.s):len[i]});return{hs,m,s:best}}
+const cut=(i,s0,s1)=>{const p=pts[i],o=[];let s=0;const at=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];for(let j=1;j<p.length;j++){const l=Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1])*U;if(s+l>=s0&&!o.length)o.push(at(p[j-1],p[j],l?(s0-s)/l:0));if(o.length&&s+l<s1)o.push(p[j]);if(s+l>=s1-1e-6){o.push(at(p[j-1],p[j],l?(s1-s)/l:0));break}s+=l}return o};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const DIR=["east","southeast","south","southwest","west","northwest","north","northeast"],comps=a=>DIR[(Math.round(a/(Math.PI/4))+8)%8],ORD=["","first","second","third","fourth"];
+const nm=i=>E[i][3]<0?"":net.names[E[i][3]];
+const mg=new Map();marks.forEach(p=>{const k=Math.floor(p.x/4)*1000+Math.floor(p.y/4);mg.has(k)||mg.set(k,[]);mg.get(k).push(p)});
+const by=(x,y,not)=>{let b=[2.6];for(let a=-1;a<2;a++)for(let c=-1;c<2;c++)for(const p of mg.get((Math.floor(x/4)+a)*1000+Math.floor(y/4)+c)||[]){if(not.includes(p.i))continue;const d=Math.hypot(p.x-x,p.y-y);if(d<b[0])b=[d,p]}return b[1]};
+function road(a,b,walk){let A=sn(a),B=sn(b);if(A.d>9||B.d>9)return null;let r=search(A,B,walk);const cost=(r,A,B)=>r?r.m+(A.w+B.w)*U*3:1e18,air=Math.hypot(a.x-b.x,a.y-b.y)*U;
+if(cost(r,A,B)>air*2+350)for(const X of sns(a))for(const Y of sns(b)){if(X==A&&Y==B)continue;const t=search(X,Y,walk);if(cost(t,X,Y)<cost(r,A,B)*.85)r=t,A=X,B=Y}
+if(!r)return null;
+const H=r.hs,seg=H.map((g,k)=>{const i=g>>1,f=k==0,l=k==H.length-1;let s0=0,s1=len[i];if(f&&l)[s0,s1]=[Math.min(A.s,B.s),Math.max(A.s,B.s)];else if(f)g&1?s1=A.s:s0=A.s;else if(l)g&1?s0=B.s:s1=B.s;const p=cut(i,s0,s1);if(g&1)p.reverse();return{g,i,p,m:s1-s0}});
+const path=[],steps=[];let cur=null,left=0,right=0,last=nm(seg[0].i);const used=[a.i,b.i],W=walk?"Walk":"Drive";
+const say=(t,s,p,h)=>{cur={t,s,m:0,at:p,h};steps.push(cur);left=right=0};
+seg.forEach((s,k)=>{const n=nm(s.i),hw=E[s.i][2]==3,q0=s.p[0],q1=s.p.find(z=>Math.hypot(z[0]-q0[0],z[1]-q0[1])>.5)||s.p[s.p.length-1],hd=Math.atan2(q1[1]-q0[1],q1[0]-q0[0]);
+if(!k)say("go",`${W} ${comps(hd)}${n?" on "+n:""}`,q0,hd);
+else{const P=seg[k-1],d=defl(P.g,s.g),ad=Math.abs(d),pn=nm(P.i),ph=E[P.i][2]==3,nd=endOf(P.g),L=inc[nd].filter(g=>g>>1!=P.i),sd=d<0?"left":"right";let l=0,rt=0,fork=0;for(const g of L){if(!E[g>>1][2]&&g!=s.g)continue;const z=defl(P.g,g);if(z<-.6&&z>-2.6)l=1;if(z>.6&&z<2.6)rt=1;if(g!=s.g&&Math.abs(z)<.6)fork=1}left+=l;right+=rt;
+const lm=by(q0[0],q0[1],used),at=lm?` by ${lm.n}`:"",on=n&&(n!=last||ad<.7)?" onto "+n:"";if(n)last=n;
+if(hw&&!ph)say("ramp",n?`Join ${n}`:"Join the highway",q0,hd);
+else if(!hw&&ph)say(d<0?"sl":"sr",`Leave the highway${on}`,q0,hd);
+else if(hw&&ph){if(n&&pn&&n!=pn)say(d<0?"sl":"sr",`Keep ${sd} for ${n}`,q0,hd)}
+else if(ad>.72){const c=d<0?left:right,o=c>1&&c<5?ORD[c]:"";say(ad>2.2?(d<0?"ul":"ur"):(d<0?"l":"r"),(ad>2.2?`Turn sharp ${sd}`:o?`Take the ${o} ${sd}`:`Turn ${sd}`)+on+at,q0,hd);if(lm)used.push(lm.i)}
+else if(ad>.38&&fork)say(d<0?"sl":"sr",`Bear ${sd}${on}`,q0,hd);
+else if(n&&pn&&n!=pn&&cur.m>40&&!seg.slice(k,k+9).some(z=>nm(z.i)==pn))say("go",`Continue on ${n}`,q0,hd);
+else if(n&&!pn&&!/ on(to)? /.test(cur.s)&&!hw&&cur.m<25)cur.s=cur.s.replace(/( by .*)?$/,m=>` onto ${n}${m}`)}
+cur.m+=s.m;path.push(...(k?s.p.slice(1):s.p))});
+for(let k=1;k<steps.length;k++)if(steps[k].t=="go"&&steps[k].m<30){steps[k-1].m+=steps[k].m;steps.splice(k--,1)}
+for(let k=0;k<steps.length-1;k++)if(steps[k].m<16&&k&&"lr".includes(steps[k].t)){steps[k].s+=`, then ${steps[k+1].s[0].toLowerCase()+steps[k+1].s.slice(1)}`;steps[k].m+=steps[k+1].m;steps[k].h=steps[k+1].h;steps.splice(k+1,1)}
+const z=path[path.length-1],y=path[path.length-2]||z,cr=(z[0]-y[0])*(b.y-z[1])-(z[1]-y[1])*(b.x-z[0]),off=Math.hypot(b.x-z[0],b.y-z[1])*U;
+steps.push({t:"end",s:off<8?`${cap(b.n)} is here`:`${cap(b.n)} is on the ${cr>0?"right":"left"}${off>45?`, about ${Math.round(off/10)*10} m from the road`:""}`,m:0,at:[b.x,b.y],h:Math.atan2(b.y-z[1],b.x-z[0])});
+const ex=(A.d+B.d)*U;return{by:walk?"walk":"drive",m:r.m+ex,min:walk?(r.m+ex)/2.7/60:r.s/60+ex/3/60+.4,path:[[a.x,a.y],...path,[b.x,b.y]],steps}}
+const D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)*U,cache=new Map(),pt=(n,x,y,i)=>({n,x,y,i:i||"t"+x+y});
+const S=stops.map(s=>pt(`the ${s[0]} stop`,s[1],s[2])),FE=FERRY.map(f=>pt(`the ${f[0]} terminal`,f[1],f[2])),RL=Object.values(LINES).map(l=>[l[0],l[1],l[2].map(s=>pt(s[0]+' station',s[1],s[2]))]);
+const close=(L,o)=>L.reduce((b,s)=>{const d=D(s,o);return d<b[0]?[d,s]:b},[1e9]);
+const line=(a,b)=>[[a.x,a.y],[b.x,b.y]];
+const foot=(a,b)=>D(a,b)<14?null:road(a,b,1)||{by:"walk",m:D(a,b)*1.2,min:D(a,b)*1.2/162,path:line(a,b),steps:[{t:"go",s:`Walk ${comps(Math.atan2(b.y-a.y,b.x-a.x))} to ${b.n}`,m:D(a,b),at:[a.x,a.y],h:Math.atan2(b.y-a.y,b.x-a.x)}]};
+const isHome=o=>o.i[0]=="h"&&o.i[1]=="-",reach=(o,m,far)=>isHome(o)?far:m;
+const access=(a,b)=>{const w=foot(a,b);if(!w||w.min<6||!isHome(a)&&!isHome(b))return w;const r=road(a,b);if(!r)return w;const s=r.steps.map(x=>({...x}));if(isHome(a))s[s.length-1].s=`Park near ${b.n}`;else s[0].s=`Pick up your car. ${s[0].s}`;return{...r,steps:s}};
+const wrapUp=(by,parts)=>{parts=parts.filter(Boolean);return{by,parts,m:parts.reduce((s,p)=>s+p.m,0),min:parts.reduce((s,p)=>s+p.min,0)}};
+function ride(by,A,B,t,skip,label){const r=by=="bus"?road(A,B):null,m=r?r.m:D(A,B)*1.15,v={bus:10,rail:19,ferry:8}[by],w={bus:1.4,rail:1.3,ferry:.6}[by];
+const h=Math.atan2(B.y-A.y,B.x-A.x),at=[A.x,A.y];return{by,m,min:w+(skip?.6:m/v/60),path:r?r.path:line(A,B),steps:[{t:by,s:label,m,at,h},{t:by,s:t,m:0,at:[B.x,B.y],h}]}}
+function leg(a,b,mode,o={}){const k=[a.i,b.i,mode,o.skip?1:0].join();if(cache.has(k))return cache.get(k);const d=D(a,b);let r=null;
+if(mode=="walk")r=wrapUp("walk",[foot(a,b)]);
+if(mode=="drive"){const t=d<14?foot(a,b):road(a,b,0);if(t)r=wrapUp("drive",[t])}
+if(mode=="bus"){const[da,A]=close(S,a),[db,B]=close(S,b);if(da<reach(a,650,2600)&&db<reach(b,650,2600)&&A!=B&&D(A,B)>350)r=wrapUp("bus",[access(a,A),ride("bus",A,B,`Get off at ${B.n}`,o.skip,`Catch any city bus at ${A.n}. ${o.skip?`Sit down, choose Skip Journey and pick ${B.n}`:`Ride toward ${B.n}`}`),access(B,b)])}
+if(mode=="rail"){let z=null;for(const[n,ty,L]of RL){const[da,A]=close(L,a),[db,B]=close(L,b);if(A==B||da>reach(a,900,3000)||db>reach(b,900,3000))continue;if(!z||da+db<z[0])z=[da+db,n,A,B]}if(z){const[,n,A,B]=z;r=wrapUp("rail",[access(a,A),ride("rail",A,B,`Get off at ${B.n}`,o.skip,`Take the ${n} from ${A.n} to ${B.n}`),access(B,b)])}}
+if(mode=="ferry"){const[da,A]=close(FE,a),[db,B]=close(FE,b);if(A!=B&&da<1300&&db<1300&&d>700)r=wrapUp("ferry",[foot(a,A),ride("ferry",A,B,`Get off at ${B.n}`,o.skip,`Take the $50 ferry from ${A.n} to ${B.n}`),foot(B,b)])}
+if(mode=="taxi"){const t=road(a,b,0);if(t)r=wrapUp("taxi",[{by:"taxi",m:t.m,min:1.2+(o.skip?.5:t.min),path:t.path,steps:[{t:"taxi",s:`Call Paradise Taxi or RydeMe and ask for ${b.n}`,m:t.m,at:[a.x,a.y],h:0},{t:"end",s:`Get out at ${b.n}`,m:0,at:[b.x,b.y],h:0}]}])}
+if(mode=="boat")r=wrapUp("boat",[{by:"boat",m:d,min:d/18/60+2,path:line(a,b),steps:[{t:"boat",s:`Take a boat or helicopter ${comps(Math.atan2(b.y-a.y,b.x-a.x))} to ${b.n}`,m:d,at:[a.x,a.y],h:Math.atan2(b.y-a.y,b.x-a.x)}]}]);
+cache.set(k,r);return r}
+const options=(a,b,o)=>{const d=D(a,b),L=[];if(d<1800)L.push("walk");L.push("drive","bus","rail","ferry","taxi");const z=L.filter(m=>leg(a,b,m,o));if(sn(a).d>9||sn(b).d>9)return["boat"];return z.length?z:["boat"]};
+function choose(a,b,how,o,n=0){const d=D(a,b),L=options(a,b,o);if(L[0]=="boat")return"boat";if(d<230&&L.includes("walk"))return"walk";if(how=="car"||how=="mix"&&n%2==0)return L.includes("drive")?"drive":L[0];
+if(d<400&&L.includes("walk"))return"walk";const T=L.filter(m=>m=="bus"||m=="rail").map(m=>[leg(a,b,m,o).min*(m=="rail"?.8:1),m]).sort((x,y)=>x[0]-y[0]);if(T.length&&(T[0][0]<11||how!="transit"))return T[0][1];return how=="mix"&&L.includes("drive")?"drive":L.includes("taxi")?"taxi":L[0]}
+return{leg,options,choose,road,snap,sn,pts,E,len,names:net.names,main:i=>comp[E[i][0]]==main}}
+if(typeof module!="undefined")module.exports={Nav,LINES};
+</script><script>// scene prompts: by group or type, then role ("any" is shared)
+const SC={
+eat:{any:["Take a table facing the street. Order something you can't pronounce.","Stay for the whole meal. No phone until the bill comes.","Pretend you're reviewing it for the paper. Be harsh but fair."],tourist:["Ask what's local, then order that."],fixer:["Your contact picked the place. Sit where you can see the door."],exec:["A working lunch. Let the other side bring up money first."],creator:["Get the overhead shot before anyone touches the food."]},
+cafe:{any:["Coffee first, talking later. Watch the street wake up.","Become a regular. Same seat, same order, every time you're in the area.","Eavesdrop on the next table for a minute."],fixer:["Read the messages you've been ignoring. Only one of them matters."],exec:["Clear the inbox before the city notices you're up."],creator:["Plan today's posts over a second cup."]},
+fast:{any:["Eat it in the car with the radio up.","No shame. Get the combo."]},street:{any:["Eat it standing up, two steps from the cart.","Tip well and ask where they'd go tonight."]},
+bar:{any:["One drink, one good story. Then decide if you're staying.","Find the best stool and hold it.","Talk to whoever's on their own."],tourist:["Ask the bartender what visitors always get wrong."],fixer:["You're here to listen. Somebody at this bar knows something."],exec:["Celebrate a deal that hasn't quite closed."],creator:["Sunset, skyline, drink. You know the shot."]},
+club:{any:["Dance for at least one full song.","Arrive like you're on the list."],fixer:["Hold court in a booth. People come to you."]},
+gym:{any:["Leave the phone in the locker. Finish the whole set.","Train like you've got a beach day coming."],creator:["Film one set. Do the other four properly."],exec:["Forty minutes between meetings. Make it count."]},
+salon:{any:["Sit down with no plan and trust the stylist.","Fresh look before the evening starts."],fixer:["Stylists hear everything. Listen."]},
+spa:{any:["Phone off. Walk the building slowly and claim a quiet corner."]},meditate:{any:["Follow the breathing prompts, then sit for a minute longer than you need to."]},tattoo:{any:["Browse the wall for a while. Commit, or make up an excuse.","Get the one you've been putting off."]},
+hidden:{any:["Go in quietly, look at everything, leave it as you found it.","Work out who was here last."]},
+inside:{any:["Walk the whole place once before you sit down.","Act like you're here every week.","Sit in the lobby and guess why everyone else is in town."],fixer:["The meeting isn't on anyone's calendar. Pick a seat with a view of the entrance.","A client is waiting here. Learn the exits before you say hello."],exec:["Take the meeting here. Neutral ground, good chairs.","Investors land today. Make sure the first room they see impresses."],tourist:["You're only here for the architecture. Look up."],creator:["Quick tour video. Narrate it like you own the building."]},
+office:{any:["First day on the job. Find your floor, find your desk, find the coffee.","You're early for an interview. Learn the building while you wait."],fixer:["The meeting isn't on anyone's calendar. Keep it short."],exec:["Walk the floor before you take a single call.","Board presentation at ten. Rehearse in the lobby."],tourist:["You're only here for the architecture. Look up."],creator:["Office tour. Narrate it like you own the company."]},
+hotel:{any:["Check in under a name you've always liked.","Sit in the lobby and guess why each guest is in town."],tourist:["Inspect it like you're choosing for next year."],fixer:["A client is staying here. Learn the exits before you say hello."],exec:["Out-of-town investors land today. Make sure the lobby impresses."]},
+home:{any:["You're apartment hunting. Decide which balcony is yours.","Visit a friend who moved here and won't stop talking about it."],fixer:["Someone in this building owes a favor. Today you only look."]},
+civic:{any:["You have one form to hand in and nobody knows which desk.","Jury duty energy. Sit, wait, people-watch."]},
+shop:{any:["Buy one thing you'd never normally wear, and wear it out of the store.","Set a budget. Ignore it."],creator:["Three looks, one mirror."],tourist:["Find the worst souvenir in the building."],fixer:["New city, new jacket. Dress for the person you're meeting."]},
+mall:{any:["Do a full lap before you buy anything.","Meet someone by the entrance and wander."]},car:{any:["Look under every hood like you know what you're seeing.","Pick the one you'd drive home."]},errand:{any:["Snacks for the road. Read every label.","The most normal errand of the day. Enjoy it."]},
+golf:{any:["Play it properly. Quiet on the tee."],exec:["Close the deal by the ninth hole."],fixer:["Favors get asked on the back nine."]},minigolf:{any:["Loser buys ice cream."]},pool:{any:["Rack them up and take your time.","Play whoever's at the table."]},arcade:{any:["Beat the high score or lose track of time trying."]},hoop:{any:["First to eleven.","Work on free throws until you hit five in a row."]},sport:{any:["Warm up, pick a side, make up the rules."]},
+race:{any:["Learn the course on lap one, race it on lap two."]},drone:{any:["Fly it once for the view, once for the time."]},thrill:{any:["Steady hands. Try to beat your own score."]},jump:{any:["Enjoy the view for a full minute before you go."]},
+beach:{any:["Shoes off. Swim, dry off, repeat.","Find a patch of sand and do nothing at all."]},nature:{any:["Walk until you can't hear traffic.","Find the best viewpoint and stay for the light to change."],creator:["Wait for the light. It's worth it."]},fish:{any:["Cast a line and let the clock run."]},marina:{any:["Pick out the boat you'd buy.","Walk every jetty."],fixer:["Boats come and go here without questions. Notice which ones."]},zoo:{any:["Pick a favorite and defend your choice."]},
+sight:{any:["Read every sign like a real tourist.","Take one photo you'd put on a postcard."],creator:["Find the angle nobody else has."],exec:["Ten minutes off the clock. Walk around it once."]},art:{any:["Stand in front of it for a full minute before you decide.","Guess what the artist was angry about."]},arena:{any:["Find a seat and imagine it full."]},show:{any:["Arrive early, find your seat, wait for the lights."]},ride:{any:["Watch the arrivals and invent where they've been.","Take the scenic way for once."]},puzzle:{any:["Get out your phone and take a photo of anything with a number on it.","Look at it from the other side before you try anything."]},quest:{any:["Say yes before you know what you've agreed to.","Hear them out. You can always leave, probably."]},
+meet:{any:["Slow down and see who's around. It won't always happen on the first visit.","Mind your own business, unless it looks interesting.","Hear the whole story before you pick a side."]},wild:{any:["Turn the engine off and walk the last stretch.","Stay downwind and stay patient."]},stunt:{any:["Walk the landing first. Then go faster than feels right.","Three tries. The third one counts."]},guns:{any:["Ask what they'd recommend for a quiet neighborhood."]},garage:{any:["Drop off the car nobody should see today."]},
+bank:{any:["Stand in line like a customer first. Count the cameras.","Decide who talks and who carries. Then don't change the plan."],fixer:["You never go in. You just know when the shift changes."]},smash:{any:["Browse for a minute. Then stop browsing.","Pick the way out before you pick the case."]},gang:{any:["Watch from across the street and count heads.","Quiet way in, loud way out."]},safe:{any:["Look for the code before you look for the safe.","Somebody always writes the number down."]},fence:{any:["Don't argue about the first price. Argue about the second."]},
+treasure:{any:["Search the place like you hid it yourself.","Finders keepers."]},dive:{any:["Check your air, then follow the debris.","Go slow near the wreck. Something else may live there."]},collect:{any:["One more for the shelf.","Look up, then look behind things."]},ridefind:{any:["If it's here, it's yours. If it isn't, get a coffee and come back.","Circle the block once. Act like you've lost your keys."]},
+odd:{any:["No spoilers. Look around and work out what happened here.","Tell someone about it later and watch them not believe you."]}};
+const TIP={both:{gym:"Working out together builds the relationship.",pool:"Play each other. It counts as couple time.",minigolf:"A proper date activity, and it builds the relationship.",golf:"Play the round as a pair.",club:"Dance together. It builds the relationship.",bar:"Have a drink together. It counts as couple time.",eat:"Sharing a meal builds the relationship.",cafe:"Get something together. It counts as couple time.",salon:"Take turns in the chair. Haircuts count as couple time.",shop:"Shop together and dress each other.",beach:"Swimming together builds the relationship.",nature:"A long walk together counts as couple time.",hotel:"Arrive as a couple. Nobody questions it.",office:"One of you has the meeting, the other plays the assistant.",fish:"One casts, one critiques."},
+lucia:{salon:"Lucia can get hair, makeup and nails done.",gym:"Regular visits stop Strength and Cardio from fading.",meditate:"Each meditation spot counts once for Lucia.",fish:"Fishing raises Focus.",golf:"Golf raises Focus.",pool:"Pool raises Focus."},
+jason:{salon:"Jason can get a haircut and a beard trim.",gym:"Regular visits stop Strength and Cardio from fading.",meditate:"Each meditation spot counts once for Jason.",fish:"Fishing raises Focus.",golf:"Golf raises Focus.",pool:"Pool raises Focus."}};
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const scene=(o,role,beat,room)=>{const L=LIFE[role]||{},u=room&&room.u||{},s=SC[o.k]||{any:["Take a proper look around."]},r=s[role]||s[L.as],at=a=>a[hash(o.i)%a.length];
+if(u[role])return u[role];if(beat)return at(beat[2]);if(u["*"])return u["*"];if(r&&(hash(o.i)%3||!o.g))return at(r);return o.g||at(s.any)};
+
+// what there is to do here, by type
+const GOAL={bank:"Empty the drawers, or the vault if there is one, and lose the police before you sell the bills.",smash:"Break the cases, check the back room for a safe, and take it all to a fence.",gang:"Get past the guards, open the safe and leave with the goods.",safe:"Find the code or crack it, and empty the safe.",fence:"Sell what you've picked up.",treasure:"Find the stash.",dive:"Dive down and search the site.",collect:"Find it and add it to the set.",ridefind:"Find it parked, then drive it to a garage before someone notices.",meet:"See if it happens to you. Encounters come and go, so give it a few minutes.",puzzle:"Work it out on the spot, or scan it with WAiNK.",quest:"Start the side mission.",wild:"Find the animal. Photo or trophy, your choice.",stunt:"Land it clean.",race:"Enter and finish on the podium.",drone:"Fly the course and beat the target time.",jump:"Jump, steer and land on the mark.",thrill:"Shoot for a gold score.",hoop:"Sink a few shots. It raises Focus.",meditate:"Follow the prompts. It raises Focus for good.",fish:"Land something worth a photo.",arcade:"Set a high score.",pool:"Win a rack.",minigolf:"Finish under par.",golf:"Play a round.",guns:"Restock before the next job.",garage:"Somewhere to keep the car."};
+</script><script>function LeoMap(cv,src,db,onPick,look){
+const ctx=cv.getContext("2d"),off=document.createElement("canvas"),ox=off.getContext("2d");
+let W=0,H=0,dpr=1,cx=505,cy=510,z=8,A=0,stops=[],home=null,legs=[],hi=null,step=null,dots=[],field=null,level=0,groups=[],moved_=null,sel=null,raf=0,late=0,snap=null;
+const PAL={
+l:{sea:"#1f7da6",w:["#2d90b2","#46a8be","#63bdca","#82d0d4"],coast:"#fffaf0",land:"#fbf0d3",h0:"#f6e6bf",h1:"#efd9a8",h2:"#e4c78d",urb:"#f5e4da",park:"#ebe0b3",pool:"#82d0d4",sand:"#ffd98a",bld:"#dcb9b6",shade:"#c39a9c",road:"#ffffff",edge:"#e2ccc5",hw:"#ffab4f",hwe:"#e0822b",rail:"#8f8196",wall:"#c79fa0",txt:"#3d2150",wtxt:"#0d5c6c",halo:"#fff8ec",route:"#cf1d68",case:"#ffffff"},
+d:{sea:"#0d2e4a",w:["#113853","#164460","#1c516e","#286985"],coast:"#3f7f97",land:"#2f2645",h0:"#372d50",h1:"#41355d",h2:"#4e406d",urb:"#392c52",park:"#3d3a4a",pool:"#286985",sand:"#6b5437",bld:"#5d4a7d",shade:"#1f1631",road:"#7f6fa3",edge:"#2a1f40",hw:"#d18a45",hwe:"#7a4a22",rail:"#a79db8",wall:"#6f5b90",txt:"#f8ecff",wtxt:"#a9dcea",halo:"#20132f",route:"#ff6ea6",case:"#1d1030"}};
+const TOWN=[["Vice City",470,505],["Vice Beach",563,500],["Key Lento",437,697],["Port Gellhorn",306,392],["Ambrosia",416,381],["Waning Sands",503,384],["Hamlet",428,612],["Watson Bay",352,617],["Capri",292,506],["Mount Kalaga",372,290]];
+const HOOD=[["Downtown",489,516],["Tequesta",481,544],["Bayside",499,481],["Crosstown",487,470],["Stockyard",501,454],["Decor District",504,442],["Little Cuba",472,512],["Rockridge",468,486],["Salton",470,532],["Southside",455,578],["Airport",449,543],["Port of Vice City",526,526],["Ocean Beach",563,490],["Washington Beach",558,446],["Catalan Key",506,573],["Gloriana Key",533,571],["Starfish Island",541,498],["Leaf Links",530,436],["La Perle",478,458],["Waxman Island",522,494],["Tequesta Retreat",507,546]];
+const WATER=[["Gulf of Leonida",222,560,0],["Atlantic Ocean",606,430,0],["Lake Leonida",450,362,1.5],["Lake Tallaloko",458,289,2.5],["Capri Sound",272,482,2.5],["Bobcat Bight",286,556,2.5],["Partridge Bay",445,233,3],["Bocamar Bay",295,372,4],["Peregrine Bay",478,640,3],["Wetman Bay",375,664,5]];
+const dark=()=>{const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);return m&&+m[0]+ +m[1]+ +m[2]<380};
+const ROUND={w0:.6,w1:.6,w2:.6,w3:.5,land:.4,h0:.9,h1:.9,h2:.9,urb:.3,park:.3,sand:.35,bld:0,dock:0,ln:.12,pool:.12,road:.22,hw:.45,rail:.3};
+function shape(rings,q,r){const p=new Path2D;for(const g of rings){const n=g.length/2,X=new Float32Array(n),Y=new Float32Array(n);let x=0,y=0;for(let i=0;i<n;i++){x+=g[2*i];y+=g[2*i+1];X[i]=x/q;Y[i]=y/q}
+for(let i=0;i<=n;i++){const k=i%n,a=(k+n-1)%n,b=(k+1)%n,la=Math.hypot(X[a]-X[k],Y[a]-Y[k])||1,lb=Math.hypot(X[b]-X[k],Y[b]-Y[k])||1,ta=Math.min(.5,r/la),tb=Math.min(.5,r/lb),ex=X[k]+(X[b]-X[k])*tb,ey=Y[k]+(Y[b]-Y[k])*tb;if(!i){p.moveTo(ex,ey);continue}p.lineTo(X[k]+(X[a]-X[k])*ta,Y[k]+(Y[a]-Y[k])*ta);p.quadraticCurveTo(X[k],Y[k],ex,ey)}p.closePath()}return p}
+const build=(o,q)=>{const r={};for(const k in o)if(o[k].length)r[k]=shape(o[k],q,ROUND[k]);return r};
+const rails=new Path2D;src.coarse.rails.forEach(g=>{let x=0,y=0;for(let i=0;i<g.length;i+=2){x+=g[i];y+=g[i+1];i?rails.lineTo(x/32,y/32):rails.moveTo(x/32,y/32)}});delete src.coarse.rails;
+const coarse=build(src.coarse,16),tiles=new Map(src.tiles.map(t=>[t.join("_"),null]));
+const need=k=>{if(tiles.get(k)!==null)return;tiles.set(k,0);src.load(k).then(o=>{tiles.set(k,build(o,64));full()}).catch(()=>tiles.set(k,null))};
+// highways: smooth ribbons, one shape for the whole state
+const ways=src.hw.map(g=>{const n=g.length/3,X=new Float32Array(n),Y=new Float32Array(n),V=new Float32Array(n),p=new Path2D;let x=0,y=0,v=0,b=[1e9,1e9,-1e9,-1e9];for(let i=0;i<n;i++){x+=g[3*i];y+=g[3*i+1];v+=g[3*i+2];X[i]=x/128;Y[i]=y/128;V[i]=v/256;b=[Math.min(b[0],X[i]),Math.min(b[1],Y[i]),Math.max(b[2],X[i]),Math.max(b[3],Y[i])]}
+const L=[],M=[];for(let i=0;i<n;i++){const a=Math.max(0,i-1),c=Math.min(n-1,i+1),d=Math.hypot(X[c]-X[a],Y[c]-Y[a])||1,u=-(Y[c]-Y[a])/d*V[i],w=(X[c]-X[a])/d*V[i];L.push([X[i]+u,Y[i]+w]);M.push([X[i]-u,Y[i]-w])}
+const side=(a,go)=>{go?p.lineTo(a[0][0],a[0][1]):p.moveTo(a[0][0],a[0][1]);for(let i=1;i<n-1;i++)p.quadraticCurveTo(a[i][0],a[i][1],(a[i][0]+a[i+1][0])/2,(a[i][1]+a[i+1][1])/2);p.lineTo(a[n-1][0],a[n-1][1])};side(L);side(M.reverse(),1);p.closePath();return{p,b}});
+const major=[new Path2D,new Path2D,new Path2D,new Path2D],street=[];
+src.net.edges.forEach(e=>{if(e[2]>3)return;const g=e[4],q=64,p=major[e[2]],P=[];let x=0,y=0;for(let i=0;i<g.length;i+=2){x+=g[i];y+=g[i+1];P.push([x/q,y/q]);i?p.lineTo(x/q,y/q):p.moveTo(x/q,y/q)}
+if(e[3]>=0){let b=[0];for(let i=0;i<P.length-1;i++)for(let j=i+1;j<Math.min(P.length,i+4);j++){const d=Math.hypot(P[j][0]-P[i][0],P[j][1]-P[i][1]);let bow=0;for(let k=i+1;k<j;k++)bow=Math.max(bow,Math.abs((P[k][0]-P[i][0])*(P[j][1]-P[i][1])-(P[k][1]-P[i][1])*(P[j][0]-P[i][0]))/(d||1));if(d>b[0]&&bow<.12)b=[d,P[i],P[j]]}if(b[0])street.push([src.net.names[e[3]],b[0],(b[1][0]+b[2][0])/2,(b[1][1]+b[2][1])/2,Math.atan2(b[2][1]-b[1][1],b[2][0]-b[1][0]),e[2]])}});street.sort((a,b)=>b[1]-a[1]);
+const pt=(x,y)=>{const c=Math.cos(A),s=Math.sin(A),a=(x-cx)*z,b=(y-cy)*z;return[W/2+a*c-b*s,H/2+a*s+b*c]};
+const inv=(X,Y)=>{const c=Math.cos(A),s=Math.sin(A),a=X-W/2,b=Y-H/2;return[cx+(a*c+b*s)/z,cy+(b*c-a*s)/z]};
+const PADDING=.18;
+function base(){late=0;if(!W)return;const c=PAL[dark()?"d":"l"],px=W*PADDING,py=H*PADDING,w=W+2*px,h=H+2*py;off.width=w*dpr;off.height=h*dpr;ox.fillStyle=c.sea;ox.fillRect(0,0,off.width,off.height);
+const s=z*dpr,co=Math.cos(A)*s,si=Math.sin(A)*s;ox.setTransform(co,si,-si,co,(w/2)*dpr-cx*co+cy*si,(h/2)*dpr-cx*si-cy*co);
+const R=Math.hypot(w,h)/2/z,fine=z>=3.4,sets=[];let gap=!fine;if(fine)for(const k of tiles.keys()){const[a,b]=k.split("_").map(Number);if(a*64>cx+R||a*64+64<cx-R||b*64>cy+R||b*64+64<cy-R)continue;const t=tiles.get(k);if(t)sets.push(t);else{need(k);gap=true}}
+const put=(L,ks)=>{for(const k of ks){ox.fillStyle=k[0]=="w"?c.w[k[1]]:c[k];for(const t of L)if(t[k])ox.fill(t[k],"evenodd")}};
+const line=(L,k,col,px)=>{ox.strokeStyle=col;ox.lineWidth=px/z;for(const t of L)if(t[k])ox.stroke(t[k])};
+const ground=L=>{put(L,["w0","w1","w2","w3"]);line(L,"land",c.coast,z<5?2:3);put(L,["land","h0","h1","h2","urb","park","sand"])};
+ox.lineCap=ox.lineJoin="round";
+if(gap){ground([coarse]);const far=z<1.6?[2]:z<3?[1,2]:[0,1,2],wide=k=>Math.max([.8,1.2,1.8][k]/z,[.16,.36,.6][k]);
+if(z>1.6)for(const k of far){ox.strokeStyle=c.edge;ox.lineWidth=wide(k)+1.2/z;ox.stroke(major[k])}
+for(const k of far){ox.strokeStyle=c.road;ox.lineWidth=wide(k);ox.stroke(major[k])}
+}
+if(sets.length){ground(sets);if(z>7)line(sets,"road",c.edge,z>18?2.4:1.6);put(sets,["road"]);
+if(z>13){ox.save();const q=[1.6,2.2],a=co/(z*dpr),b=si/(z*dpr);ox.translate((q[0]*a+q[1]*b)/z,(q[1]*a-q[0]*b)/z);ox.fillStyle=c.shade;for(const t of sets)if(t.bld)ox.fill(t.bld,"evenodd");ox.restore()}
+if(z>8)for(const t of sets)if(t.dock){ox.fillStyle=c.coast;ox.fill(t.dock)}
+if(z>4.6)put(sets,["bld"]);if(z>13)line(sets,"bld",c.wall,1);ox.fillStyle=c.pool;for(const t of sets)if(t.pool)ox.fill(t.pool,"evenodd")}
+{const see=ways.filter(w=>w.b[0]<cx+R&&w.b[2]>cx-R&&w.b[1]<cy+R&&w.b[3]>cy-R),fat=Math.max((z<2?.5:z<4?.9:z<7?1:.2)/z,z<24?.08:0),rim=(z>14?2.4:1.8)/z;ox.lineJoin="round";ox.strokeStyle=c.hwe;ox.lineWidth=fat+rim;for(const w of see)ox.stroke(w.p);ox.fillStyle=ox.strokeStyle=c.hw;ox.lineWidth=fat;for(const w of see){ox.fill(w.p);ox.stroke(w.p)}}
+if(z>5.5){const w=Math.max(1.4/z,.1);ox.lineCap="round";ox.strokeStyle=c.rail;ox.lineWidth=w;ox.stroke(rails);if(z>9){ox.lineCap="butt";ox.lineWidth=Math.max(5.5/z,.26);const g=Math.max(9/z,.42);ox.setLineDash([1.3/z,g]);ox.stroke(rails);ox.setLineDash([]);ox.lineCap="round"}}
+snap={cx,cy,z,A,px,py,w,h};paint();if(field&&moved_)moved_()}
+const full=()=>{clearTimeout(late);late=setTimeout(()=>requestAnimationFrame(base),0)};
+let used=[];const free=b=>{if(b[2]<0||b[0]>W||b[3]<0||b[1]>H||used.some(o=>o[0]<b[2]&&o[2]>b[0]&&o[1]<b[3]&&o[3]>b[1]))return false;used.push(b);return true};
+const F="Figtree,sans-serif";
+function label(t,x,y,f,c,pad=4,a=0,wet=0){ctx.font=f+" "+F;const w=ctx.measureText(t).width,h=parseInt(f.match(/(\d+)px/)[1]),ew=Math.abs(w*Math.cos(a))+Math.abs(h*Math.sin(a)),eh=Math.abs(w*Math.sin(a))+Math.abs(h*Math.cos(a));if(!free([x-ew/2-pad,y-eh/2-pad,x+ew/2+pad,y+eh/2+pad]))return;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.textAlign="center";ctx.textBaseline="middle";if(!wet){ctx.lineWidth=4;ctx.lineJoin="round";ctx.strokeStyle=c.halo;ctx.strokeText(t,0,0)}ctx.fillStyle=wet?c.wtxt:c.txt;ctx.fillText(t,0,0);ctx.restore()}
+// browsing: nearby places share one bubble until there's room to show them apart
+const NEAR=s=>s<5?46:s<12?38:32,SPLIT=26,stamps=new Map;
+function gather(){level=Math.round(Math.log2(z)*2);const s=2**(level/2);if(s>=SPLIT){groups=field.map(p=>({x:p.x,y:p.y,a:[p]}));return}const r=NEAR(s)/s,g=new Map,key=(a,b)=>a*4096+b;for(const p of field){const k=key(Math.floor(p.x/r),Math.floor(p.y/r));(g.get(k)||g.set(k,[]).get(k)).push(p)}
+const seen=new Set;groups=[];for(const p of field){if(seen.has(p))continue;const a=[],i=Math.floor(p.x/r),j=Math.floor(p.y/r);for(let u=-1;u<2;u++)for(let v=-1;v<2;v++)for(const o of g.get(key(i+u,j+v))||[])if(!seen.has(o)&&Math.hypot(o.x-p.x,o.y-p.y)<=r){seen.add(o);a.push(o)}
+let x=0,y=0;const n={};a.forEach(o=>{x+=o.x;y+=o.y;const c=look(o).g;n[c]=(n[c]||0)+1});groups.push({x:x/a.length,y:y/a.length,a,n})}
+// bubbles that would still touch become one
+groups.sort((a,b)=>b.a.length-a.a.length);const keep=[];for(const q of groups){const o=keep.find(k=>Math.hypot(k.x-q.x,k.y-q.y)*s<(k.a.length>99?40:34));if(!o){keep.push(q);continue}o.a.push(...q.a);for(const c in q.n)o.n[c]=(o.n[c]||0)+q.n[c]}
+groups=keep;groups.forEach(q=>{const[c,m]=Object.entries(q.n).sort((c,d)=>d[1]-c[1])[0];q.g=m>=q.a.length*.6?c:""})}
+function stamp(o){const l=look(o),k=l.g+dpr+(l.dim?"-":"")+(l.on?"+":"");if(!stamps.has(k)){const c=document.createElement("canvas"),n=30;c.width=c.height=n*dpr;const x=c.getContext("2d");x.scale(dpr,dpr);x.beginPath();x.arc(15,15,12,0,7);x.fillStyle=l.c;x.fill();x.lineWidth=l.on?3.4:2.2;x.strokeStyle=l.on?"#ffc53d":"#fff";x.stroke();x.translate(15,15);x.scale(.6,.6);x.translate(-12,-12);x.lineCap=x.lineJoin="round";x.lineWidth=2.7;x.strokeStyle="#fff";x.stroke(new Path2D(l.i));stamps.set(k,c)}return stamps.get(k)}
+function crowd(c){if(Math.round(Math.log2(z)*2)!=level)gather();const near=[];for(const g of groups){const[x,y]=pt(g.x,g.y);if(x<-30||y<-30||x>W+30||y>H+30)continue;if(g.a.length==1){const p=g.a[0];if(p.i==sel)continue;ctx.globalAlpha=look(p).dim?.5:1;ctx.drawImage(stamp(p),x-15,y-15,30,30);ctx.globalAlpha=1;near.push([p,x,y])}
+else{const n=g.a.length,r=n>99?21:n>9?17:14;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle="#2a1238";ctx.fill();ctx.lineWidth=3.5;ctx.strokeStyle=g.g?look.c(g.g):"#8a6a9c";ctx.stroke();ctx.lineWidth=1.2;ctx.strokeStyle="#fff";ctx.beginPath();ctx.arc(x,y,r+2.2,0,7);ctx.stroke();ctx.fillStyle="#fff";ctx.font=`800 ${n>99?14:13}px ${F}`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(n>999?(n/1000).toFixed(1)+"k":n,x,y+.5);used.push([x-r-2,y-r-2,x+r+2,y+r+2])}}
+return near}
+function pin(x,y,t,col,ink,big){const r=big?17:14;ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-r*.5,y-r*.8,x-r,y-r*1.1,x-r,y-r*1.8);ctx.arc(x,y-r*1.8,r,Math.PI,0);ctx.bezierCurveTo(x+r,y-r*1.1,x+r*.5,y-r*.8,x,y);ctx.closePath();ctx.fillStyle=col;ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke();ctx.fill();ctx.fillStyle=ink;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=`800 ${big?17:15}px ${F}`;ctx.fillText(t,x,y-r*1.75)}
+const trace=P=>{ctx.beginPath();P.forEach((p,i)=>{const q=pt(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])})};
+function paint(){raf=0;if(!W||!snap)return;const c=PAL[dark()?"d":"l"];ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=c.sea;ctx.fillRect(0,0,W,H);
+const k=z/snap.z,o=pt(snap.cx,snap.cy);ctx.save();ctx.translate(o[0],o[1]);ctx.rotate(A-snap.A);ctx.scale(k,k);ctx.drawImage(off,-snap.w/2,-snap.h/2,snap.w,snap.h);ctx.restore();
+used=[];ctx.lineCap=ctx.lineJoin="round";
+legs.forEach((g,i)=>{const soft=hi!=null&&hi!=i;ctx.globalAlpha=soft?.35:1;for(const p of g.parts){const solid=p.by=="drive"||p.by=="bus"||p.by=="taxi";trace(p.path);ctx.setLineDash(solid?[]:p.by=="walk"?[1,8]:[10,7]);ctx.strokeStyle=c.case;ctx.lineWidth=solid?9:7;if(p.by!="walk")ctx.stroke();ctx.strokeStyle={bus:"#0b7a80",rail:"#7b3fb0",ferry:"#0b7a80"}[p.by]||c.route;ctx.lineWidth=5;ctx.stroke()}});ctx.setLineDash([]);ctx.globalAlpha=1;
+const near=stops.map(s=>pt(s.x,s.y));near.forEach(p=>used.push([p[0]-18,p[1]-48,p[0]+18,p[1]+4]));
+for(const d of dots){const[x,y]=pt(d.x,d.y);if(x<-9||y<-9||x>W+9||y>H+9)continue;ctx.beginPath();ctx.arc(x,y,z>13?7:z>5?5.5:4,0,7);ctx.fillStyle=d.c;ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke()}
+const lone=field?crowd(c):[];if(home){const p=pt(home.x,home.y);used.push([p[0]-16,p[1]-46,p[0]+16,p[1]+4]);pin(p[0],p[1],"H","#2a1238","#fff")}
+stops.map((s,i)=>[s,i]).reverse().forEach(([s,i])=>pin(near[i][0],near[i][1],i+1,sel==s.i?"#ffc53d":c.route,sel==s.i||dark()?"#2a1238":"#fff",sel==s.i));
+if(sel&&!stops.some(s=>s.i==sel)){const s=db.byId.get(sel);if(s){const p=pt(s.x,s.y);pin(p[0],p[1],field?"":"+","#ffc53d","#2a1238",1);if(field){ctx.save();ctx.translate(p[0],p[1]-30);ctx.scale(.8,.8);ctx.translate(-12,-12);ctx.lineWidth=2.6;ctx.strokeStyle="#2a1238";ctx.stroke(new Path2D(look(s).i));ctx.restore();label(s.n,p[0],p[1]+13,"700 14px",c,2)}}}
+if(step){const p=pt(step.at[0],step.at[1]);ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(step.h+A+Math.PI/2);ctx.beginPath();ctx.moveTo(0,-17);ctx.lineTo(12,13);ctx.lineTo(0,6);ctx.lineTo(-12,13);ctx.closePath();ctx.fillStyle="#ffc53d";ctx.strokeStyle="#2a1238";ctx.lineWidth=3;ctx.lineJoin="round";ctx.stroke();ctx.fill();ctx.restore();used.push([p[0]-18,p[1]-18,p[0]+18,p[1]+18])}
+stops.forEach((s,i)=>{if(z>7)label(s.n.length>28?s.n.slice(0,27)+"…":s.n,near[i][0],near[i][1]+14,"700 14px",c,2)});
+if(z<11)TOWN.forEach(l=>label(l[0],...pt(l[1],l[2]),`800 ${z<2?14:18}px`,c));
+WATER.forEach(l=>{if(z>l[3]&&z<16)label(l[0],...pt(l[1],l[2]),`italic 600 ${z<2?13:16}px`,c,4,0,1)});
+if(z>5&&z<34)HOOD.forEach(l=>label(l[0],...pt(l[1],l[2]),"800 15px",c));
+if(z>11){lone.forEach(([p,x,y])=>used.push([x-13,y-13,x+13,y+13]));for(const[p,x,y]of lone)if(z>24||p.q>3||z>17&&p.q>2)label(p.n.length>30?p.n.slice(0,29)+"…":p.n,x,y+22,"600 13px",c,1)}
+if(z>9)dots.forEach(d=>{if(z>22||d.q>3&&z>13){const p=pt(d.x,d.y);label(d.n,p[0],p[1]+15,"600 13px",c,1)}});
+if(z>12){const at={};ctx.font=`600 13px ${F}`;for(const s of street){if(s[1]*z<34)break;const p=pt(s[2],s[3]);if(p[0]<0||p[1]<0||p[0]>W||p[1]>H)continue;if(ctx.measureText(s[0]).width>s[1]*z*1.5)continue;const l=at[s[0]]||(at[s[0]]=[]);if(l.some(o=>Math.hypot(o[0]-p[0],o[1]-p[1])<230))continue;let a=s[4]+A;while(a>Math.PI/2)a-=Math.PI;while(a<-Math.PI/2)a+=Math.PI;l.push(p);label(s[0],p[0],p[1],"600 13px",c,3,a)}}
+else if(z>1.4)src.routes.forEach(r=>label(r[0],...pt(r[1],r[2]),"700 13px",c,8))}
+const req=()=>{raf||(raf=requestAnimationFrame(paint));const s=snap;if(!s)return;const r=z/s.z,o=pt(s.cx,s.cy),out=Math.abs(o[0]-W/2)>s.px*.85||Math.abs(o[1]-H/2)>s.py*.85;clearTimeout(late);late=setTimeout(()=>requestAnimationFrame(base),out||r>1.6||r<.75?45:130)};
+const clamp=()=>{z=Math.max(.8,Math.min(60,z));cx=Math.max(230,Math.min(640,cx));cy=Math.max(210,Math.min(770,cy))};
+const zoom=(f,x=W/2,y=H/2)=>{const u=inv(x,y);z*=f;clamp();const v=inv(x,y);cx+=u[0]-v[0];cy+=u[1]-v[1];clamp();req()};
+const size=()=>{const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const first=!W;W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;if(first&&pending)pending();base()};
+let pending=null;const P=new Map();let moved=0,pd=0;const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const pan=(dx,dy)=>{const u=inv(0,0),v=inv(dx,dy);cx-=v[0]-u[0];cy-=v[1]-u[1];clamp();req()};
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,pos(e));if(P.size==1)moved=0;pd=0});
+cv.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const a=P.get(e.pointerId),b=pos(e);if(P.size==1){pan(b[0]-a[0],b[1]-a[1]);moved+=Math.hypot(b[0]-a[0],b[1]-a[1])}P.set(e.pointerId,b);if(P.size==2){moved=99;const[p,s]=[...P.values()],d=Math.hypot(p[0]-s[0],p[1]-s[1]);if(pd)zoom(d/pd,(p[0]+s[0])/2,(p[1]+s[1])/2);pd=d}});
+const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);pd=0;if(e.type=="pointerup"&&moved<7&&!P.size){const[x,y]=pos(e);let b=[24];stops.forEach(s=>{const p=pt(s.x,s.y),d=Math.hypot(p[0]-x,p[1]-24-y);if(d<b[0])b=[d,s.i]});if(field){let u=[26];for(const g of groups){const p=pt(g.x,g.y),d=Math.hypot(p[0]-x,p[1]-y);if(d<u[0])u=[d,g]}if(u[1]){if(u[1].a.length>1)return fit(u[1].a.map(o=>[o.x,o.y]),60,Math.max(z*1.9,8)),0;b=[0,u[1].a[0].i]}}
+if(!b[1])dots.forEach(s=>{const p=pt(s.x,s.y),d=Math.hypot(p[0]-x,p[1]-y);if(d<b[0])b=[d,s.i]});onPick(b[1]||null)}};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0022),...pos(e))},{passive:false});
+cv.addEventListener("keydown",e=>{const k={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(k){e.preventDefault();pan(...k)}else if(e.key=="+"||e.key=="=")zoom(1.4);else if(e.key=="-")zoom(1/1.4)});
+new ResizeObserver(size).observe(cv);new MutationObserver(full).observe(document.documentElement,{attributes:true});matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>setTimeout(full,50));document.fonts&&document.fonts.ready.then(()=>raf||paint());
+const when=f=>{const r=cv.getBoundingClientRect();if(r.width&&(Math.abs(r.width-W)>1||Math.abs(r.height-H)>1))size();if(W)f();else pending=f};
+const fit=(ps,pad=50,max=20)=>when(()=>{if(!ps.length)return;A=0;let a=1e9,b=1e9,c=-1e9,d=-1e9;ps.forEach(p=>{a=Math.min(a,p[0]);c=Math.max(c,p[0]);b=Math.min(b,p[1]);d=Math.max(d,p[1])});const phone=field&&W<700,t=phone?140:26,u=phone?50:0;if(phone)pad=26;z=Math.min((W-pad*2-(phone?0:48))/Math.max(c-a,1),(H-pad*2-t-u)/Math.max(d-b,1),max);clamp();cx=(a+c)/2+(phone?0:24/z);cy=(b+d)/2-(t-u)/2/z;req()});
+// small route sketch for tour cards
+function mini(cv,ps){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const r=Math.min(2,devicePixelRatio||1);cv.width=w*r;cv.height=h*r;const x=cv.getContext("2d"),c=PAL[dark()?"d":"l"];let a=1e9,b=1e9,d=-1e9,e=-1e9;ps.forEach(p=>{a=Math.min(a,p.x);d=Math.max(d,p.x);b=Math.min(b,p.y);e=Math.max(e,p.y)});
+const k=Math.min((w-70)/Math.max(d-a,6),(h-50)/Math.max(e-b,6),9),X=(a+d)/2,Y=(b+e)/2;x.fillStyle=c.sea;x.fillRect(0,0,cv.width,cv.height);x.setTransform(k*r,0,0,k*r,(w/2-X*k)*r,(h/2-Y*k)*r);
+for(const n of["w0","w1","w2","w3","land","h0","h1","urb","park","sand"]){x.fillStyle=n[0]=="w"?c.w[n[1]]:c[n];if(coarse[n])x.fill(coarse[n],"evenodd")}
+x.lineCap=x.lineJoin="round";if(k>2){x.strokeStyle=c.road;x.lineWidth=1/k;x.stroke(major[2]);if(k>5)x.stroke(major[1])}x.strokeStyle=c.hw;x.lineWidth=2/k;x.stroke(major[3]);
+x.beginPath();ps.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.strokeStyle=c.route;x.lineWidth=3/k;x.setLineDash([.1/k,6/k]);x.stroke();x.setLineDash([]);
+ps.forEach((p,i)=>{x.beginPath();x.arc(p.x,p.y,(i?5:7)/k,0,7);x.fillStyle=i?c.route:"#ffc53d";x.strokeStyle="#fff";x.lineWidth=3/k;x.stroke();x.fill()})}
+return{mini,browse(l,f){field=l;moved_=f;level=1e9;sel=null;req()},fit(ps,m,pad){fit(ps.map(o=>[o.x,o.y]),pad||44,m)},get cam(){return[cx,cy,z]},set cam(c){when(()=>{A=0;[cx,cy,z]=c;clamp();req()})},
+sees(o){const p=pt(o.x,o.y);return p[0]>=0&&p[1]>=0&&p[0]<=W&&p[1]<=H},set(s,h,l){stops=s;home=h;legs=l;hi=null;step=null;req()},dots(d){dots=d;req()},select(i){sel=i;req()},
+fitDay(){hi=null;step=null;if(!home)return;const P=stops.map(s=>[s.x,s.y]),h=[home.x,home.y],far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),wide=Math.max(8,...P.map(p=>far(p,P[0])));if(!P.length||Math.min(...P.map(p=>far(p,h)))<wide*.6)P.push(h);fit(P)},
+fitLeg(i){hi=i;step=null;fit(legs[i].parts.flatMap(p=>p.path),44,26)},
+follow(i,s,turn){when(()=>{hi=i;step=s;cx=s.at[0];cy=s.at[1];z=Math.max(24,Math.min(z,34));A=turn?-s.h-Math.PI/2:0;clamp();req()})},
+go(o,q=18){when(()=>{A=0;z=Math.max(z,q);cx=o.x;cy=o.y+(field&&W<700?50/z:0);clamp();req()})},zoom,north(){A=0;req()},get angle(){return A}}}
+</script><script>(()=>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="experience-leonida-1";
+let S={view:"home",form:1,xg:[],xk:[],cam:null,tour:"",want:"both",roam:0,home:"peg",v:2,life:"",who:"both",mins:120,areas:[],like:[],meals:1,gym:1,back:1,role:"",mix:"mix",pace:"linger",start:7,how:"car",skip:0,modes:{},ids:[],keep:[],done:[],saved:[]};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||"{}")};if(!/"v":2/.test(localStorage.getItem(KEY)||'"v":2')){S.life=S.role="";S.v=2}if(S.view=="plan")S.view="home";if(!/"form":/.test(localStorage.getItem(KEY)||'"form":')){S.form=S.ids.length?0:1;S.view="home"}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let E,DB,map,sch,shown=12,pop=null,open=new Set,lay=new Set,leg=0,step=0,turn=true,mode="stops";
+const AR={ob:"Ocean Beach",wb:"Washington Beach",dt:"Downtown",tq:"Tequesta",by:"Bayside",ct:"Crosstown",sy:"Stockyard, Decor and Leaf Links",lc:"Little Cuba and Rockridge",sl:"Salton and the Airport",ss:"Southside",is:"Bay islands and the port",kl:"Key Lento and the Keys",hm:"Hamlet",wt:"Watson Bay",cp:"Capri",gr:"Grassrivers and Buckskin",pg:"Port Gellhorn",am:"Ambrosia",ws:"Waning Sands",kg:"Mount Kalaga and the north"};
+const COL={food:"#e8590c",fit:"#2f9e44",work:"#1c4fa0",night:"#9c36b5",shop:"#d6336c",play:"#0c8599",out:"#5c940d",sight:"#c98a00",odd:"#6741d9",thrill:"#c92a2a",crime:"#343a55",hunt:"#a0522d",meet:"#00897b"};
+const MODE={walk:"Walk",drive:"Drive",bus:"Bus",rail:"Rail",ferry:"Ferry",taxi:"Taxi",boat:"Boat"};
+const svg=(p,f)=>`<svg viewBox="0 0 24 24" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="${f?0:2.4}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const L='<path d="M18 21v-8a4 4 0 0 0-4-4H5M9 4 4 9l5 5"/>',R='<path d="M6 21v-8a4 4 0 0 1 4-4h9M15 4l5 5-5 5"/>',B='<rect x="5" y="4" width="14" height="14" rx="2.5"/><path d="M5 12h14M8 21v-3M16 21v-3"/>';
+const IC={go:'<path d="M12 21V4M6 10l6-6 6 6"/>',l:L,r:R,sl:'<path d="M15 21v-7L7 5M7 11V5h6"/>',sr:'<path d="M9 21v-7l8-9M17 11V5h-6"/>',ul:'<path d="M18 21V9a5 5 0 0 0-10 0v7M4 12l4 4 4-4"/>',ur:'<path d="M6 21V9a5 5 0 0 1 10 0v7M20 12l-4 4-4-4"/>',ramp:'<path d="M7 21 11 3M17 21 13 3M12 8v2M12 14v3"/>',end:'<path d="M12 21s7-6.4 7-11.5a7 7 0 0 0-14 0C5 14.600 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/>',bus:B,rail:'<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M8 21l2-4M16 21l-2-4"/>',ferry:'<path d="M4 14h16l-2.500 5h-11zM7 14V8h10v6M12 8V4"/>',boat:'<path d="M4 15h16l-2.500 5h-11zM12 15V4l6 8h-6"/>',taxi:'<path d="M4 17v-4l2-5h12l2 5v4zM10 8V5h4v3M7.500 17v2M16.500 17v2M4 13h16"/>',drive:'<path d="M4 17v-4l2-6h12l2 6v4zM7.500 17v2M16.500 17v2M4 13h16"/>',walk:'<circle cx="13" cy="4.500" r="1.800"/><path d="m9 21 2.500-6-2-3 1-5 3.500 3 3 1M11.500 15l3 2 1 4M9.500 8 7 10.500V13"/>'};
+// one picture per kind of place, used on the map and on the filter buttons
+const GI={food:"M8 3v7a2 2 0 0 0 4 0V3M10 12v9M17 3c-2 2-2.5 5-2.5 8H17zm0 8v10",fit:"M3 9v6M6.5 6.5v11M17.5 6.5v11M21 9v6M6.5 12h11",work:"M7 21V3h10v18M4 21h16M13.5 12v1",night:"M5 4h14l-7 8zM12 12v8M8 20h8",shop:"M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2",play:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3v18",out:"M12 21v-6M12 3 6 10h3l-4 5h14l-4-5h3z",sight:"M4 8h4l1.5-3h5L16 8h4v11H4zM12 10.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6",odd:"M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .6-1.500 1.200-1.500 2.800M12 19v.1",meet:"M4 5h16v11h-9l-4 4v-4H4z",hunt:"M7 4h10l4 6-9 11L3 10zM3 10h18",thrill:"M6 21V4h12l-3 4 3 4H6",crime:"M16 7.500C15 6 13.500 5.500 12 5.500c-2 0-4 1-4 3s2 2.800 4 3.300 4 1.200 4 3.200-2 3.500-4 3.500-3.500-.8-4.500-2.500M12 3v18"};
+const look=o=>{const g=CATS[o.k][1];return{g,c:COL[g],i:GI[g],dim:!!lock(o),on:S.done.includes(o.i)}};look.c=g=>COL[g];
+const icon=k=>svg(IC[k]||IC.go);
+const dur=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return[h&&h+" h",(r||!h)&&r+" min"].filter(Boolean).join(" ")};
+const mn=m=>Math.max(1,Math.round(m))+" min";
+const clock=h=>{const t=Math.round(h%24*12)*5%1440;return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+const met=m=>m<950?Math.max(10,Math.round(m/10)*10)+" m":(m/1000).toFixed(1)+" km";
+const HM=()=>HOMES[S.home][4],CH=()=>HM().ch,limited=()=>HM().areas.length>0&&!S.roam;
+const P=i=>E.byId.get(i),kind=o=>CATS[o.k][0]+", "+AR[o.a];
+
+const inp=(type,name,v,t,sm,on)=>`<label><input type="${type}" name="${name}" value="${v}"${on?" checked":""}><span>${t}${sm?`<small>${sm}</small>`:""}</span></label>`;
+const radios=(id,o,k)=>$(id).innerHTML=Object.entries(o).map(([v,t])=>inp("radio",k,v,Array.isArray(t)?t[0]:t,k=="home"?`${t[1]}. Chapter ${t[4].ch}`:Array.isArray(t)?t[1]:"",String(S[k])==v)).join("");
+const F=document.querySelector("form");
+function form(){
+$("o-life").innerHTML=`<div class="opt">${inp("radio","life","","No theme","",!S.life)}</div>`+[["Careers",1],["Lifestyles",2]].map(([t,g])=>`<p class="grp">${t}</p><div class="opt">${Object.entries(LIFE).filter(([,l])=>l.g==g).map(([v,l])=>inp("radio","life",v,l.t,"",S.life==v)).join("")}</div>`).join("");
+radios("o-home",HOMES,"home");radios("o-who",{lucia:"Lucia",jason:"Jason",both:"Both"},"who");radios("o-how",{car:"Car",transit:"Public transport",mix:"Both"},"how");
+radios("o-mix",{role:"Mostly roleplay",mix:"A mix",play:"Mostly game activities"},"mix");radios("o-pace",{quick:"Quick look",steady:"Steady",linger:"Take my time"},"pace");
+$("o-start").innerHTML=[[7,"07:00","Morning"],[12.5,"12:30","Midday"],[18,"18:00","Evening"],[24,"00:01","Midnight"]].map(([v,t,s])=>inp("radio","start",v,t,s,S.start==v)).join("");
+const k=Object.keys(AR);$("o-areas").innerHTML=[["In and around Vice City",k.slice(0,11)],["Elsewhere in Leonida",k.slice(11)]].map(([t,l])=>`<p class="grp">${t}</p><div class="opt">${l.map(a=>inp("checkbox","areas",a,AR[a],"",S.areas.includes(a))).join("")}</div>`).join("");
+$("o-like").innerHTML=Object.entries(GROUPS).filter(([g])=>g!="food"&&g!="fit").map(([g,t])=>inp("checkbox","like",g,t,"",S.like.includes(g))).join("");
+for(const n of["meals","gym","back","skip"])F.elements[n].checked=!!S[n];F.elements.roam.checked=!!S.roam;$("mins").value=S.mins;gate();hint()}
+// a career that needs the city waits until the player gets there
+const allowed=k=>LIFE[k].ch<=CH()||!limited();
+function lifeNote(){const l=LIFE[S.role],w=S.life!=S.role;$("lifen").hidden=!S.life;$("mores").textContent="More options"+(S.role?`: ${LIFE[S.role].t.toLowerCase()}`:"");if(w){$("lifen").innerHTML=`<b>${LIFE[S.life].t} opens in Chapter ${LIFE[S.life].ch}.</b> Until then your days have no theme.`;return}$("lifen").innerHTML=`<b>${l.s}</b> ${esc(l.b[0])}<span class="arc">${l.beats.map(b=>`<span>${b[0]}</span>`).join("")}</span>`}
+// what the chosen safehouse allows
+function gate(){const h=HM(),c=h.ch,off=(n,v,d)=>{const e=F.querySelector(`[name=${n}][value="${v}"]`);e.disabled=d;if(d)e.checked=false};
+for(const k in LIFE)off("life",k,!allowed(k));S.role=allowed(S.life)?S.life:"";F.querySelector(`[name=life][value="${S.role}"]`).checked=true;lifeNote();$("chn").innerHTML=`<b>Chapter ${c}.</b> ${h.t}`;S.who=c<2?"jason":S.want;for(const w of["lucia","both"])off("who",w,c<2);F.querySelector(`[name=who][value=${S.who}]`).checked=true;
+$("whon").hidden=c>2;$("whon").textContent=c<2?"Lucia can roam freely from Chapter 2.":"Switching between them opens up after Coffee Break, partway through Chapter 2.";
+$("roaml").hidden=!h.areas.length;const no=limited()?Object.keys(AR).filter(a=>!h.areas.includes(a)):[];for(const a in AR)off("areas",a,no.includes(a));S.areas=S.areas.filter(a=>!no.includes(a));$("qol").textContent=`Only what I can do in Chapter ${c}`}
+function hint(){$("tv").innerHTML=`<b>${dur(S.mins)}</b>, or about ${Math.round(S.mins/6)} hours in Leonida`;$("mins").setAttribute("aria-valuetext",dur(S.mins));$("skipl").hidden=S.how=="car";
+$("gs").textContent=`${dur(S.mins)} from ${HOMES[S.home][0]}${S.areas.length?", heading to "+S.areas.slice(0,2).map(a=>AR[a]).join(" and ")+(S.areas.length>2?" and more":""):""}`}
+function read(e){const n=e&&e.target&&e.target.name;let d=new FormData(F);if(n=="who")S.want=d.get("who");if(n=="life"){S.life=S.role=d.get("life")||"";S.start=LIFE[S.life].start||7;F.querySelector(`[name=start][value="${S.start}"]`).checked=true;d=new FormData(F);lifeNote()}if(n=="home"||n=="roam"){S.home=d.get("home");S.roam=d.get("roam")?1:0;gate();d=new FormData(F);if(E){tourList();find()}}for(const k of["home","who","mix","pace","how"])S[k]=d.get(k)||S[k];S.start=+d.get("start");S.areas=d.getAll("areas");S.like=d.getAll("like");for(const k of["meals","gym","back","skip","roam"])S[k]=d.get(k)?1:0;S.mins=+$("mins").value;hint();save()}
+
+const home=k=>({i:"h-"+k,n:"home",full:HOMES[k][0],x:HOMES[k][2],y:HOMES[k][3]});
+const op=()=>({home:home(S.home),mins:S.mins,start:S.start,who:S.who,areas:S.areas,like:S.like,mix:S.mix,pace:S.pace,meals:S.meals,gym:S.gym,back:S.back,role:S.role,life:LIFE[S.role],seen:S.done,how:S.how,skip:S.skip,modes:S.modes,ch:CH(),turf:HM().areas,roam:S.roam,fav:HM().fav});
+const lock=o=>{const c=CH();return o.own?(S.home==o.own?"":`Home in Chapter ${o.l}`):o.z==2?"Story only":(o.l||1)>c?`Opens in Chapter ${o.l}`:o.lx&&o.lx<c?`Gone after Chapter ${o.lx}`:o.j&&S.who=="lucia"?"Jason only":""};
+
+const FAN="https://gta6.fbritoferreira.com/";
+const mapUrl=o=>o.m||(o.i.startsWith("c-")?"https://www.google.com/search?q="+encodeURIComponent("GTA 6 map "+o.n):FAN+"?id="+o.i);
+const photo=o=>o.p||(o.s?FAN+"l/"+o.i+"/":"https://www.google.com/search?tbm=isch&q="+encodeURIComponent("GTA 6 "+o.n+" "+AR[o.a]));
+const out=(u,t,c="btn")=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+function door(o){if(o.w)return o.w;const l=[],m=E.mark(o);if(o.t)l.push(o.t[1]<90?`On or just off ${o.t[0]}.`:`${met(o.t[1])} from the ${o.t[0]} bus stop.`);if(m)l.push(m[0]<45?`Next to ${m[1].n}.`:`${met(m[0])} ${E.bearing(m[1],o)} of ${m[1].n}.`);if(o.wa)l.push("In the water. Bring a boat, or swim out if it's close to shore.");else if(E.far(o))l.push("No road goes all the way. Finish on foot or by boat.");return l.length?l:[`In ${AR[o.a]}. No street name on record.`]}
+const ACC={w:"Walk in",p:"Members only",b:"Locked door",c:"Keypad",g:"Guarded",own:"Your place"},HOW={w:"Players report walking straight in during free roam.",p:"You need to join at the desk.",b:"Most doors here need breaking open or a Snap Gun, which is the quiet way. A red outline in Focus means there's an alarm.",c:"You need a code. Reported codes are listed below, and some change.",g:"Expect armed people inside. Going in counts as trouble.",own:"This is your safehouse."};
+const RM=o=>DB.rooms[o.i];
+const inside=o=>{const r=RM(o);return r?`<h4>Inside</h4><p class="small">${HOW[o.ac]}</p><dl class="rooms">${r.r.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`:""};
+const line=(o,b)=>scene(o,S.role,b,RM(o));
+const facts=o=>[lock(o),o.j&&"Jason only",o.gang&&"Run by "+o.gang.replace(/\.$/,""),o.v&&"Reported take "+o.v,o.sec&&o.sec+" security",o.key&&"Look for "+o.key,o.c&&"Code: "+o.c,o.r&&"Modeled on "+o.r,o.e&&!o.ac&&"Open to walk into in free roam, as reported by players",o.z==1&&"Outside only. No way in during free roam has been confirmed",o.f&&(o.f=="Free"?"Free to use":"Membership "+o.f),o.ap&&"Pin is approximate"].filter(Boolean);
+const STAMP=`<svg class="stamp" viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true"><defs><path id="sp" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs><circle cx="50" cy="50" r="46" stroke-width="3"/><circle cx="50" cy="50" r="27" stroke-width="2"/><g fill="currentColor" stroke="none" font-family="Figtree,sans-serif" font-weight="800"><text font-size="11.5" letter-spacing="1.5"><textPath href="#sp" startOffset="4%">LEONIDA</textPath></text><text font-size="11.5" letter-spacing="1.5"><textPath href="#sp" startOffset="56%">VISITED</textPath></text></g><path d="M50 66V46M50 46c-4-7-11-7-14-3M50 46c4-7 11-7 14-3M50 46c-2-8-8-10-12-8M50 46c2-8 8-10 12-8" stroke-width="3" stroke-linecap="round"/></svg>`;
+const li=([d,x],from)=>`<li><span><b>${esc(x.n)}</b><small>${CATS[x.k][0]}${x.f?", "+(x.f=="Free"?"free":x.f):""}, ${met(d)} ${from?E.bearing(from,x):"away"}</small></span><button class="lnk" data-do="after" data-i="${x.i}" data-p="${from?from.i:""}" aria-label="Add ${esc(x.n)}">Add</button></li>`;
+const fresh=x=>!S.ids.includes(x.i)&&E.open(x,op());
+const nearby=p=>{const f=E.isFood(p)?[]:E.near(p,x=>["eat","cafe"].includes(x.k)&&x.q>2&&fresh(x),2),g=p.k=="gym"?[]:E.near(p,x=>x.k=="gym"&&x.q>2&&fresh(x),1,75);return[...f,...g]};
+
+const T0=()=>DB.tours.find(t=>t.id==S.tour),onTour=()=>S.view=="tours"&&!!T0();
+const legs=()=>[...sch.stops.map(s=>s.r),...(sch.back?[sch.back]:[])];
+function legRow(r,i){return`<div class="leg">${icon(r.mode)}<select data-leg="${i}" aria-label="Travel to ${esc(r.b.n)}">${r.opts.map(m=>`<option value="${m}"${m==r.mode?" selected":""}>${MODE[m]}</option>`).join("")}</select><p>${met(r.m)}, ${mn(r.min)}${r.b.n=="home"?" home":""}</p></div>`}
+function stopCard(s,i,b){const p=s.o,o=open.has(p.i),dn=S.done.includes(p.i),k=S.keep.includes(p.i),tip=TIP[S.who][p.k],nb=o?nearby(p):[];
+return`<article class="stop${dn?" done":""}" id="s-${i}" tabindex="-1">${dn?STAMP:""}<div class="hd"><button class="num" data-do="see" data-i="${p.i}" aria-label="Show stop ${i+1} on the map">${i+1}</button><div><h3>${esc(p.n)}</h3><p class="small">${esc(kind(p))}</p><p class="when">${clock(s.clock)} <span>in Leonida. Stay about ${s.s} real minutes.</span></p></div></div>
+${GOAL[p.k]?`<p class="goal"><b>Goal:</b> ${GOAL[p.k]}${p.v?` Reported take ${esc(p.v)}.`:""}${p.c?` Code: ${esc(p.c)}.`:""}</p>`:""}<p class="scene"><b>${b?esc(b[0]):"Scene"}:</b> ${esc(line(p,b))}</p>${"bcg".includes(p.ac||"-")?`<p class="small" style="margin:-6px 0 12px">${ACC[p.ac]}. Tap Inside for the way in.</p>`:""}
+<div class="quick"><button class="btn" data-do="route" data-n="${i}">Directions</button>${out(photo(p),"Photos")}<button class="btn" data-do="swap" data-n="${i}">Swap</button><button class="btn" data-do="more" data-i="${p.i}" data-n="${i}" aria-expanded="${o}">${o?"Less":RM(p)?"Inside":"Details"}</button></div>
+${o?`<div class="det">${inside(p)}${p.d&&!RM(p)?`<h4>About</h4><p>${esc(p.d)}</p>`:""}${facts(p).length?`<p class="small">${facts(p).join(". ")}.</p>`:""}<h4>Finding it</h4>${p.w?`<ol>${door(p).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<ul>${door(p).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}<p>${out(mapUrl(p),"Open on the game map","")}</p>${tip?`<h4>While you're there</h4><p>${tip}</p>`:""}${nb.length?`<h4>Food and gyms nearby</h4><ul class="nr">${nb.map(x=>li(x,p)).join("")}</ul>`:""}
+<div class="edit"><button class="lnk" data-do="keep" data-i="${p.i}" aria-pressed="${k}">${k?"Kept":"Keep"}</button><button class="lnk" data-do="done" data-i="${p.i}" aria-pressed="${dn}">${dn?"Remove stamp":"Stamp as visited"}</button><button class="lnk" data-do="drop" data-n="${i}">Remove</button></div></div>`:""}</article>`}
+
+const foc=q=>{const e=typeof q=="string"?document.querySelector(q):q;e&&e.focus({preventScroll:true})};
+// My day shows the planner until there's a day to show
+function pane(){const f=!!S.form||!S.ids.length;$("planner").hidden=!f;$("dayv").hidden=f;$("bk").hidden=!S.ids.length;return f}
+function draw(focus,still){if(onTour())return drawTour(focus,still);
+const o=op(),A=S.ids.map(P),n=A.length;sch=E.schedule(o,A);map.set(A,o.home,legs());dots();if(pane())return save();
+$("db").hidden=false;for(const k of["facts","gmap","mode"])$(k).hidden=false;
+const c={};A.forEach(p=>c[p.a]=(c[p.a]||0)+1);const top=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+$("dt").textContent=NOUN[S.role]+(S.start==18?" evening":S.start==24?" late night":" day")+" in "+AR[top[0][0]]+(top[1]&&top[1][1]>1?" and "+AR[top[1][0]]:"");
+const end=S.start+sch.total/6,dn=A.filter(p=>S.done.includes(p.i)).length,long=sch.total>S.mins+12;
+$("facts").innerHTML=[["Stops",dn?`${n}, ${dn} visited`:n],["Your time",dur(sch.total)],["In Leonida",`${clock(S.start)} to ${clock(end)}`],["Getting around",dur(sch.travel)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+const L=LIFE[S.role],bt=E.beats(A,L);$("ds").hidden=!long&&!S.role;$("ds").textContent=!long?L.b[hash(S.ids.join())%L.b.length]:`This runs past the ${dur(S.mins)} you asked for. Remove a stop if that's too long.`;
+let h="";sch.stops.forEach((s,i)=>h+=legRow(s.r,i)+stopCard(s,i,bt[i]));if(sch.back)h+=legRow(sch.back,n)+`<div class="stop hd"><span class="num" style="background:#2a1238;color:#fff">H</span><div><h3>${esc(o.home.full)}</h3><p class="when">${clock(end)} <span>in Leonida</span></p></div></div>`;
+const mid={x:A.reduce((s,p)=>s+p.x,0)/n,y:A.reduce((s,p)=>s+p.y,0)/n},eat=E.near(mid,x=>x.k=="eat"&&x.q>2&&fresh(x),3,70),gym=E.near(mid,x=>x.k=="gym"&&x.q>3&&fresh(x),2,110);
+if(eat.length||gym.length)h+=`<section class="also"><h3>More food and gyms in the area</h3><ul class="nr">${[...eat,...gym].map(([d,x])=>{const c=A.reduce((b,p)=>E.straight(p,x)<E.straight(b,x)?p:b);return li([E.straight(c,x)*M,x],c).replace(/<\/small>/,` of stop ${S.ids.indexOf(c.i)+1}</small>`)}).join("")}</ul></section>`;
+$("list").innerHTML=h;leg=Math.min(leg,legs().length-1);if(mode=="dir")directions();else if(!still)map.fitDay();exact($("gmap"),$("dt").textContent,A,A.map((p,i)=>line(p,bt[i])));save();if(focus)foc(focus)}
+// the same stops, in order, on the open project's copy of the in-game map
+async function exact(a,title,stops,tips,from=1){a.href=FAN+"?style=day";try{const g={v:1,title:title.slice(0,80),author:"Experience Leonida",lang:"en",steps:[home(S.home),...stops].map((p,i)=>/^[hcr]-/.test(p.i)?{note:(i?p.n+". "+tips[i-1]:"Start at "+p.full).slice(0,200),x:p.x,y:p.y}:{id:p.i,tip:tips[i-1].slice(0,200)}).slice(from?0:1)};const z=new Blob([JSON.stringify(g)]).stream().pipeThrough(new CompressionStream("deflate-raw")),b=new Uint8Array(await new Response(z).arrayBuffer());a.href=FAN+"?style=day#guide="+btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}catch{}}
+
+const AREACH=a=>["pg","kg","am","ws","cp"].includes(a)?2:["kl","gr","hm","wt"].includes(a)?1:3;
+const shut=t=>{const c=CH();if(t.ch<=c)return"";const hard=Math.max(1,...t.s.map(s=>P(s[0]).l||1));if(S.roam&&hard<=c&&t.id!="portal"&&t.id!="heist")return"";return`Opens in Chapter ${t.ch}. `+(t.need?`You'll need this first: ${t.need[0].toLowerCase()+t.need.slice(1)}.`:c<3&&t.ch>2?"It starts in Vice City, which is a long way from home.":"It's outside your part of the map for now.")};
+const NOTE=c=>c<2?"You're playing as Jason, so tours stick to the Keys, the Grassrivers and Hamlet.":c<3?"The north and west are open. City tours start in Chapter 3.":c<5?"The city is open, and the last tours follow your story.":"You've unlocked them all.";
+let theme="";
+function tourList(){const c=CH(),L=DB.tours,G=[...new Set(L.map(t=>t.g))].sort();$("th").innerHTML=Object.entries(HOMES).map(([k,h])=>`<option value="${k}"${k==S.home?" selected":""}>${h[0]}, Chapter ${h[4].ch}</option>`).join("");
+const n=L.filter(t=>!shut(t)).length;$("tn").textContent=`${n} of ${L.length} tours are open to you. ${NOTE(c)}`;$("troam").hidden=!HM().areas.length;$("troam").querySelector("input").checked=!!S.roam;$("tcount").textContent=`${L.length} guided routes with a theme, a story at every stop and extras nearby.`;
+$("tf").innerHTML=["",...G].map(g=>`<label><input type="radio" name="theme" value="${g}"${g==theme?" checked":""}><span>${g||"All themes"}</span></label>`).join("");
+const V=L.filter(t=>!theme||t.g==theme).map(t=>[shut(t),t]).sort((a,b)=>!!a[0]-!!b[0]||(b[1].own==S.home)-(a[1].own==S.home));
+$("tg").innerHTML=V.map(([x,t])=>{const s=t.s.map(i=>P(i[0])),dn=s.filter(p=>S.done.includes(p.i)).length;let m=0;s.forEach((p,i)=>i&&(m+=E.straight(p,s[i-1])*M*1.3));
+return`<li${x?' class="no"':""}><canvas data-t="${t.id}" aria-hidden="true"></canvas>${t.own==S.home?'<span class="own">Made for this chapter</span>':""}<div class="in"><h3>${esc(t.t)}</h3><p class="small">${t.g}. ${s.length} stops, about ${met(m)}${t.by=="walk"?" on foot":t.by=="boat"?" by boat":""}${dn?`. ${dn} visited`:""}</p><p class="b">${esc(t.b)}</p>${x?`<p><b>${esc(x)}</b></p><button class="btn" disabled>Not open yet</button>`:`<button class="btn p" data-do="tour" data-i="${t.id}" aria-label="Start ${esc(t.t)}">Start this tour</button>`}</div></li>`}).join("");sketch()}
+function sketch(){if(S.view=="tours"&&!S.tour)document.querySelectorAll("#tg canvas").forEach(c=>map.mini(c,DB.tours.find(t=>t.id==c.dataset.t).s.map(s=>P(s[0]))))}
+function tourStop(s,i,t){const p=s.o,g=t.s[i],dn=S.done.includes(p.i),o=open.has(p.i),near=E.around(p,op(),new Set(t.s.map(x=>x[0])));
+return`<article class="stop${dn?" done":""}" id="s-${i}" tabindex="-1">${dn?STAMP:""}<div class="hd"><button class="num" data-do="see" data-i="${p.i}" aria-label="Show stop ${i+1} on the map">${i+1}</button><div><h3>${esc(p.n)}</h3><p class="small">${esc(kind(p))}</p></div></div>
+<p class="guide">${esc(g[1])}</p><p class="look"><b>Look for:</b> ${esc(g[2])}</p>
+<div class="quick" style="margin-top:12px"><button class="btn" data-do="route" data-n="${i}">Directions</button>${out(photo(p),"Photos")}<button class="btn" data-do="done" data-i="${p.i}" aria-pressed="${dn}">${dn?"Visited":"Stamp"}</button><button class="btn" data-do="more" data-i="${p.i}" data-n="${i}" aria-expanded="${o}">${o?"Less":"Details"}</button></div>
+${o?`<div class="det">${inside(p)}${p.d&&!RM(p)?`<h4>About</h4><p>${esc(p.d)}</p>`:""}${facts(p).length?`<p class="small">${esc(facts(p).join(". "))}.</p>`:""}<h4>Finding it</h4><ul>${door(p).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p>${out(mapUrl(p),"Open on the game map","")}</p></div>`:""}
+${near.length?`<div class="near"><h4>While you're nearby</h4><ul class="nr">${near.map(([d,x])=>`<li><span><b>${esc(x.n)}</b><small>${CATS[x.k][0]}, ${met(d)} ${E.bearing(p,x)}</small><p>${esc(short(x.d||GOAL[x.k]||line(x)))}</p></span><button class="lnk" data-do="see" data-i="${x.i}" aria-label="Show ${esc(x.n)} on the map">Map</button></li>`).join("")}</ul></div>`:""}</article>`}
+const short=t=>{if(t.length<120)return t;const m=t.slice(0,150).match(/^.{40,}?[.!?](?= )/);return m?m[0]:t.slice(0,112).replace(/[\s,;:]+\S*$/,"")+"..."};
+function drawTour(focus,still){const t=T0(),o={...op(),back:0},A=t.s.map(s=>P(s[0]));if(t.by=="walk")for(let i=1;i<A.length;i++){const k=A[i-1].i+">"+A[i].i;S.modes[k]=S.modes[k]||"walk"}
+sch=E.schedule(o,A);map.set(A,o.home,legs());dots();$("tl0").hidden=true;$("tone").hidden=false;$("tt1").textContent=t.t;$("tb1").textContent=t.b;const w=[t.need&&"Before you go: "+t.need[0].toLowerCase()+t.need.slice(1)+".",t.j&&"Play this one as Jason."].filter(Boolean).join(" ");$("tw1").hidden=!w;$("tw1").textContent=w;
+const r=sch.stops.slice(1).map(s=>s.r),dn=A.filter(p=>S.done.includes(p.i)).length;$("tfacts").innerHTML=[["Stops",dn?`${A.length}, ${dn} visited`:A.length],["Route",met(r.reduce((a,x)=>a+x.m,0))],["Travel time",dur(r.reduce((a,x)=>a+x.min,0))],["Theme",t.g]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");$("mode").hidden=false;exact($("tgmap"),t.t,A,t.s.map(x=>x[1]),0);
+$("list").innerHTML=sch.stops.map((s,i)=>legRow(s.r,i)+tourStop(s,i,t)).join("");leg=Math.min(leg,legs().length-1);if(mode=="dir")directions();else if(!still)map.fitDay();save();if(focus)foc(focus)}
+function dock(){const d=onTour()?"tdock":"ddock",s=$("split");if(s.parentNode.id!=d){$(d).append(s);leg=step=0;show(null)}}
+function openTour(i){S.tour=i;open.clear();leg=step=0;save();dock();if(i){setMode("stops");draw()}else{$("tl0").hidden=false;$("tone").hidden=true;tourList()}scrollTo(0,0);foc($("tours"))}
+const steps=()=>legs()[leg].parts.flatMap(p=>p.steps.map(s=>({...s,by:p.by}))).filter((s,i,a)=>!(s.t=="end"&&a[i+1]));
+function directions(move=true){const A=legs(),r=A[leg],T=steps();step=Math.max(0,Math.min(step,T.length-1));const s=T[step],nx=T[step+1];
+$("dpane").innerHTML=`<label class="small" for="legsel">Leg ${leg+1} of ${A.length}</label><select id="legsel">${A.map((x,i)=>`<option value="${i}"${i==leg?" selected":""}>${i+1}. ${x.a.n=="home"?"Home":esc(x.a.n)} to ${esc(x.b.n)}</option>`).join("")}</select>
+<div id="dirs"><div id="now">${icon(s.t)}<p>${esc(s.s)}<small>${s.m?`${met(s.m)}${nx?", then "+esc(nx.t=="end"?nx.s:nx.s[0].toLowerCase()+nx.s.slice(1)):""}`:"You've arrived"}</small></p></div>
+<div class="nav2"><button class="btn" data-do="prev"${!step&&!leg?" disabled":""}>Back</button><button class="btn p" data-do="next"${step==T.length-1&&leg==A.length-1?" disabled":""}>${step==T.length-1?"Next leg":"Next step"}</button></div>
+<label class="chk" style="padding:0 14px 8px;font-size:16px"><input type="checkbox" id="turn"${turn?" checked":""}>Turn the map to face my direction</label>
+<ol id="steps">${T.map((x,i)=>`<li><button data-do="step" data-n="${i}"${i==step?' aria-current="step"':""}>${icon(x.t)}<span>${esc(x.s)}</span><span>${x.m?met(x.m):""}</span></button></li>`).join("")}</ol></div>
+<p class="small" style="margin-top:10px">${MODE[r.mode]}, ${met(r.m)}, ${mn(r.min)}. Streets without a known name are described by turns and landmarks.</p>`;
+if(move)map.follow(leg,s,turn)}
+function setMode(m,l){mode=m;const d=m=="dir";document.querySelector(`[name=mode][value=${m}]`).checked=true;$("split").parentNode.parentNode.classList.toggle("dir",d);$("split").classList.toggle("dir",d);$("list").hidden=d;$("dpane").hidden=!d;if(l!=null){leg=l;step=0}if(d){show(null);directions()}else map&&map.fitDay()}
+
+let tt;const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),2600)};
+function view(v,keep){S.view=v;for(const k of["home","tours","day","explore","tips"])$(k).hidden=k!=v;document.querySelectorAll("#tabs button").forEach(b=>b.dataset.v==v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));document.body.classList.toggle("onmap",v=="explore");if(v!="explore"&&map&&$("mapbox").parentNode.id=="xdock"){S.cam=map.cam;map.browse(null);show(null);$("mapcol").prepend($("mapbox"));$("zd").setAttribute("aria-label","Show the whole day")}if(v=="day")pane();if(v=="home"&&E)front();if(E&&v=="explore")chart();if(E&&(v=="day"||v=="tours")){dock();if(v=="day"||S.tour)draw(null,mode=="dir");else{$("tl0").hidden=false;$("tone").hidden=true;tourList()}}if(!keep){scrollTo(0,0);foc($(v))}save()}
+function make(){if(S.tour&&S.view=="tours")S.view="day";const o=op(),keep=[];S.ids.forEach((i,n)=>{if(S.keep.includes(i))keep[n]=P(i)});const old=S.ids.join();for(let t=0;t<3;t++){S.ids=E.plan(o,Array.from({length:keep.length},(_,i)=>keep[i]));if(S.ids.join()!=old)break}S.keep=S.keep.filter(i=>S.ids.includes(i));S.modes={};open.clear();leg=step=0;show(null);setMode("stops");draw();if(!S.ids.length){S.form=1;pane();toast("Nothing fits that. Try more time or another area")}}
+function insert(i,after){if(S.ids.includes(i))return toast("Already in your day");const x=P(i);if(after)S.ids.splice(S.ids.indexOf(after)+1,0,i);else{let b=[1e9,S.ids.length];const q=[home(S.home),...S.ids.map(P)];for(let j=0;j<q.length;j++){const n=q[j+1]||(S.back?home(S.home):null),d=E.straight(q[j],x)+(n?E.straight(x,n)-E.straight(q[j],n):0);if(d<b[0])b=[d,j]}S.ids.splice(b[1],0,i)}S.form=0;if(S.view=="day")draw(null,1);else save();const k=lock(x);toast(k?`Added. ${k}`:`${x.n} is now stop ${S.ids.indexOf(i)+1}`)}
+function show(i,go){pop=i;const b=$("pop");map.select(i);b.hidden=!i;if(!i)return;const p=P(i),t=onTour(),n=t?-1:S.ids.indexOf(i),q=lock(p);b.innerHTML=`<button class="x" data-do="x" aria-label="Close">&times;</button><h4>${n>=0?n+1+". ":""}${esc(p.n)}</h4><p class="small">${esc(kind(p))}${p.f?", "+(p.f=="Free"?"free":p.f):""}${q?`. ${q}`:""}</p>${p.d?`<p style="font-size:15px;margin-top:4px">${esc(short(p.d))}</p>`:""}<div class="row">${p.z==2?"":n<0?`<button class="btn p" data-do="add" data-i="${i}">Add to my day</button>`:`<button class="btn p" data-do="to" data-i="${i}" data-n="${n}">View stop</button>`}${out(photo(p),"Photos")}${S.view=="explore"?`<button class="btn" data-do="info" aria-expanded="false">Details</button>`:""}</div>${S.view=="explore"?`<div class="det" hidden>${inside(p)}${p.d&&!RM(p)&&short(p.d)!=p.d?`<h4>About</h4><p>${esc(p.d)}</p>`:""}${facts(p).length?`<p class="small">${facts(p).map(esc).join(". ")}.</p>`:""}<h4>Finding it</h4><ul>${door(p).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p>${out(mapUrl(p),"Open on the game map","")}</p></div>`:""}`;if(go)map.go(p,S.view=="explore"?24:18)}
+// on a phone the filters and the list slide over the map, one at a time
+function sheet(c){const x=$("ex"),on=c&&!x.classList.contains(c);x.classList.remove("of","ol");if(on){x.classList.add(c);if(c=="ol")show(null)}$("xb").setAttribute("aria-expanded",on&&c=="of"||false);$("xo").setAttribute("aria-expanded",on&&c=="ol"||false);tally()}
+function reset(){S.xg=[];S.xk=[];for(const i of["q","qa","gt","gw","gl"])$(i).value="";for(const i of["qe","qo","qv"])$(i).checked=false;$("em").querySelector("[value=all]").checked=true;kindOf(false);shown=12;$("xg").scrollLeft=0}
+function chart(){show(null);full(0);$("xdock").append($("mapbox"));$("zd").setAttribute("aria-label","Show every match");map.set([],home(S.home),[]);map.dots([]);const c=S.cam;find();if(c)map.cam=c;else map.fit(hit.length?hit:E.P,20)}
+let seen_=[];function around(){if(S.view!="explore"||!E)return;seen_=hit.filter(map.sees);results()}
+function chips(){const n={},k={};E.P.forEach(p=>{const g=CATS[p.k][1];n[g]=(n[g]||0)+1;k[p.k]=(k[p.k]||0)+1});$("xg").innerHTML=Object.entries(GROUPS).map(([g,t])=>`<button data-do="group" data-g="${g}" aria-pressed="${S.xg.includes(g)}"><i style="background:${COL[g]}">${svg(`<path d="${GI[g]}"/>`)}</i><span>${t}</span><small>${n[g].toLocaleString("en-US")}</small></button>`).join("");
+const K=Object.keys(CATS).filter(c=>k[c]&&S.xg.includes(CATS[c][1]));$("xk").hidden=K.length<2;$("xk").innerHTML=K.map(c=>`<button data-do="sort" data-k="${c}" aria-pressed="${S.xk.includes(c)}">${CATS[c][0]} <small>${k[c]}</small></button>`).join("");const f=$("xg").querySelectorAll("[aria-pressed=true]").length}
+function tally(){const n=[S.xg.length,$("qa").value,$("qe").checked,$("qo").checked,$("qv").checked,guide].filter(Boolean).length;$("xb").textContent=n?`Filters (${n})`:"Filters";$("xo").textContent=$("ex").classList.contains("ol")?"Back to the map":seen_.length?`List ${seen_.length.toLocaleString("en-US")} ${seen_.length==1?"place":"places"}`:"Nothing here. See list"}
+const flipSet=(s,i)=>s.has(i)?s.delete(i):s.add(i);
+const flip=(k,i)=>S[k]=S[k].includes(i)?S[k].filter(x=>x!=i):[...S[k],i];
+const DO={
+peek(d){flipSet(peek,d.i);results();foc(`[data-do=peek][data-i="${d.i}"]`)},guide(){reset();$("em").querySelector("[value=guide]").checked=true;kindOf(true);S.cam=null;view("explore");find(1)},
+plan(){S.form=1;view("day")},back(){S.form=0;view("day")},life(d){const e=F.querySelector(`[name=life][value=${d.i}]`);if(!e.disabled)e.checked=true;S.life=d.i;read({target:e});S.life=d.i;gate();S.form=1;view("day");$("more").open=true;$("o-life").scrollIntoView({block:"center"})},
+area(d){reset();$("qa").value=d.i;view("explore");S.cam=null;find(1)},fresh(){reset();find(1)},all(){map.fit(hit,20)},group(d){const g=d.g;if(S.xg.includes(g)){S.xg=S.xg.filter(x=>x!=g);S.xk=S.xk.filter(k=>CATS[k][1]!=g)}else S.xg=[...S.xg,g];find();foc(`#xg [data-g=${g}]`)},sort(d){S.xk=S.xk.includes(d.k)?S.xk.filter(x=>x!=d.k):[...S.xk,d.k];find();foc(`#xk [data-k=${d.k}]`)},
+filters(){sheet("of")},list(){sheet("ol")},info(d){const o=$("pop").querySelector(".det");o.hidden=!o.hidden;const b=$("pop").querySelector("[data-do=info]");b.textContent=o.hidden?"Details":"Less";b.setAttribute("aria-expanded",!o.hidden)},
+tour(d){if(S.view!="tours"){S.tour=d.i;S.view="tours";view("tours")}openTour(d.i)},tback(){openTour("")},
+see(d){if(mode=="dir")setMode("stops");show(d.i,1);$("mapbox").scrollIntoView({block:"nearest"})},x(){show(null);foc($("cv"))},add(d){insert(d.i);show(d.i)},add2(d){insert(d.i)},
+after(d){insert(d.i,d.p);foc("#s-"+S.ids.indexOf(d.i))},to(d){full(0);if(S.view!="day"){S.form=0;view("day")}setMode("stops");open.add(d.i);draw(null,1);const e=$("s-"+d.n);e.scrollIntoView();foc(e)},
+more(d){open.has(d.i)?open.delete(d.i):open.add(d.i);draw(`#s-${d.n} [data-do=more]`,1)},done(d){flip("done",d.i);draw(`[data-do=done][data-i="${d.i}"]`,1)},keep(d){flip("keep",d.i);draw(`[data-do=keep][data-i="${d.i}"]`,1)},
+swap(d){const n=+d.n,x=E.swap({...op(),no:[S.ids[n]]},S.ids,n);if(!x)return toast("Nothing similar nearby");S.keep=S.keep.filter(k=>k!=S.ids[n]);S.ids[n]=x;show(null);draw(`#s-${n} [data-do=swap]`);toast("Swapped for "+P(x).n)},
+drop(d){S.ids.splice(+d.n,1);show(null);if(!S.ids.length)S.form=1;draw("#s-"+Math.max(0,Math.min(+d.n,S.ids.length-1)));toast("Stop removed")},
+route(d){setMode("dir",+d.n);$("split").scrollIntoView();foc($("legsel"))},step(d){step=+d.n;directions();foc(`#steps [data-n="${step}"]`)},
+next(){if(step<steps().length-1)step++;else{leg++;step=0}directions();foc("[data-do=next]")},prev(){if(step)step--;else{leg--;step=steps().length-1}directions();foc("[data-do=prev]:enabled")},
+load(d){const{t,...r}=S.saved[+d.n];Object.assign(S,{life:S.saved[+d.n].role,how:"car",skip:0,modes:{},roam:0,want:S.saved[+d.n].who},JSON.parse(JSON.stringify(r)),{keep:[],form:0});form();setMode("stops");draw();scrollTo(0,0);foc($("day"))},del(d){S.saved.splice(+d.n,1);saved();save()},
+map(d){sheet();show(d.i,1)}};
+document.addEventListener("click",e=>{const v=e.target.closest("[data-v]");if(v)return view(v.dataset.v);const b=e.target.closest("[data-do]");if(b&&(E||b.dataset.do=="plan"))DO[b.dataset.do](b.dataset);else if(b)toast("The map is still loading")});
+document.addEventListener("change",e=>{const t=e.target;if(t.id=="th"){const r=F.querySelector(`[name=home][value=${t.value}]`);r.checked=true;read({target:r});foc("#th")}else if(t.id=="tr"){F.elements.roam.checked=t.checked;read({target:F.elements.roam});foc("#tr")}else if(t.name=="em")kindOf(t.value=="guide");else if(t.name=="theme"){theme=t.value;tourList();foc("#tf input:checked")}else if(t.dataset.leg){const r=legs()[+t.dataset.leg];S.modes[r.a.i+">"+r.b.i]=t.value;draw(`[data-leg="${t.dataset.leg}"]`,1)}else if(t.id=="legsel"){leg=+t.value;step=0;directions();foc("#legsel")}else if(t.id=="turn"){turn=t.checked;directions();foc("#turn")}else if(t.name=="mode")setMode(t.value)});
+function full(v){const b=$("mapbox"),on=v??!b.classList.contains("full");b.classList.toggle("full",!!on);$("zf").setAttribute("aria-pressed",!!on);document.body.style.overflow=on?"hidden":""}
+document.addEventListener("keydown",e=>{if(e.key=="Escape")full(0)});
+function saved(){$("saved").hidden=!S.saved.length;$("sl").innerHTML=S.saved.map((v,i)=>`<li><button class="lnk" data-do="load" data-n="${i}" style="text-align:left;padding-left:0;flex:1">${esc(v.t)}</button><button class="lnk" data-do="del" data-n="${i}" aria-label="Delete ${esc(v.t)}">Delete</button></li>`).join("")}
+function dots(){map.dots(E.P.filter(p=>p.q>1&&lay.has(CATS[p.k][1])&&fresh(p)).map(p=>({...p,c:COL[CATS[p.k][1]]})))}
+function layers(){$("layers").innerHTML=Object.entries(GROUPS).map(([g,t])=>`<button data-g="${g}" aria-pressed="${lay.has(g)}"><i style="background:${COL[g]}"></i>${t}</button>`).join("")}
+
+let hit=[];const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),text=new Map;
+let guide=false;const peek=new Set;
+function kindOf(v){guide=v;document.querySelectorAll("#explore [data-only]").forEach(e=>e.hidden=(e.dataset.only=="guide")!=v);shown=12;find()}
+function find(go){const w=norm($("q").value).split(/\s+/).filter(Boolean),v=$("qv").checked,a=$("qa").value,e=$("qe").checked,z=$("qo").checked,O=op(),f=w[0]||"";
+const gt=$("gt").value,gw=$("gw").value,gl=$("gl").value;
+hit=E.P.filter(p=>{if(z&&!(p.own?p.own==S.home:E.open(p,O)))return false;if(guide){const r=RM(p);if(!r||gt&&r.ty!=gt||gw&&p.ac!=gw||gl&&!r.u[gl]&&!p.tg.split(" ").some(t=>((LIFE[gl].tags||{})[t]||0)>=2))return false}else if(!guide&&S.xg.length){const g=CATS[p.k][1];if(!S.xg.includes(g)||S.xk.some(k=>CATS[k][1]==g)&&!S.xk.includes(p.k))return false}if(v&&S.done.includes(p.i)||a&&p.a!=a||!guide&&e&&!p.e)return false;if(!w.length)return true;if(!text.has(p))text.set(p,norm([p.n,CATS[p.k][0],AR[p.a],p.d||"",p.t?p.t[0]:"",p.r||"",RM(p)?RM(p).r.flat().join(" "):""].join(" ")));const t=text.get(p);return w.every(x=>t.includes(x))}).sort((x,y)=>(f&&norm(y.n).includes(f))-(f&&norm(x.n).includes(f))||!!lock(x)-!!lock(y)||(guide&&gl?!!RM(y).u[gl]-!!RM(x).u[gl]:0)||y.q-x.q||(CATS[y.k][1]==CATS[x.k][1]?0:mixr(x)-mixr(y)));$("xgw").hidden=guide;chips();save();if(S.view=="explore"&&map){map.browse(hit,around);if(go===1&&hit.length&&hit.length<4000)map.fit(hit,20);else if(go===1)map.fit(E.P,20);around()}tally()}
+const mixr=o=>hash(o.i)%997;
+function room(p){const r=RM(p),o=peek.has(p.i),l=$("gl").value,q=lock(p);return`<li><h4>${esc(p.n)}</h4><p class="small">${DB.types[r.ty]}, ${AR[p.a]}${p.t?", near "+esc(p.t[0]):""}</p><p><span class="tag">${p.z==1?"Outside only":ACC[p.ac]}</span>${q?` <span class="tag">${q}</span>`:""}</p><p>${esc(r.u[l]||r.u["*"])}</p>${o?`${inside(p)}${p.own?"":`<h4>Finding it</h4><ul>${door(p).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}${Object.keys(r.u).length>1?`<h4>Play it as</h4><dl class="rooms">${Object.entries(r.u).filter(([k])=>k!="*"&&k!=l).map(([k,t])=>`<dt>${LIFE[k].t}</dt><dd>${esc(t)}</dd>`).join("")}</dl>`:""}`:`<p class="small">${r.r.length==1?"1 room":r.r.length+" rooms"}: ${esc(r.r.map((x,i)=>i?x[0][0].toLowerCase()+x[0].slice(1):x[0]).join(", "))}</p>`}<div class="edit"><button class="lnk" data-do="peek" data-i="${p.i}" aria-expanded="${o}" aria-label="${o?"Close":"See inside"} ${esc(p.n)}">${o?"Close":"See inside"}</button>${p.own?"":`<button class="lnk" data-do="add2" data-i="${p.i}" aria-label="Add ${esc(p.n)} to my day">Add</button>`}<button class="lnk" data-do="map" data-i="${p.i}" aria-label="Show ${esc(p.n)} on the map">Show on map</button></div></li>`}
+function results(){const H=S.view=="explore"?seen_:hit,m=hit.length,T=m.toLocaleString("en-US"),U=guide?(m==1?"interior":"interiors"):m==1?"place":"places";tally();$("rc").innerHTML=!m?"No matches. Try fewer words, or clear the filters.":H.length==m?`${T} ${U}`:H.length?`${H.length.toLocaleString("en-US")} of ${T} ${U} are in view. <button class="lnk" data-do="all">See all</button>`:`${T} ${U}, none in this part of the map. <button class="lnk" data-do="all">See all</button>`;$("mr").hidden=H.length<=shown;$("res").innerHTML=H.slice(0,shown).map(p=>guide?room(p):`<li><h4>${esc(p.n)}</h4><p class="small">${esc(kind(p))}${p.t?", near "+esc(p.t[0]):""}</p>${lock(p)||p.z==1||p.e||p.ac?`<p><span class="tag">${lock(p)||(p.z==1?"Outside only":p.ac?ACC[p.ac]:"Open interior")}</span></p>`:""}<p>${esc(short(p.d||GOAL[p.k]||""))}</p><div class="edit"><button class="lnk" data-do="map" data-i="${p.i}" aria-label="Show ${esc(p.n)} on the map">Show on map</button>${p.z==2||p.own?"":`<button class="lnk" data-do="add2" data-i="${p.i}" aria-label="Add ${esc(p.n)} to my day">Add to day</button>`}</div></li>`).join("")}
+
+// live parts of the front page
+function front(){const n={};E.P.forEach(p=>n[p.a]=(n[p.a]||0)+1);document.querySelectorAll("[data-count]").forEach(e=>e.textContent=n[e.dataset.count].toLocaleString("en-US")+" places on the map");
+const T=DB.tours.filter(t=>!shut(t)).sort((a,b)=>(b.own==S.home)-(a.own==S.home)||b.ch-a.ch).slice(0,3);$("ht").innerHTML=T.map(t=>`<li><canvas data-t="${t.id}" aria-hidden="true"></canvas><div class="in"><h3>${esc(t.t)}</h3><p class="small">${t.g}. ${t.s.length} stops</p><p class="b">${esc(t.b)}</p><button class="btn p" data-do="tour" data-i="${t.id}" aria-label="Start ${esc(t.t)}">Start this tour</button></div></li>`).join("");document.querySelectorAll("#ht canvas").forEach(c=>map.mini(c,DB.tours.find(t=>t.id==c.dataset.t).s.map(s=>P(s[0]))));
+const c=!!S.ids.length;$("hm").hidden=!c;if(c)$("hm").querySelector("span").textContent=`Your day has ${S.ids.length} ${S.ids.length==1?"stop":"stops"}, starting with ${P(S.ids[0]).n}.`}
+
+const plain=()=>[$("dt").textContent,`${dur(sch.total)}, ${clock(S.start)} to ${clock(S.start+sch.total/6)} in Leonida`,"",...sch.stops.flatMap((s,i)=>[`${i+1}. ${s.o.n} (${kind(s.o)})`,`${clock(s.clock)}, ${s.s} min. ${MODE[s.r.mode]} ${met(s.r.m)}.`,...s.r.parts.flatMap(p=>p.steps).filter(x=>x.t!="end").map(x=>"  "+x.s),...door(s.o),line(s.o,E.beats(S.ids.map(P),LIFE[S.role])[i]),...(RM(s.o)?["Inside: "+RM(s.o).r.map(r=>r[0]).join(", ")]:[]),mapUrl(s.o),""])].join("\n");
+if(!LIFE[S.life])S.life="";S.role=S.life;
+form();saved();view(["home","tours","day","explore","tips"].includes(S.view)?S.view:"home",1);
+F.addEventListener("change",read);addEventListener("resize",()=>{clearTimeout(sketch.t);sketch.t=setTimeout(()=>{if(!map)return;sketch();if(S.view=="home")front()},200)});$("mins").addEventListener("input",()=>{S.mins=+$("mins").value;hint()});
+F.addEventListener("submit",e=>{e.preventDefault();read();if(!E)return toast("The map is still loading");S.keep=[];S.form=0;make();view("day")});
+$("shuf").onclick=make;
+$("save").onclick=()=>{const{roam,home,who,mins,areas,like,meals,gym,back,role,mix,pace,start,how,skip,modes,ids}=S;S.saved.unshift(JSON.parse(JSON.stringify({t:$("dt").textContent+": "+ids.slice(0,2).map(i=>P(i).n).join(", "),roam,home,who,mins,areas,like,meals,gym,back,role,mix,pace,start,how,skip,modes,ids})));S.saved.length=Math.min(S.saved.length,20);save();saved();toast("Saved at the bottom of My day")};
+$("copy").onclick=async()=>{const t=plain();try{await navigator.clipboard.writeText(t);toast("Copied")}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();const k=document.execCommand&&document.execCommand("copy");a.remove();toast(k?"Copied":"Your browser blocked copying")}};
+$("zi").onclick=()=>map&&map.zoom(1.6);$("zo").onclick=()=>map&&map.zoom(1/1.6);$("zd").onclick=()=>map&&(show(null),S.view=="explore"?map.fit(hit.length?hit:E.P,20):map.fitDay());$("zf").onclick=()=>full();
+$("layers").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=b.dataset.g;lay.has(g)?lay.delete(g):lay.add(g);layers();dots();foc(`[data-g=${g}]`)};
+let qt;$("q").addEventListener("input",()=>{if(!E)return;shown=12;clearTimeout(qt);qt=setTimeout(()=>{const w=$("q").value.trim();find(w.length>2?1:0)},180)});for(const i of["qa","qe","qo","qv","gt","gw","gl"])$(i).addEventListener("change",()=>{if(E){shown=12;find(["qa","gt","gl"].includes(i)?1:0)}});$("fx").addEventListener("submit",e=>{e.preventDefault();$("q").blur()});$("mr").onclick=()=>{const n=shown;shown+=24;results();foc($("res").children[n]?.querySelector("button"))};
+$("qa").innerHTML=`<option value="">All of Leonida</option>`+Object.entries(AR).map(([k,t])=>`<option value="${k}">${t}</option>`).join("");
+const get=f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()});
+Promise.all(["coarse.json","net.json","places.json","hw.json"].map(get)).then(([coarse,net,db,hw])=>setTimeout(()=>{
+DB=db;E=Engine(db,Nav(net,db.stops,db.p.filter(p=>p.q>2)));
+map=LeoMap($("cv"),{coarse,net,hw,tiles:db.tiles,routes:db.routes,load:k=>get(`tiles/${k}.json`)},E,i=>show(i),look);
+layers();const opt=(id,o,t)=>$(id).innerHTML=`<option value="">${t}</option>`+Object.entries(o).filter(([k])=>k).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");opt("gt",DB.types,"Any kind");opt("gw",Object.fromEntries(Object.entries(ACC)),"Any way in");opt("gl",Object.fromEntries(Object.entries(LIFE).map(([k,l])=>[k,l.t])),"Anyone");kindOf(false);tourList();S.ids=S.ids.filter(i=>P(i)&&P(i).z!=2);if(!DB.tours.some(t=>t.id==S.tour))S.tour="";if(!S.ids.length)S.form=1;$("rc").textContent="";view(S.view,1);document.body.dataset.ready=1},20)).catch(()=>{toast("The map didn't load. Check your connection and reload.");$("dt").textContent="The map didn't load";$("ds").textContent="Check your connection and reload the page."});
+})();
+</script></body></html>
