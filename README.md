@@ -14,7 +14,7 @@ Pick the safehouse you're staying at and how long you've got. You get a day of s
 
 **Tours.** 23 routes with a guide talking the whole way. Shipwrecks, ghost stories, street art, stolen gold.
 
-**Explore.** The full map with 5,464 places. Start with Wonders: 112 landmarks, stages and oddities. The gummy bears floating off Bayside are in there. So is the piano on the desert island. Tags mark the standouts. Numbered circles count everything else nearby, and stand out more where there's more. Tap one to open it up. Scenery waits until you zoom in.
+**Explore.** The full map with 5,464 places. Start with Wonders: 112 landmarks, stages and oddities. The gummy bears floating off Bayside are in there. So is the piano on the desert island. Tags mark the standouts. Every other place is a small dot, so busy streets stand out, and in dark mode they light up. The number beside an area name is how many places are there. Tap a name to go there. Scenery waits until you zoom in.
 
 **Interiors.** 98 places you can get inside, room by room, with how you get in.
 
@@ -85,8 +85,8 @@ python3 src/build.py
 | `src/app.js` | My day, Tours and Explore |
 | `src/engine.js` | How a day gets picked, what you can do at each place, safehouses and chapters |
 | `src/nav.js` | Directions and transit |
-| `src/map.js` | Tags, circles, labels and moving around |
-| `src/scene.js` | Map colors, land, roads and buildings |
+| `src/map.js` | Tags, area counts, labels and moving around |
+| `src/scene.js` | Map colors, land, roads, buildings and place lights |
 | `src/art.js` | Map symbols |
 | `src/life.js`, `src/scenes.js` | The characters you can play and their lines |
 | `src/share.js`, `src/qr.js` | Postcards, videos, printouts and codes |

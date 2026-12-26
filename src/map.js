@@ -14,7 +14,7 @@ const inv=(X,Y)=>{const c=Math.cos(A),s=Math.sin(A),a=X-W/2,b=Y-H/2;return[cx+(a
 // the drawing happens in a worker. Where that isn't allowed, the same code runs here in small steps
 const raw=new Map,keys=new Set(src.tiles.map(t=>t.join("_"))),need=k=>{if(raw.has(k))return raw.get(k);const p=src.load(k);raw.set(k,p);p.then(o=>{if(local)local.add(k,o);if(bg)bg.postMessage({k,o})},()=>{raw.delete(k);if(local)local.add(k);if(bg)bg.postMessage({k})}).then(()=>full());return p};
 let local=null,bg=null,busy=false,again=false,tick=0,PADDING=.18;const here=()=>{if(!local){local=Scene(src,k=>raw.has(k)?raw.get(k).then(o=>{local.add(k,o);full()}):need(k))}return local};
-const view=()=>({cx,cy,z,A,W,H,dpr,night:dark(),pad:PADDING}),same=v=>v.cx==cx&&v.cy==cy&&v.z==z&&v.A==A;
+let turn=0;const view=()=>({cx,cy,z,A,W,H,dpr,night:dark(),pad:PADDING,xy:glow(),turn}),same=v=>v.turn==turn&&v.cx==cx&&v.cy==cy&&v.z==z&&v.A==A;
 const done=(img,s,v)=>{if(shown.close)shown.close();shown=img;snap=s;busy=false;raf||(raf=requestAnimationFrame(paint));if(again||!same(v))return bg?redraw():full();if(field&&moved_)moved_()};
 try{const{coarse,hw,detail,tiles,net}=src,code=`const PAL=${JSON.stringify(PAL)};${Scene};let S,cv;onmessage=({data:d})=>{if(d.src){S=Scene(d.src,k=>postMessage({k}));cv=new OffscreenCanvas(1,1);cv.getContext("2d");postMessage({up:1})}else if(d.k)S.add(d.k,d.o);else{const p=S.plan(cv,d.v);let r;do r=p.next();while(!r.done);const img=cv.transferToImageBitmap();postMessage({img,s:r.value,v:d.v},[img])}}`,url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
 bg=new Worker(url);let up=false;const drop=()=>{if(!bg)return;bg.terminate();bg=null;busy=false;redraw()};bg.onerror=e=>{e.preventDefault();drop()};setTimeout(()=>up||drop(),6000);
@@ -34,49 +34,45 @@ if(!free([x-ew/2-pad,y-eh/2-pad,x+ew/2+pad,y+eh/2+pad]))return false;const v=pri
 const named=(t,x,y,f,c)=>{for(const d of z<3?[0,-13,13]:[0,-22,22,-40,40])if(label(t,x,y+d,f,c))return};
 const SIGN=/^(I|US|SR|CR)-(\d+[A-Z]?)$/;
 function sign(t,x,y,c){const[,k,n]=t.match(SIGN);ctx.font="800 12px "+F;const w=Math.max(24,ctx.measureText(n).width+14),h=20;if(!free([x-w/2-3,y-h/2-3,x+w/2+3,y+h/2+3]))return false;ctx.beginPath();if(k=="I"){ctx.moveTo(x-w/2,y-h/2+1);ctx.quadraticCurveTo(x-w/4,y-h/2-2.5,x,y-h/2+1);ctx.quadraticCurveTo(x+w/4,y-h/2-2.5,x+w/2,y-h/2+1);ctx.quadraticCurveTo(x+w/2+1,y+h*.3,x,y+h/2+2);ctx.quadraticCurveTo(x-w/2-1,y+h*.3,x-w/2,y-h/2+1);ctx.closePath()}else ctx.roundRect(x-w/2,y-h/2,w,h,k=="US"?[4,4,9,9]:10);const deep=k=="I";ctx.fillStyle=deep?"#4a2a86":"#fff";ctx.strokeStyle=deep?"#fff":"#2a1238";ctx.lineWidth=deep?2:1.6;ctx.lineJoin="round";ctx.stroke();ctx.fill();ctx.fillStyle=deep?"#fff":"#2a1238";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(n,x,y+.5);return true}
-// browsing: the best places get their own tag, everything else is counted in a circle
-const NEAR=s=>s<1.7?58:s<3.4?50:s<7?44:s<13?40:s<26?34:24,stamps=new Map;
-const HEAT=[[200,0,3,20],[50,0,2,17],[10,0,1,14],[0,0,0,11.5]],heat=n=>HEAT.find(h=>n>=h[0]);
+// browsing: the best places get their own tag, every other place is a light
+const stamps=new Map;
 // sights, food and nights out come before crime and errands
-const LATE=new Set(["meet","hunt","thrill","crime"]);let rest=[];
+const LATE=new Set(["meet","hunt","thrill","crime"]);
 const worth=p=>p.q-(LATE.has(look(p).g)?2:0),one=p=>({x:p.x,y:p.y,a:[p]});
 // zoom at which a place earns its own tag. Scenery waits until you're close
 const EARN={do:2.4,in:5.6,look:11},due=p=>Math.max(EARN[look(p).u],art.of.has(p.i)?[0,0,2.4,8][art.of.get(p.i)[1]]:0);
-function pick(s){if(!field.sorted)field.sorted=field.filter(p=>p.z!=2&&(!/Station/.test(p.n)||!src.detail.stop.some(t=>Math.hypot(t[1]-p.x,t[2]-p.y)<1.6))).sort((a,b)=>(field.art?0:(look(a).u=="look")-(look(b).u=="look"))||(art.of.has(b.i)-art.of.has(a.i))||(art.of.has(a.i)?rank(a)-rank(b):worth(b)-worth(a)));
-const all=field.art,least=s<3.4?9:s<13?5:4,gap=(all?s<3?30:36:s<3?56:62)/s,g=new Map,tags=[],left=[];
-for(const p of field.sorted){const a=art.of.get(p.i),i=Math.floor(p.x/gap),j=Math.floor(p.y/gap);let ok=all||s>=due(p)&&(a||worth(p)>=least);for(let u=-1;u<2&&ok;u++)for(let v=-1;v<2&&ok;v++)for(const o of g.get((i+u)*4096+j+v)||[])if(Math.hypot(o.x-p.x,o.y-p.y)<gap){ok=false;break}
-if(!ok){left.push(p);continue}const k=i*4096+j;(g.get(k)||g.set(k,[]).get(k)).push(p);tags.push(one(p))}return[tags,left]}
-// a grid, so each circle only checks its neighbors
+function pick(s){if(!field.sorted)field.sorted=field.filter(p=>!field.big||p.z!=2&&(!/Station/.test(p.n)||!src.detail.stop.some(t=>Math.hypot(t[1]-p.x,t[2]-p.y)<1.6))).sort((a,b)=>(field.art?0:(look(a).u=="look")-(look(b).u=="look"))||(art.of.has(b.i)-art.of.has(a.i))||(art.of.has(a.i)?rank(a)-rank(b):worth(b)-worth(a)));
+const all=field.few,least=s<3.4?9:s<13?5:0,gap=(all?s<3?30:36:s<3?56:s<13?62:s<26?44:30)/s,g=new Map,tags=[],G=cells(44/s,field),alone=p=>s>3.4&&G.near(p.x,p.y).length<2;
+for(const p of field.sorted){const a=art.of.get(p.i),i=Math.floor(p.x/gap),j=Math.floor(p.y/gap);let ok=all||s>=due(p)&&(a||worth(p)>=least||alone(p));for(let u=-1;u<2&&ok;u++)for(let v=-1;v<2&&ok;v++)for(const o of g.get((i+u)*4096+j+v)||[])if(Math.hypot(o.x-p.x,o.y-p.y)<gap){ok=false;break}
+if(!ok)continue;const k=i*4096+j;(g.get(k)||g.set(k,[]).get(k)).push(p);tags.push(one(p))}return tags}
+// a grid, so each place only checks its neighbors
 function cells(w,L){const g=new Map,at=(x,y)=>Math.floor(x/w)*8192+Math.floor(y/w),G={add(o){const k=at(o.x,o.y),l=g.get(k);l?l.push(o):g.set(k,[o])},near(x,y){const o=[];for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const l=g.get(at(x,y)+i*8192+j);if(l)o.push(...l)}return o}};if(L)L.forEach(G.add);return G}
-function bunch(list,s){const r=NEAR(s)/s,g=new Map,key=(a,b)=>a*4096+b;for(const p of list){const k=key(Math.floor(p.x/r),Math.floor(p.y/r));(g.get(k)||g.set(k,[]).get(k)).push(p)}
-const seen=new Set,out=[];for(const p of list){if(seen.has(p))continue;const a=[],i=Math.floor(p.x/r),j=Math.floor(p.y/r);for(let u=-1;u<2;u++)for(let v=-1;v<2;v++)for(const o of g.get(key(i+u,j+v))||[])if(!seen.has(o)&&Math.hypot(o.x-p.x,o.y-p.y)<=r){seen.add(o);a.push(o)}
-out.push({x:a.reduce((t,o)=>t+o.x,0)/a.length,y:a.reduce((t,o)=>t+o.y,0)/a.length,a})}
-// circles that would still touch become one
-out.sort((a,b)=>b.a.length-a.a.length);const keep=[],G=cells(48/s);for(const q of out){const o=G.near(q.x,q.y).find(k=>Math.hypot(k.x-q.x,k.y-q.y)*s<heat(k.a.length)[3]+heat(q.a.length)[3]+5);if(o)o.a.push(...q.a);else{keep.push(q);G.add(q)}}return keep}
-// slide circles off the tags beside them, never far from where they belong
-function part(tags,rings,s){const far=s<1.7?44:32,T=cells(50/s,tags);for(const q of rings){q.u=q.x;q.v=q.y;q.r=heat(q.a.length)[3]}
-for(let t=0;t<14;t++){const G=cells(48/s,rings);let still=true;for(const q of rings){const x0=q.x,y0=q.y,off=(x,y,r,k)=>{let dx=(q.x-x)*s,dy=(q.y-y)*s,d=Math.hypot(dx,dy);if(d>=r)return;if(d<.01){dx=0;dy=1;d=1}const m=(r-d)*k/d/s;q.x+=dx*m;q.y+=dy*m};
-for(const g of T.near(q.x,q.y))off(g.x,g.y-12/s,q.r+15,1);if(home){off(home.x,home.y-25/s,q.r+18,1);off(home.x,home.y-6/s,q.r+7,1)}if(s<2.5)for(const[t,x,y]of TOWN)for(let e=-1;e<2;e++)off(x+e*t.length*2.6/s,y,q.r+9,1);for(const o of G.near(q.x,q.y))if(o!=q)off(o.x,o.y,q.r+o.r+3,.5);
-const d=Math.hypot(q.x-q.u,q.y-q.v)*s;if(d>far){q.x=q.u+(q.x-q.u)*far/d;q.y=q.v+(q.y-q.v)*far/d}if(Math.hypot(q.x-x0,q.y-y0)*s>.3)still=false}if(still)break}}
-let fan=null;
+// places stacked on one spot fan out around it
 function open(g){const xs=g.a.map(o=>o.x),ys=g.a.map(o=>o.y),wide=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))*60;if(wide>=40&&z<50||z<14)return fit(g.a.map(o=>[o.x,o.y]),60,wide<40?30:Math.max(z*1.9,8));
-const n=g.a.length,R=Math.max(27,n*4.6)/z;groups=groups.filter(o=>o!=g&&!o.leg);if(fan)groups.push(fan);fan=g;g.a.forEach((p,i)=>{const t=i/n*2*Math.PI-Math.PI/2;groups.push({x:g.x+Math.cos(t)*R,y:g.y+Math.sin(t)*R+10/z,a:[p],leg:[g.x,g.y]})});req()}
-function gather(){level=Math.round(Math.log2(z)*2);const s=2**(level/2);rest=[];fan=null;const kept=field.kept||(field.kept=new Map);if(kept.has(level)){[groups,rest]=kept.get(level);return}sortOut(s);kept.set(level,[groups,rest])}
-function sortOut(s){if(field.art){[groups,rest]=pick(s);return}const[tags,left]=field.big?pick(s):[[],field],rings=[],T=cells(26/s,tags);
-for(const q of bunch(left,s))if(q.a.length>1)rings.push(q);else if(field.big&&s<due(q.a[0])||T.near(q.x,q.y).some(g=>Math.hypot(g.x-q.x,g.y-q.y)*s<24))rest.push(q.a[0]);else tags.push(q);
-part(tags,rings,s);
-const G=cells(48/s),out=[];for(const q of rings){const o=G.near(q.x,q.y).find(k=>Math.hypot(k.x-q.x,k.y-q.y)*s<=k.r+q.r-3);if(!o){out.push(q);G.add(q);continue}o.a.push(...q.a);o.r=heat(o.a.length)[3]}
-groups=[...out,...tags]}
+const n=g.a.length,R=Math.max(27,n*4.6)/z;groups=groups.filter(o=>!o.leg);g.a.forEach((p,i)=>{const t=i/n*2*Math.PI-Math.PI/2;groups.push({x:g.x+Math.cos(t)*R,y:g.y+Math.sin(t)*R+10/z,a:[p],leg:[g.x,g.y]})});req()}
+function gather(){level=Math.round(Math.log2(z)*2);seat.clear();const kept=field.kept||(field.kept=new Map);if(!kept.has(level))kept.set(level,pick(2**(level/2)));groups=kept.get(level)}
+// what the background needs to draw the lights
+const lit=()=>field.lit||(field.lit=field.filter(p=>!field.big||p.z!=2)),glow=()=>{if(!field)return null;if(!field.xy){const L=lit(),a=field.xy=new Float32Array(L.length*2);L.forEach((p,i)=>{a[2*i]=p.x;a[2*i+1]=p.y})}return field.xy};
+// area names with a count of what's there
+const seat=new Map,SEATS=[[0,0]];for(const d of[18,30,44,60])for(let i=0;i<8;i++){const t=(i/8+.25)*2*Math.PI;SEATS.push([Math.cos(t)*d*1.3,Math.sin(t)*d])}
+let plates=[];
+function areas(){const k=z<2.6?"town":"hood";if(!field[k]){const L=(k=="town"?TOWN:[...HOOD,...TOWN.filter(t=>!/^Vice/.test(t[0]))]).map(l=>({n:l[0],x:l[1],y:l[2],a:[]}));for(const p of lit()){let b,d=1e9;for(const l of L){const e=(l.x-p.x)**2+(l.y-p.y)**2;if(e<d){d=e;b=l}}b.a.push(p)}field[k]=L.sort((a,b)=>b.a.length-a.a.length)}return field[k]}
+function plate(l,c){const n=l.a.length,t=n>999?(n/1000).toFixed(1)+"k":n?""+n:"",f=z<2.6?13:14,id="p"+l.n+t+c.txt+dpr;let v=words.get(id);if(!v){const a=span(l.n,"700 "+f+"px"),b=t?span(t,"800 "+f+"px")+6:0;v=document.createElement("canvas");v.b=a+b+12;v.e=f+12;v.width=Math.ceil(v.b*dpr);v.height=Math.ceil(v.e*dpr);const g=v.getContext("2d");g.scale(dpr,dpr);g.textBaseline="middle";g.lineJoin="round";g.lineWidth=4.5;g.strokeStyle=c.halo;const put=(t,x,w,ink)=>{g.font=w+" "+f+"px "+F;g.fillStyle=ink;g.strokeText(t,x,v.e/2);return()=>{g.font=w+" "+f+"px "+F;g.fillStyle=ink;g.fillText(t,x,v.e/2)}};const A=[put(l.n,6,700,c.txt)];if(t)A.push(put(t,a+12,800,c.count));A.forEach(q=>q());words.set(id,v)}return v}
+function names(c){plates=[];for(const l of areas()){const[x,y]=pt(l.x,l.y);if(x<-30||y<-30||x>W+30||y>H+30)continue;const v=plate(l,c),at=([u,w])=>{const X=Math.max(v.b/2+4,Math.min(W-v.b/2-4,x+u)),Y=y+w;return Y>10&&Y<H-10?[X-v.b/2,Y-v.e/2+2,X+v.b/2,Y+v.e/2-2]:null};let i=seat.get(l.n),b=i!=null&&at(SEATS[i]);if(!b||!free(b)){i=SEATS.findIndex(s=>(b=at(s))&&free(b));if(i<0)continue;seat.set(l.n,i)}
+const q=n=>Math.round(n*dpr)/dpr;ctx.drawImage(v,q(b[0]),q(b[1]-2),v.b,v.e);plates.push([b,l])}}
+// tap an area to go there
+function visit(l){const mid=k=>{const v=l.a.map(p=>p[k]).sort((a,b)=>a-b);return[v[v.length*.12|0],v[v.length*.88|0]]},[a,c]=mid("x"),[b,d]=mid("y"),was=z;fit([[a,b],[c,d]],40,12);when(()=>{z=Math.max(z,was*1.8);clamp();req()})}
+// tap a light: closer in from afar, the place itself up close
+function touch(x,y){if(groups.some(g=>g.leg)){groups=groups.filter(g=>!g.leg);req()}const L=[];for(const p of lit()){const q=pt(p.x,p.y),d=Math.hypot(q[0]-x,q[1]-y);if(d<18)L.push([d,p,q])}if(!L.length)return null;if(z<9){zoom(Math.max(1.9,Math.min(2.8,9.5/z)),x,y);return 0}
+L.sort((a,b)=>a[0]-b[0]);const own=new Set(groups.map(g=>g.a[0].i)),[,p,o]=L[0],A=L.filter(l=>!own.has(l[1].i)&&Math.hypot(l[2][0]-o[0],l[2][1]-o[1])<9).map(l=>l[1]);if(A.length<2)return p.i;open({x:p.x,y:p.y,a:A});return 0}
 const INK="#1d1526";
 function tag(k,tint,x,y,n,on){const id=k+tint+n+dpr+(on?1:0),w=n+10,h=n+16;if(!stamps.has(id)){const v=document.createElement("canvas");v.width=Math.ceil(w*dpr);v.height=Math.ceil(h*dpr);const g=v.getContext("2d");g.scale(dpr,dpr);const a=5,b=5,q=n*.3,t=n*.19,s=new Path2D;s.moveTo(a+q,b);s.arcTo(a+n,b,a+n,b+n,q);s.arcTo(a+n,b+n,a,b+n,q);s.lineTo(a+n/2+t,b+n);s.lineTo(a+n/2,b+n+t);s.lineTo(a+n/2-t,b+n);s.arcTo(a,b+n,a,b,q);s.arcTo(a,b,a+n,b,q);s.closePath();g.lineJoin="round";if(on){g.lineWidth=6.5;g.strokeStyle="#ffc53d";g.stroke(s)}g.lineWidth=3;g.strokeStyle=INK;g.stroke(s);g.fillStyle=tint;g.fill(s);const e=n*.7;g.translate(a+(n-e)/2,b+(n-e)/2);art.paint(g,k,e,INK,tint,0);stamps.set(id,v)}ctx.drawImage(stamps.get(id),x-w/2,y-5-n*1.19,w,h)}
-function ring(n,c,x,y){const[,,l,r]=heat(n),[f,k]=c.heat[l],t=n>999?(n/1000).toFixed(1)+"k":n,id="o"+t+c.ring+dpr,w=2*r+8;if(!stamps.has(id)){const v=document.createElement("canvas");v.width=v.height=Math.ceil(w*dpr);const g=v.getContext("2d");g.scale(dpr,dpr);g.translate(w/2,w/2);g.beginPath();g.arc(0,0,r,0,7);g.strokeStyle=c.ring;g.lineWidth=2.6;g.stroke();g.fillStyle=f;g.fill();g.fillStyle=k;g.font=`800 ${n>199?14:n>9?13:12}px ${F}`;g.textAlign="center";g.textBaseline="middle";g.fillText(t,0,.5);stamps.set(id,v)}ctx.drawImage(stamps.get(id),x-w/2,y-w/2,w,w)}
 const flag=(p,x,y)=>{const l=look(p);tag(l.k,l.c,x,y,side(),l.on)},spot=(x,y,c,s=2.8)=>{ctx.beginPath();ctx.roundRect(x-s,y-s,2*s,2*s,1.6);ctx.strokeStyle=INK;ctx.lineWidth=2.2;ctx.stroke();ctx.fillStyle=c;ctx.fill()},area=(x,y,n=side())=>[x-n/2-1,y-n*1.2-1,x+n/2+1,y+1];
 const pics=art?db.P.filter(p=>art.of.has(p.i)).map(p=>[p,...art.of.get(p.i)]).sort((a,b)=>a[2]-b[2]||b[0].q-a[0].q):[],side=()=>z<3?17:z<6?18:z<12?20:z<26?22:26;
 let shownArt=[];const havens=[];db.P.forEach(p=>{if(p.k=="marina"&&!havens.some(o=>Math.hypot(o.x-p.x,o.y-p.y)<3))havens.push(p)});
 function sights(c){shownArt=[];if(field)return;const big=new Set(stops.map(s=>s.i));if(sel)big.add(sel);for(const[p,k,t]of pics){if(z<due(p)||big.has(p.i))continue;const[x,y]=pt(p.x,p.y);if(!free(area(x,y)))continue;flag(p,x,y);shownArt.push([p,x,y,t])}
 if(z>11&&z<60)for(const p of havens){if(big.has(p.i))continue;const[x,y]=pt(p.x,p.y);if(!free(area(x,y)))continue;flag(p,x,y);shownArt.push([p,x,y,4])}}
-function crowd(c){if(Math.round(Math.log2(z)*2)!=level)gather();const near=[];for(const p of rest){const[x,y]=pt(p.x,p.y);if(x<0||y<0||x>W||y>H||p.i==sel)continue;spot(x,y,look(p).c)}for(const g of groups){const[x,y]=pt(g.x,g.y);if(x<-30||y<-30||x>W+30||y>H+30)continue;if(g.a.length==1){const p=g.a[0];if(p.i==sel)continue;if(g.leg){const q=pt(...g.leg);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(x,y-9);ctx.strokeStyle=INK;ctx.lineWidth=1.6;ctx.stroke()}ctx.globalAlpha=look(p).dim?.5:1;flag(p,x,y);ctx.globalAlpha=1;near.push([p,x,y])}
-else{const n=g.a.length,r=heat(n)[3];ring(n,c,x,y);used.push([x-r-2,y-r-2,x+r+2,y+r+2])}}
+function crowd(c){if(Math.round(Math.log2(z)*2)!=level)gather();const near=[];for(const g of groups){const[x,y]=pt(g.x,g.y);if(x<-30||y<-30||x>W+30||y>H+30)continue;const p=g.a[0];if(p.i==sel)continue;if(g.leg){const q=pt(...g.leg);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(x,y-9);ctx.strokeStyle=INK;ctx.lineWidth=1.6;ctx.stroke()}ctx.globalAlpha=look(p).dim?.5:1;flag(p,x,y);ctx.globalAlpha=1;near.push([p,x,y])}
 return near}
 function pin(x,y,t,col,ink,big){const r=big?17:14;ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-r*.5,y-r*.8,x-r,y-r*1.1,x-r,y-r*1.8);ctx.arc(x,y-r*1.8,r,Math.PI,0);ctx.bezierCurveTo(x+r,y-r*1.1,x+r*.5,y-r*.8,x,y);ctx.closePath();ctx.fillStyle=col;ctx.strokeStyle=INK;ctx.lineWidth=3.4;ctx.stroke();ctx.fill();if(t.length>2){const e=r*1.35;ctx.save();ctx.translate(x-e/2,y-r*1.8-e/2);art.paint(ctx,t,e,ink,col,0);ctx.restore();return}ctx.fillStyle=ink;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=`800 ${big?17:15}px ${F}`;ctx.fillText(t,x,y-r*1.75)}
 // routes: drop tiny wiggles, then round the corners
@@ -94,9 +90,9 @@ if(sel&&!stops.some(s=>s.i==sel)){const s=db.byId.get(sel);if(s){const p=pt(s.x,
 if(step){const p=pt(step.at[0],step.at[1]);ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(step.h+A+Math.PI/2);ctx.beginPath();ctx.moveTo(0,-17);ctx.lineTo(12,13);ctx.lineTo(0,6);ctx.lineTo(-12,13);ctx.closePath();ctx.fillStyle="#ffc53d";ctx.strokeStyle="#2a1238";ctx.lineWidth=3;ctx.lineJoin="round";ctx.stroke();ctx.fill();ctx.restore();used.push([p[0]-18,p[1]-18,p[0]+18,p[1]+18])}
 stops.forEach((s,i)=>{if(z>7&&!quiet)label(s.n.length>28?s.n.slice(0,27)+"…":s.n,near[i][0],near[i][1]+14,"700 14px",c,2)});
 if(z>3.4&&z<16)label("Grassrivers",...pt(389,636),"italic 700 16px",{...c,txt:dark()?"#a9bf90":"#64773f"});
-if(z<11)TOWN.forEach(l=>named(l[0],...pt(l[1],l[2]),`800 ${z<2?13:17}px`,c));
+const areaed=field&&z<9;if(areaed)names(c);if(!areaed&&z<11)TOWN.forEach(l=>named(l[0],...pt(l[1],l[2]),`800 ${z<2?13:17}px`,c));
 WATER.forEach(l=>{if(z>l[3]&&z<16)label(l[0],...pt(l[1],l[2]),`italic 600 ${z<2?13:16}px`,c,4,0,1)});
-if(z>5&&z<34)HOOD.forEach(l=>named(l[0],...pt(l[1],l[2]),"700 14px",{...c,txt:c.soft}));
+if(!areaed&&z>5&&z<34)HOOD.forEach(l=>named(l[0],...pt(l[1],l[2]),"700 14px",{...c,txt:c.soft}));
 sights(c);if(z>7&&!quiet)shownArt.forEach(([p,x,y,t])=>{if(z>[0,7,10,14,20][t])label(p.n,x,y+10,"700 13px",c,1)});
 if(z>15)for(const[n,x,y]of src.detail.stop){const p=pt(x,y);label(n,p[0],p[1]+15,"600 12px",{...c,txt:c.soft},1)}
 if(z>11){for(const[p,x,y]of lone)if(z>24||p.q>3||z>17&&p.q>2)label(p.n.length>30?p.n.slice(0,29)+"…":p.n,x,y+10,"600 13px",c,1)}
@@ -111,7 +107,7 @@ let pending=null;const P=new Map();let moved=0,pd=0;const pos=e=>{const r=cv.get
 const pan=(dx,dy)=>{const u=inv(0,0),v=inv(dx,dy);cx-=v[0]-u[0];cy-=v[1]-u[1];clamp();req()};
 cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,pos(e));if(P.size==1)moved=0;pd=0});
 cv.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const a=P.get(e.pointerId),b=pos(e);if(P.size==1){pan(b[0]-a[0],b[1]-a[1]);moved+=Math.hypot(b[0]-a[0],b[1]-a[1])}P.set(e.pointerId,b);if(P.size==2){moved=99;const[p,s]=[...P.values()],d=Math.hypot(p[0]-s[0],p[1]-s[1]);if(pd)zoom(d/pd,(p[0]+s[0])/2,(p[1]+s[1])/2);pd=d}});
-const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);pd=0;if(e.type=="pointerup"&&moved<7&&!P.size){const[x,y]=pos(e);let b=[24];stops.forEach(s=>{const p=pt(s.x,s.y),d=Math.hypot(p[0]-x,p[1]-24-y);if(d<b[0])b=[d,s.i]});if(field){let u=[26];for(const g of groups){const p=pt(g.x,g.y),d=Math.hypot(p[0]-x,p[1]-(g.a.length<2?side()*.7:0)-y);if(d<u[0])u=[d,g]}if(u[0]>7)for(const p of rest){const q=pt(p.x,p.y),d=Math.hypot(q[0]-x,q[1]-y);if(d<7&&d<u[0])u=[d,{a:[p]}]}if(u[1]){if(u[1].a.length>1)return open(u[1]),0;b=[0,u[1].a[0].i]}else{u=[16];for(const p of rest){const q=pt(p.x,p.y),d=Math.hypot(q[0]-x,q[1]-y);if(d<u[0])u=[d,p]}if(u[1])b=[0,u[1].i]}}
+const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);pd=0;if(e.type=="pointerup"&&moved<7&&!P.size){const[x,y]=pos(e);let b=[24];stops.forEach(s=>{const p=pt(s.x,s.y),d=Math.hypot(p[0]-x,p[1]-24-y);if(d<b[0])b=[d,s.i]});if(field&&!b[1]){let u=[26];for(const g of groups){const p=pt(g.x,g.y),d=Math.hypot(p[0]-x,p[1]-side()*.7-y);if(d<u[0])u=[d,g]}if(u[1])b=[0,u[1].a[0].i];else{const l=z<9&&plates.find(([q])=>x>q[0]-4&&x<q[2]+4&&y>q[1]-8&&y<q[3]+8);if(l&&l[1].a.length)return visit(l[1]);const t=touch(x,y);if(t===0)return;if(t)b=[0,t]}}
 if(!b[1])shownArt.forEach(([p,X,Y])=>{const d=Math.hypot(X-x,Y-side()*.7-y);if(d<b[0])b=[d,p.i]});
 if(!b[1])dots.forEach(s=>{const p=pt(s.x,s.y),d=Math.hypot(p[0]-x,p[1]-(z>9?12:0)-y);if(d<b[0])b=[d,s.i]});onPick(b[1]||null)}};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
@@ -135,8 +131,8 @@ const old=[ctx,W,H,dpr,cx,cy,z,A,stops,home,legs,hi,step,dots,field,sel,PADDING,
 try{ctx=n.getContext("2d");W=w;H=h;dpr=s;cx=X;cy=Y;z=Z;A=0;stops=o.stops||[];home=o.home||null;legs=o.legs||[];hi=step=field=sel=null;dots=[];PADDING=0;tone=!!o.night;quiet=o.quiet||0;{const off=document.createElement("canvas"),p=here().plan(off,view());let q;do q=p.next();while(!q.done);shown=off;snap=q.value;paint()}pr=(x,y)=>[w/2+(x-X)*Z,h/2+(y-Y)*Z]}
 finally{[ctx,W,H,dpr,cx,cy,z,A,stops,home,legs,hi,step,dots,field,sel,PADDING,shown,snap]=old;tone=null;quiet=0;req()}
 return{canvas:n,pt:pr}}
-return{mini,shot,browse(l,f){field=l;if(l)l.kept=null,l.big=!!art&&l.length>1500,l.art=!!art&&l.length>0&&l.every(p=>art.of.has(p.i));moved_=f;level=1e9;sel=null;req()},fit(ps,m,pad){fit(ps.map(o=>[o.x,o.y]),pad||44,m)},get cam(){return[cx,cy,z]},set cam(c){when(()=>{A=0;[cx,cy,z]=c;clamp();req()})},
-sees(o){const p=pt(o.x,o.y);return p[0]>=0&&p[1]>=0&&p[0]<=W&&p[1]<=H},set(s,h,l){if(field&&(!home||!h||home.x!=h.x||home.y!=h.y)){field.kept=null;level=1e9}stops=s;home=h;legs=l;hi=null;step=null;req()},dots(d){dots=d;req()},select(i){sel=i;req()},
+return{mini,shot,browse(l,f){field=l;turn++;if(l){l.kept=l.sorted=l.lit=l.xy=l.town=l.hood=null;l.big=!!art&&l.length>1500;l.art=!!art&&l.length>0&&l.every(p=>art.of.has(p.i));l.few=l.art||l.length<=150}moved_=f;level=1e9;sel=null;req()},fit(ps,m,pad){fit(ps.map(o=>[o.x,o.y]),pad||44,m)},get cam(){return[cx,cy,z]},set cam(c){when(()=>{A=0;[cx,cy,z]=c;clamp();req()})},
+sees(o){const p=pt(o.x,o.y);return p[0]>=0&&p[1]>=0&&p[0]<=W&&p[1]<=H},set(s,h,l){stops=s;home=h;legs=l;hi=null;step=null;req()},dots(d){dots=d;req()},select(i){sel=i;req()},
 fitDay(){hi=null;step=null;if(!home)return;const P=stops.map(s=>[s.x,s.y]),h=[home.x,home.y],far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),wide=Math.max(8,...P.map(p=>far(p,P[0])));if(!P.length||Math.min(...P.map(p=>far(p,h)))<wide*.6)P.push(h);fit(P)},
 fitLeg(i){hi=i;step=null;fit(legs[i].parts.flatMap(p=>p.path),44,26)},
 follow(i,s,turn){when(()=>{hi=i;step=s;cx=s.at[0];cy=s.at[1];z=Math.max(24,Math.min(z,34));A=turn?-s.h-Math.PI/2:0;clamp();req()})},
